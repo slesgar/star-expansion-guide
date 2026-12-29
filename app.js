@@ -425,7 +425,31 @@ function seasonPanel(){
  'B and a low paid Crusaders place earn 500 Conqueror Tokens, 100 energy crystals and one crate. SS and first place earn 2 000 tokens, a premium capsule, 200 energy crystals and six crates.'
  ]))+'</section>'
 }
+function accessories(){
+ const a=accessoryExample
+ const total=a.charge.reduce((n,v)=>n+v,0)
+ const num=v=>String(+v.toFixed(2)).replace('.',t(',','.'))
+ const [gun,armor,nav]=a.charge
+ const gain=a.defense[1]-a.defense[0]
+ const heal=num(gain*a.healing/100)
+ const extra=num(a.driveAttack+a.armorAttack)
+ return '<section class="reference acc"><h2>'+t('Как читать карточку аксессуара','Reading a vehicle accessory')+'</h2>'+
+ '<p>'+t('Открой ТС и проверь вооружение, тягу, броню и навигацию. У некоторых машин есть дополнительный слот. Сначала реши, чего не хватает отряду. Для раннего выстрела ОТС ищи начальный заряд. Для частых срабатываний от обычных атак пригодится скорость атаки. Для лечения проверь, от какой характеристики оно зависит.','Open your vehicle and check armament, propulsion, armor and navigation. Some vehicles have an extra slot. Start with the squad’s job. Look for starting charge to fire the vehicle weapon sooner, attack speed for effects triggered by basic attacks, or the stat your healing skill scales with.')+'</p>'+
+ '<ol><li>'+t('<b>Основная характеристика.</b> Сравни два предмета одного слота. У пушки это может быть огневая атака, у брони — основная защита.','<b>Main stat.</b> Compare items for the same slot. A gun might give Firepower and armor might give base defense.')+'</li>'+
+ '<li>'+t('<b>Дополнительные характеристики.</b> Прочитай все строки под основной. Даже броня может дать заряд для первого выстрела. Складывай очки одного параметра отдельно от процентов.','<b>Secondary stats.</b> Read every line. Even armor can give starting charge. Add up flat points for the same stat separately from percentage bonuses.')+'</li>'+
+ '<li>'+t('<b>Особая функция.</b> Проверь условие. Например, «Драконья чешуя» на броне «Обратный прилив» работает только на Стегозавре. При переносе на Кентавра обычные характеристики сохранятся.','<b>Special function.</b> Check its condition. For example, Dragon Scales on Reverse Tide armor only works on Stegosaurus. Centaur still gets the regular stats.')+'</li></ol></section>'+
+ '<section class="reference acc"><h2>'+t('Саммер на Стегозавре','Summer on Stegosaurus')+'</h2><p>'+t('В сохранённой сборке переднего ряда заменили несколько аксессуаров. Посмотри, что дали три дополнительные строки на разных предметах.','Several accessories changed in this saved front-line build. Three secondary stats on different pieces contributed to the same goal.')+'</p>'+
+ '<div class="charge"><small>'+t('Начальный заряд ОТС от аксессуаров','Starting weapon charge from accessories')+'</small><strong>'+a.before+' → '+total+' <em>+'+(total-a.before)+'</em></strong><div aria-hidden="true">'+a.charge.map(n=>'<i style="flex:'+n+'"></i>').join('')+'</div>'+
+ [t('Рельсовая пушка +6','Railgun +6'),t('Броня «Обратный прилив» +9','Reverse Tide armor +9'),t('Навигация «Чёрное перо»','Black Feather navigation')].map((label,i)=>'<div class="charge-line"><b>'+label+'</b><strong>+'+a.charge[i]+'</strong></div>').join('')+'</div>'+
+ '<p>'+t('Раньше комплект давал '+a.before+' очков. Теперь '+gun+' + '+armor+' + '+nav+' = '+total+'. До первого выстрела нужно накопить на '+(total-a.before)+' очков меньше при том же пороге. Урон одного выстрела от этого не меняется.','The old set gave '+a.before+' points. The new set gives '+gun+' + '+armor+' + '+nav+' = '+total+'. With the same firing threshold, the weapon needs '+(total-a.before)+' fewer points to fire. Starting charge does not change damage per shot.')+'</p>'+
+ '<p>'+t('<b>Что изменилось у отряда.</b> Основная защита выросла с 351 до 360. При коэффициенте «Милосердия» 975% это ещё '+gain+' × 9,75 = <b>'+heal+'</b> единицы лечения за срабатывание до других модификаторов.','<b>Squad impact.</b> Base defense went from 351 to 360. At a 975% multiplier, Mercy gains '+gain+' × 9.75 = <b>'+heal+'</b> healing per trigger before other modifiers.')+'</p>'+
+ '<dl>'+[ [t('Основная защита','Base defense'),a.defense],[t('Защита от огневой мощи','Firepower defense'),a.fire],[t('Энергетическая защита','Energy defense'),a.energy] ].map(([label,v])=>'<div><dt>'+label+'</dt><dd>'+v.join(' → ')+'</dd></div>').join('')+'</dl>'+
+ '<p>'+t('Обе профильные защиты снизились. Проверь в отчёте, доживает ли Саммер до лечения и успевает ли ОТС выстрелить раньше. Это расчёт по карточкам. После замены контрольных боёв не было.','Both specialized defenses fell. Check if Summer survives long enough to heal and whether the weapon fires earlier. These figures come from stat cards. No follow-up battles were recorded.')+'</p></section>'+
+ '<details class="more"><summary>'+t('Сколько атаки дают тяга и броня Иштар?','How much Firepower did Ishtar gain from propulsion and armor?')+'</summary><p>'+
+ t('У Иштар на Ударнике пушка даёт +22,48 огневой атаки. В дополнительных строках тяги есть ещё +5,82, у брони +2,15. Вместе это +'+extra+' очка сверх пушки, итого +30,45. В навигации есть ещё +1,82%. Для точного пересчёта процента нужна база, к которой его применяет игра.','On Ishtar’s Striker, the gun gives 22.48 Firepower. Secondary stats add 5.82 from propulsion and 2.15 from armor. That’s an extra '+extra+' points, bringing the flat bonus to 30.45. Navigation adds a separate 1.82%. Converting that percentage to points requires knowing which base the game uses.')+'</p></details>'
+}
 function chapterExtra(i,j){
+ if(i===5&&j===5)return accessories()
  if(i===0&&j===2)return '<button class="earn-link" data-page="8">'+icon('team')+t('Сравнить доход за сезон с альянсом и без него','Compare season earnings with and without an alliance')+icon('right')+'</button>'
  if(i===5&&j===1)return energySources()
  if(i===7&&j===2)return ringRewards()
@@ -491,8 +515,9 @@ function reader(){
  (transient?'<p>'+t('Браузер запретил сохранение. Прогресс доступен до перезагрузки.','Storage is disabled. Progress lasts until you reload.')+'</p>':'')+
  '<div class="row chapter-head"><div class="label">'+t('Глава ','Chapter ')+num(i)+' / '+total+'</div>'+arrows(i,true)+'</div>'+
  '<div class="chapter-art"><img alt="" src="'+asset(art[i])+'"><div><small>'+stageOf(i).title[lang]+'</small><h1 tabindex="-1">'+c[1]+'</h1></div>'+galleryButton(i)+'</div><p class="lead">'+c[2]+'</p>'+
+ (i===5?'<button class="earn-link" id="jump-acc">'+icon('aim')+t('Перейти к аксессуарам ТС','Jump to vehicle accessories')+icon('right')+'</button>':'')+
  picture(i)+
- '<div class="walkthrough">'+c.slice(3,-2).map((s,j)=>{const [h,p]=s.split('|');return '<section><h2><span>'+num(j)+'</span>'+h+'</h2><p>'+p+'</p></section>'+chapterExtra(i,j)}).join('')+'</div>'+
+ '<div class="walkthrough">'+c.slice(3,-2).map((s,j)=>{const [h,p]=s.split('|');return '<section><h2'+(i===5&&j===5?' id="acc-title" tabindex="-1"':'')+'><span>'+num(j)+'</span>'+h+'</h2><p>'+p+'</p></section>'+chapterExtra(i,j)}).join('')+'</div>'+
  (i===2?supportBuildings():i===9?resetTable():'')+
  '<details class="more"><summary>'+more+'</summary><p>'+example+'</p></details><label class="task"><input type="checkbox" id="done" '+(done.includes(i)?'checked':'')+'>'+c.at(-1)+'</label>'+
  arrows(i,false)+homeButton(false)+sources()+'</article></main>'
@@ -532,6 +557,11 @@ function render(){
  $('#logout').onclick=()=>{forgetPlayer();render();window.scrollTo(0,0)}
  if(mapOpen)return
  if(profile.page===5){
+  $('#jump-acc').onclick=()=>{
+   const target=$('#acc-title')
+   target.focus({preventScroll:true})
+   target.scrollIntoView({block:'start'})
+  }
   $('#gear-select').onchange=e=>{
    chosenGear=Number(e.target.value)
    $('#gear-levels').innerHTML=gearLevels(chosenGear)

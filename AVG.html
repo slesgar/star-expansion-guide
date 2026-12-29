@@ -453,6 +453,12 @@ form .visits{margin-top:16px}
 .reader .visits{padding:14px var(--edge);background:#11202f}
 aside.visits{flex-wrap:wrap}
 .visits button{color:var(--amber);font-weight:700;padding:6px 12px;border:1px solid var(--line)}
+.acc ol{padding:0 22px 10px 40px;line-height:1.6;margin-top:0}.acc li{margin-bottom:12px}.acc li::marker{color:var(--amber);font-weight:800}
+.acc .charge,.acc dl{margin:0 18px 20px}.acc .charge>strong{display:block;font-size:1.7rem;margin:4px 0 12px}.acc em{color:var(--amber);font-size:1rem;font-style:normal;margin-left:10px}
+.acc .charge>div,.acc dl div{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:.92rem;line-height:1.5}.charge i{height:10px;border-radius:3px}
+.acc .charge-line,.acc dl div{padding:9px 0;border-bottom:1px solid var(--line)}.charge-line b{font-weight:500;flex:1}.charge-line:before{content:'';width:9px;height:9px;border-radius:50%;margin-right:4px}
+.charge i:first-child,.charge-line:nth-of-type(2):before{background:#ffba75}.charge i:nth-child(2),.charge-line:nth-of-type(3):before{background:#72d9d2}.charge i:last-child,.charge-line:nth-of-type(4):before{background:#b8a4fd}
+.acc dd{margin:0;white-space:nowrap;font-weight:800}
 </style>
 <template>Copyright 2018 The Manrope Project Authors (https://github.com/googlefonts/manrope)
 
@@ -645,7 +651,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <body><div id="app"></div><dialog id="join"></dialog><dialog id="viewer" aria-labelledby="vehicle-title"><button class="close">×</button><img alt=""><h2 id="vehicle-title"></h2></dialog>
 <noscript>Включи JavaScript, чтобы открыть гайд. Enable JavaScript to open the guide.</noscript>
 <script>
-const version='1.8.0'
+const version='1.9.0'
+const accessoryExample={before:5,charge:[8,9,5],defense:[351,360],fire:[316,312],energy:[346,337],healing:975,driveAttack:5.82,armorAttack:2.15}
 const units=[['Герой','Hero'],['ТС','Vehicle'],['ОТС','Vehicle weapon']]
 const alliance={author:'Slesgar',tag:'AVG',name:'AVENGERS',officers:['Slesgar','Commander-','Лейка','Алекс60','Сергей210977','Vetter']}
 const limits=[3,3,3,6,7,8,10,11,12,13,15,18,20,22,25,25,25,25,25,25,25,25,25,25,25]
@@ -712,15 +719,16 @@ const chapters=[
 ['Назови эффект следующей звезды до обмена универсальных шифров.','Identify the next star’s effect before trading universal ciphers.']
 ],
 [
-["Снаряжение D5 и техника","D5 gear and vehicles"],
-["Как D5 усиливает полк","How D5 gear helps your regiment"],
+["D5 и аксессуары ТС","D5 & accessories"],
+["Снаряжение D5 и аксессуары ТС","D5 gear and vehicle accessories"],
 ["Когда открыты все пять отрядов, проверь снаряжение каждого героя. Иногда исход боя решает одна вещь. Если броня помогает переднему ряду выдержать ещё одну атаку, стрелки получают время на дополнительный залп. Так усиление одного отряда помогает остальным.","Once you have five squads, check each hero’s gear. One piece can change a fight. If better armor lets the front line survive another hit, your shooters may get an extra volley. That’s how an upgrade on one squad can help the rest."],
 ["Кому достанется первая легендарная вещь|Открой несколько отчётов. Если один отряд постоянно гибнет первым, посмотри на его броню и шлем. Если он держится, а полку не хватает урона, проверь пистолет основного стрелка. Для героя поддержки прочитай описание навыка. Например, прочность щита Нингаль зависит от атаки энергии. Она встречается и на ботинках.","Who gets your first legendary item?|Check several battle reports. If the same squad keeps falling first, inspect its armor and helmet. If it holds but the regiment lacks damage, check your main shooter’s pistol. For support heroes, read the skill description. Ningal’s shield strength, for example, scales with Energy attack, which can also appear on boots."],
 ["Как перейти от D3 и D4 к D5|Пока собираешь материалы, используй доступные вещи с нужными характеристиками. Для создания редких вещей D3 нужен высокотемпературный сплав, для эпических D4 — сверхпроводящая керамика, для легендарных D5 — Ядро Энергии. Фабрика снаряжения на 10-м уровне даёт 100 Пустокамня в час и +25% к скорости создания. Перед изготовлением проверь полный рецепт.","Moving from D3 and D4 to D5|Use gear with relevant stats while collecting materials. Rare D3 gear uses High-Temperature Alloy, epic D4 uses Superconducting Ceramics and legendary D5 uses an Energy Core. At level 10 the Equipment Factory produces 100 Void Stone per hour and gives +25% crafting speed. Check the full recipe before crafting."],
 ["Когда стоит вложиться в следующий уровень|Для улучшения вещей нужны кристаллы Амп. Сравни ближайшие бонусы до того, как раздашь кристаллы всем поровну. Например, у «Сингулярности» при переходе с 29-го уровня на 30-й огневая атака растёт с 45,5 до 47 и открывается ещё +10 к пробитию защиты от огневой мощи. После 40-го уровня на каждое четвёртое улучшение нужен компонент CG-T4.","When is the next level worth it?|Use Amp Crystals to upgrade gear. Compare upcoming bonuses before splitting crystals evenly. Going from level 29 to 30, Singularity’s flat Firepower rises from 45.5 to 47 and it unlocks +10 Firepower defense penetration. Every fourth upgrade after level 40 also requires a CG-T4 component."],
 ["Как проверить пользу для полка|Замени одну вещь. Сохрани состав и начальную численность. Если режим позволяет задать позиции, оставь их прежними. Сравни несколько боёв с одинаковым противником до и после замены. У брони смотри потери и время жизни переднего ряда. У пистолета сравни урон стрелка и общий урон полка. Строки «Урон по исполину гродов» и «Снижение урона от исполина гродов» работают только против этой цели.","How to measure the impact|Swap one piece, keeping your lineup and starting troop counts the same. Keep positions fixed where the mode allows it. Compare several fights against the same opponent before and after. For armor, check losses and front-line survival. For a pistol, compare the shooter’s damage and the regiment’s total damage. Grod boss damage and damage reduction bonuses only apply against that boss."],
 ['ТС и ОТС|Сравни дальность, частоту атак и условие особого навыка машины. Затем проверь, как заряжается ОТС. В коротком бою ценен ранний первый выстрел. В длинном посчитай, сколько раз оружие успеет сработать. Пистолет входит в снаряжение героя. ОТС занимает отдельное место в отряде и считается самостоятельным юнитом.','Vehicle and vehicle weapon|Compare range, attack interval and the vehicle skill trigger. Then check how its weapon charges. An early first shot matters in a short fight. In longer battles, count total activations. A pistol is part of the hero’s gear. A vehicle weapon takes its own squad slot and counts as a separate unit.'],
-['Как развивать технику|За каждую ступень транспорта дают 10 очков характеристик. Направляй их в то, от чего зависит основной эффект отряда. Пластины идут на исследования аксессуаров, которые также дают опыт транспорту.','Upgrading vehicles|Each vehicle tier gives ten stat points. Invest in the stat behind the squad’s main effect. Spend plates on accessory research, which also grants vehicle EXP.'],
+['Как подобрать аксессуары ТС|За каждую ступень транспорта дают 10 очков характеристик. Направляй их в то, от чего зависит основной эффект отряда. Пластины идут на исследования аксессуаров, которые также дают опыт транспорту.','Choosing vehicle accessories|Each vehicle tier gives ten stat points. Invest in the stat behind the squad’s main effect. Spend plates on accessory research, which also grants vehicle EXP.'],
+['Куда тратить пластины и батарейки|В Центре исследований транспорта открой «Анализ транспорта». Пластины можно получать за задания альянса. Исследование даёт опыт даже при неудаче. Виталити батарейки трать на улучшение выбранного предмета. Виталити кристаллы добавляют или меняют особую функцию у эпических и легендарных аксессуаров. Сначала проверь её условие на своём ТС.','Where to spend plates and batteries|Open Vehicle Analysis in the Vehicle Research Center. Alliance tasks reward plates. Even an unsuccessful attempt grants vehicle EXP. Use Vitality Batteries to upgrade a chosen accessory. Vitality Crystals add or change a special function on epic and legendary pieces. Check the vehicle requirement first.'],
 ['Три примера подбора|Юкико наносит урон по площади от огневой атаки машины. Прибавка в 20 единиц при множителе 300% дает 60 базового урона до защиты. У Нингаль прочность щита зависит от атаки энергии, а частота попыток наложить щит зависит от скорости атак. У Вульф восстановление после применения ядерного оружия зависит от основной защиты.','Three examples|Yukiko’s area damage scales with vehicle firepower. Adding 20 at a 300% multiplier adds 60 raw damage before defenses. Ningal’s shield strength scales with energy attack, while faster attacks give her more chances to cast it. Wulf’s healing after firing a nuclear weapon scales with base defense.'],
 ['Выбери вещь для основного полка и проверь, что она получит на ближайшем рубеже.','Pick an item for your main regiment and check its next milestone bonus.']
 ],
@@ -797,7 +805,7 @@ const briefs=[
  ['Что даст следующий уровень здания','Compare building upgrades'],
  ['Как распределить 25 очков','How to spend 25 command points'],
  ['Сколько чипов нужно на звезду','How many chips a star costs'],
- ['Что даёт снаряжение D5','How legendary D5 gear helps'],
+ ['Снаряжение D5 и аксессуары ТС','D5 gear and vehicle accessories'],
  ['Как активировать бонус фракции','How to activate a faction bonus'],
  ['Турнир, Кольцо и бои на карте','Tournament, Ring and field battles'],
  ['Альянс и доход за сезон','Alliance and season earnings'],
@@ -1293,7 +1301,31 @@ function seasonPanel(){
  'B and a low paid Crusaders place earn 500 Conqueror Tokens, 100 energy crystals and one crate. SS and first place earn 2 000 tokens, a premium capsule, 200 energy crystals and six crates.'
  ]))+'</section>'
 }
+function accessories(){
+ const a=accessoryExample
+ const total=a.charge.reduce((n,v)=>n+v,0)
+ const num=v=>String(+v.toFixed(2)).replace('.',t(',','.'))
+ const [gun,armor,nav]=a.charge
+ const gain=a.defense[1]-a.defense[0]
+ const heal=num(gain*a.healing/100)
+ const extra=num(a.driveAttack+a.armorAttack)
+ return '<section class="reference acc"><h2>'+t('Как читать карточку аксессуара','Reading a vehicle accessory')+'</h2>'+
+ '<p>'+t('Открой ТС и проверь вооружение, тягу, броню и навигацию. У некоторых машин есть дополнительный слот. Сначала реши, чего не хватает отряду. Для раннего выстрела ОТС ищи начальный заряд. Для частых срабатываний от обычных атак пригодится скорость атаки. Для лечения проверь, от какой характеристики оно зависит.','Open your vehicle and check armament, propulsion, armor and navigation. Some vehicles have an extra slot. Start with the squad’s job. Look for starting charge to fire the vehicle weapon sooner, attack speed for effects triggered by basic attacks, or the stat your healing skill scales with.')+'</p>'+
+ '<ol><li>'+t('<b>Основная характеристика.</b> Сравни два предмета одного слота. У пушки это может быть огневая атака, у брони — основная защита.','<b>Main stat.</b> Compare items for the same slot. A gun might give Firepower and armor might give base defense.')+'</li>'+
+ '<li>'+t('<b>Дополнительные характеристики.</b> Прочитай все строки под основной. Даже броня может дать заряд для первого выстрела. Складывай очки одного параметра отдельно от процентов.','<b>Secondary stats.</b> Read every line. Even armor can give starting charge. Add up flat points for the same stat separately from percentage bonuses.')+'</li>'+
+ '<li>'+t('<b>Особая функция.</b> Проверь условие. Например, «Драконья чешуя» на броне «Обратный прилив» работает только на Стегозавре. При переносе на Кентавра обычные характеристики сохранятся.','<b>Special function.</b> Check its condition. For example, Dragon Scales on Reverse Tide armor only works on Stegosaurus. Centaur still gets the regular stats.')+'</li></ol></section>'+
+ '<section class="reference acc"><h2>'+t('Саммер на Стегозавре','Summer on Stegosaurus')+'</h2><p>'+t('В сохранённой сборке переднего ряда заменили несколько аксессуаров. Посмотри, что дали три дополнительные строки на разных предметах.','Several accessories changed in this saved front-line build. Three secondary stats on different pieces contributed to the same goal.')+'</p>'+
+ '<div class="charge"><small>'+t('Начальный заряд ОТС от аксессуаров','Starting weapon charge from accessories')+'</small><strong>'+a.before+' → '+total+' <em>+'+(total-a.before)+'</em></strong><div aria-hidden="true">'+a.charge.map(n=>'<i style="flex:'+n+'"></i>').join('')+'</div>'+
+ [t('Рельсовая пушка +6','Railgun +6'),t('Броня «Обратный прилив» +9','Reverse Tide armor +9'),t('Навигация «Чёрное перо»','Black Feather navigation')].map((label,i)=>'<div class="charge-line"><b>'+label+'</b><strong>+'+a.charge[i]+'</strong></div>').join('')+'</div>'+
+ '<p>'+t('Раньше комплект давал '+a.before+' очков. Теперь '+gun+' + '+armor+' + '+nav+' = '+total+'. До первого выстрела нужно накопить на '+(total-a.before)+' очков меньше при том же пороге. Урон одного выстрела от этого не меняется.','The old set gave '+a.before+' points. The new set gives '+gun+' + '+armor+' + '+nav+' = '+total+'. With the same firing threshold, the weapon needs '+(total-a.before)+' fewer points to fire. Starting charge does not change damage per shot.')+'</p>'+
+ '<p>'+t('<b>Что изменилось у отряда.</b> Основная защита выросла с 351 до 360. При коэффициенте «Милосердия» 975% это ещё '+gain+' × 9,75 = <b>'+heal+'</b> единицы лечения за срабатывание до других модификаторов.','<b>Squad impact.</b> Base defense went from 351 to 360. At a 975% multiplier, Mercy gains '+gain+' × 9.75 = <b>'+heal+'</b> healing per trigger before other modifiers.')+'</p>'+
+ '<dl>'+[ [t('Основная защита','Base defense'),a.defense],[t('Защита от огневой мощи','Firepower defense'),a.fire],[t('Энергетическая защита','Energy defense'),a.energy] ].map(([label,v])=>'<div><dt>'+label+'</dt><dd>'+v.join(' → ')+'</dd></div>').join('')+'</dl>'+
+ '<p>'+t('Обе профильные защиты снизились. Проверь в отчёте, доживает ли Саммер до лечения и успевает ли ОТС выстрелить раньше. Это расчёт по карточкам. После замены контрольных боёв не было.','Both specialized defenses fell. Check if Summer survives long enough to heal and whether the weapon fires earlier. These figures come from stat cards. No follow-up battles were recorded.')+'</p></section>'+
+ '<details class="more"><summary>'+t('Сколько атаки дают тяга и броня Иштар?','How much Firepower did Ishtar gain from propulsion and armor?')+'</summary><p>'+
+ t('У Иштар на Ударнике пушка даёт +22,48 огневой атаки. В дополнительных строках тяги есть ещё +5,82, у брони +2,15. Вместе это +'+extra+' очка сверх пушки, итого +30,45. В навигации есть ещё +1,82%. Для точного пересчёта процента нужна база, к которой его применяет игра.','On Ishtar’s Striker, the gun gives 22.48 Firepower. Secondary stats add 5.82 from propulsion and 2.15 from armor. That’s an extra '+extra+' points, bringing the flat bonus to 30.45. Navigation adds a separate 1.82%. Converting that percentage to points requires knowing which base the game uses.')+'</p></details>'
+}
 function chapterExtra(i,j){
+ if(i===5&&j===5)return accessories()
  if(i===0&&j===2)return '<button class="earn-link" data-page="8">'+icon('team')+t('Сравнить доход за сезон с альянсом и без него','Compare season earnings with and without an alliance')+icon('right')+'</button>'
  if(i===5&&j===1)return energySources()
  if(i===7&&j===2)return ringRewards()
@@ -1359,8 +1391,9 @@ function reader(){
  (transient?'<p>'+t('Браузер запретил сохранение. Прогресс доступен до перезагрузки.','Storage is disabled. Progress lasts until you reload.')+'</p>':'')+
  '<div class="row chapter-head"><div class="label">'+t('Глава ','Chapter ')+num(i)+' / '+total+'</div>'+arrows(i,true)+'</div>'+
  '<div class="chapter-art"><img alt="" src="'+asset(art[i])+'"><div><small>'+stageOf(i).title[lang]+'</small><h1 tabindex="-1">'+c[1]+'</h1></div>'+galleryButton(i)+'</div><p class="lead">'+c[2]+'</p>'+
+ (i===5?'<button class="earn-link" id="jump-acc">'+icon('aim')+t('Перейти к аксессуарам ТС','Jump to vehicle accessories')+icon('right')+'</button>':'')+
  picture(i)+
- '<div class="walkthrough">'+c.slice(3,-2).map((s,j)=>{const [h,p]=s.split('|');return '<section><h2><span>'+num(j)+'</span>'+h+'</h2><p>'+p+'</p></section>'+chapterExtra(i,j)}).join('')+'</div>'+
+ '<div class="walkthrough">'+c.slice(3,-2).map((s,j)=>{const [h,p]=s.split('|');return '<section><h2'+(i===5&&j===5?' id="acc-title" tabindex="-1"':'')+'><span>'+num(j)+'</span>'+h+'</h2><p>'+p+'</p></section>'+chapterExtra(i,j)}).join('')+'</div>'+
  (i===2?supportBuildings():i===9?resetTable():'')+
  '<details class="more"><summary>'+more+'</summary><p>'+example+'</p></details><label class="task"><input type="checkbox" id="done" '+(done.includes(i)?'checked':'')+'>'+c.at(-1)+'</label>'+
  arrows(i,false)+homeButton(false)+sources()+'</article></main>'
@@ -1400,6 +1433,11 @@ function render(){
  $('#logout').onclick=()=>{forgetPlayer();render();window.scrollTo(0,0)}
  if(mapOpen)return
  if(profile.page===5){
+  $('#jump-acc').onclick=()=>{
+   const target=$('#acc-title')
+   target.focus({preventScroll:true})
+   target.scrollIntoView({block:'start'})
+  }
   $('#gear-select').onchange=e=>{
    chosenGear=Number(e.target.value)
    $('#gear-levels').innerHTML=gearLevels(chosenGear)

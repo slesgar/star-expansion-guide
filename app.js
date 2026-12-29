@@ -132,7 +132,7 @@ function rallyMessage(now){
  if(now>=passDay.from&&now<passDay.until)return {
   label:t('Сегодня · 29 декабря','Today · Dec 29'),
   ask:t('Берём проход Интериори!','Take Interiori Pass!'),
-  when:t('Приходи даже с одним отрядом. Вместе быстрее займём новые земли.','Even one squad helps us claim new territory faster.'),
+  prize:t('За первый захват альянс получит <b>150 монет и ящик с героями</b>.','For the first capture, the alliance earns <b>150 coins and a hero chest</b>.'),
   reward:t('16:00 UTC · 19:00 МСК','16:00 UTC · 19:00 MSK'),
   extra:'',
   title:t('Сегодня берём проход Интериори!','Help take Interiori Pass today!'),
@@ -159,7 +159,7 @@ function rallyMessage(now){
 function rallyTeaser(m){
  return '<button class="rally-teaser" data-rally aria-controls="rally-details" aria-expanded="'+rallyExpanded+'">'+
  '<img alt="" src="'+asset('alliance')+'"><span class="rally-kicker">'+icon('team')+alliance.tag+' · '+m.label+'</span>'+
- '<strong>'+m.ask+'</strong><span class="rally-when">'+m.when+'</span>'+
+ '<strong>'+m.ask+'</strong><span class="rally-when">'+(m.prize||m.when)+'</span>'+
  '<span class="rally-reward"><b>'+m.reward+'</b>'+m.extra+'</span>'+
  '<span class="rally-toggle">'+rallyToggleText()+'</span></button>'
 }
@@ -172,6 +172,7 @@ function rallyPoster(now=Date.now()){
  '<div id="rally-details"><div class="rally-art"><img alt="" src="'+asset('alliance')+'">'+
  '<div class="rally-copy"><div class="label">'+icon('team')+alliance.tag+' · '+(m.wideLabel||m.label)+'</div>'+
  '<h2 id="rally-title">'+m.title+'</h2><p>'+m.text+'</p>'+
+ (m.prize?'<p class="rally-prize">'+m.prize+'</p>':'')+
  '<div class="rally-example"><strong>'+m.example+'</strong><p>'+m.detail+'</p></div></div>'+
  '<div class="rally-bounty"><b>'+icon('aim')+m.badge+'</b>'+m.caption+'</div></div>'+
  '<div class="rally-path">'+

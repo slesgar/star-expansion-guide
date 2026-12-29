@@ -301,6 +301,18 @@ button.brand{min-height:44px;padding:0}
 .bonus small{font-size:.88rem}
 .builds label{grid-template-columns:1fr 116px;font-size:.94rem}
 }
+.gear-bars,.gear-steps label{display:block;padding:0 20px 18px;line-height:1.45}
+.gear-bars div{display:grid;grid-template-columns:2em minmax(0,1fr) 4em;align-items:center;margin-top:7px;gap:8px;color:#c7afff;font-weight:800}
+.gear-bars div:last-child{color:var(--amber)}
+.gear-bars i{display:block;height:10px;background:currentColor;border-radius:2px}
+.gear-bars strong{text-align:right;font-variant-numeric:tabular-nums}
+.gear-steps select{display:block;height:46px;margin-top:8px;font-size:1rem;padding-left:10px}
+#gear-levels .reference{border:0;border-radius:0;margin:0}
+#gear-levels h2{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;padding:0}
+#gear-levels th:first-child{width:16%}
+@media(max-width:540px){.gear-bars,.gear-steps label{padding-inline:12px}.gear-steps select{padding-left:6px;padding-right:28px;background-position:right 8px center;font-size:.91rem}}
+.walkthrough .reference h2{display:block}
+.walkthrough .reference p{padding-inline:18px}
 </style>
 <template>Copyright 2018 The Manrope Project Authors (https://github.com/googlefonts/manrope)
 
@@ -493,7 +505,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <body><div id="app"></div><dialog id="join"></dialog><dialog id="viewer" aria-labelledby="vehicle-title"><button class="close">×</button><img alt=""><h2 id="vehicle-title"></h2></dialog>
 <noscript>Включи JavaScript, чтобы открыть гайд. Enable JavaScript to open the guide.</noscript>
 <script>
-const version='1.4.0'
+const version='1.4.1'
 const units=[['Герой','Hero'],['ТС','Vehicle'],['ОТС','Vehicle weapon']]
 const alliance={author:'Slesgar',tag:'AVG',name:'AVENGERS',officers:['Slesgar','Commander-','Лейка','Алекс60','Сергей210977','Vetter']}
 const limits=[3,3,3,6,7,8,10,11,12,13,15,18,20,22,25,25,25,25,25,25,25,25,25,25,25]
@@ -511,6 +523,7 @@ const chapters=[
 ['Сначала доведи Командный центр (КЦ) до 15-го уровня, чтобы вывести в бой пять полных отрядов. Затем займись зданиями, которые усиливают всю пятерку.','Your first goal in Star Expansion is to field five complete squads. Get your Command Center (CC) to level 15, then invest in buildings that strengthen all five.'],
 ["От юнита к полку|Герой, ТС и ОТС — три юнита одного отряда. В пяти полностью укомплектованных отрядах полка будет 15 юнитов. Сильный полк побеждает исполинов на карте. Если у тебя есть схемы исполинов, за победы ты получаешь ресурсы для следующего уровня базы. А с новым уровнем КЦ ты приближаешься к открытию ещё одного отряда.", "From unit to regiment|A hero, a vehicle and a vehicle weapon make three units in one squad. A regiment with five full squads contains 15 units. Use your regiment to defeat Grod bosses on the world map. With boss schematics, those victories earn resources for base upgrades. Each CC upgrade brings you closer to unlocking another squad."],
 ['Почему сначала отряды|Новый отряд добавляет бойцов, собственные атаки и навык героя. Иногда он усиливает и соседей. На старте это обычно самый большой прирост урона. Подготовь технику и резервистов заранее, иначе новое место останется пустым.','Why squads come first|Another squad brings troops, its own attacks and a hero skill. Some heroes also boost their allies. That usually makes a full extra squad your biggest early damage gain. Prepare vehicles and reserves so the new slot can fight right away.'],
+["Вступи в альянс пораньше|Пока строится база, открой миссии альянса и узнай время ближайшего сбора. На захвате каждый отряд в зоне помогает занять цель. За задания и взносы ты получишь личные очки. В магазине альянса их можно обменять на материалы для легендарного снаряжения.", "Join an alliance early|While your base is upgrading, check alliance missions and ask when the next rally starts. Every squad in the capture zone helps take the objective. Missions and contributions earn personal points that you can exchange for legendary crafting materials in the Alliance Shop."],
 ['Что делать дальше|До пятого отряда улучшай здания, нужные для следующего уровня КЦ. За недостающими ресурсами отправляй отряды в бой. После КЦ 15 развивай здания, которые повышают атаку, защиту и лимит войск в отряде. Когда основной полк окрепнет, собирай варианты под исполинов, турнир и бои на карте.','What comes next|Until squad five, prioritize CC requirements and the fights that pay for them. After CC 15, upgrade buildings that raise attack, defense and squad capacity. Once your main regiment is reliable, adapt it for Grod bosses, the tournament and field battles.'],
 ['Как читать таблицу КЦ|В окне улучшения КЦ нажми значок информации. Уровни 1, 4, 7, 12 и 15 дают соответственно от одного до пяти мест. Базовый лимит командования на этих рубежах составляет 3, 6, 10, 18 и 25 очков. Стоимость героя указана в кружке рядом с именем. Например, на КЦ 4 в лимит помещаются два героя по три очка.','Reading the CC table|Open the information icon on the CC upgrade screen. Levels 1, 4, 7, 12 and 15 give you one through five slots respectively. Base command budgets at these milestones are 3, 6, 10, 18 and 25 points. The circle next to each hero’s name shows their cost. For example, at CC 4 you can field two heroes costing three points each.'],
 ['Выбери свой уровень КЦ и найди ближайшую цель.','Select your CC level and identify your next goal.']
@@ -521,6 +534,7 @@ const chapters=[
 ["Основную часть провианта, энергии и металла ты получаешь за победы над исполинами на карте. Для ресурсной награды нужна схема исполина. Добыча на базе и сбор роботами PB2 дают лишь небольшую часть запасов.", "Most of your food, energy and metal comes from defeating Grod bosses on the world map. You need a boss schematic to earn the resource drop. Base production and PB2 gathering provide a small share of your supplies."],
 ["Выбери цель по значку груза|Открой улучшение КЦ и посмотри, чего не хватает. В поиске исполинов на карте выбери нужный ресурс и проверь значок груза у цели. Если нужны именно стройматериалы, атакуй рои гродов. Их также можно собирать с помощью PB2.", "Check the cargo icon|Open the CC upgrade screen to see what you lack. Filter bosses on the map by resource and check the cargo icon on your target. For construction materials specifically, hunt Grod swarms or send PB2 to gather them."],
 ["Проверь схемы перед боем|За победу без схемы ресурсы не выпадут. Выбери исполина, которого полк уверенно побеждает. После боя проверь награду и потери, пополни отряды и отправляйся за следующей партией. Как только ресурсов хватит, запускай стройку.", "Check your schematics before fighting|Without a schematic, victory gives no resource drop. Choose a boss your regiment can reliably defeat. Check the reward and your losses, replenish your squads and hunt again. Start the upgrade as soon as you have enough."],
+["Как охота помогает союзникам|Победы над роями и исполинами пополняют фонд альянса и помогают подготовить призыв Дредвирма. Загляни в «Альянс → Награды → Добыча» за ящиками от побед союзников. Забери их, пока не истёк таймер.", "How hunts help your allies|Defeating swarms and bosses contributes to the alliance fund and helps prepare a Dreadwyrm summon. Visit Alliance → Rewards → Loot for chests earned by allies and claim them before they expire."],
 ["Оставь место для пополнения|Каждый день в 00:00 UTC приходит до пяти схем. Базовый запас ограничен десятью. Забери ещё одну схему из ящика за 125 очков в «Миссиях дня». С платными фондами «Альфа» и «Бета» можно получать ещё по одной схеме в день от каждого.", "Make room for the refill|Up to five schematics arrive at 00:00 UTC each day. The base storage limit is ten. Claim one more schematic from the 125-point Daily Missions chest. The paid Alpha and Beta funds each offer one additional schematic per day."],
 ["Что меняется от сезона к сезону|Охоться на исполинов прямо на карте. Отдельный режим «Испытания исполинов» был доступен во втором сезоне. В первом и последующих сезонах его может не быть. Схема за 125 очков относится к «Миссиям дня».", "What changes between seasons|Hunt bosses on the world map. The separate Boss Trials mode was available in Season 2 and may be absent in Season 1 or later seasons. The 125-point schematic comes from Daily Missions."],
 ["Проверь запас схем и выбери исполина с нужным грузом.", "Check your schematics and choose a boss carrying the resource you need."]
@@ -533,7 +547,7 @@ const chapters=[
 ["Передний ряд быстро теряет бойцов|Проверь Завод сплавов. Он повышает основную защиту и снижает весь входящий урон. Станция сборки транспортных средств добавляет защиту от огневой мощи и энергии. Если танк продержится дольше, стрелки успеют сделать ещё несколько выстрелов. Сравни потери переднего ряда в отчётах.","Your front line falls early|Check the Alloy Plant. It raises base defense and reduces all incoming damage. The Vehicle Assembly Station adds Firepower defense and Energy defense. A tank that lasts longer buys your shooters extra shots. Compare front-line losses in your battle reports."],
 ["В резерве есть бойцы, а отряды уже полные|На КЦ 15 откроется Стратегический институт. С 5-го на 6-й уровень его бонус к лимиту вырастет с 500 до 700. Это 200 дополнительных мест на отряд. Если заполнить их во всех пяти, в бой выйдет на 1 000 бойцов больше. При пустом резерве сначала запусти обучение.","Full squads and troops to spare|The Strategic Institute unlocks at CC 15. Upgrading it from level 5 to 6 raises its capacity bonus from 500 to 700. That gives you 200 more slots per squad. Fill them across five squads and you field 1,000 extra troops. If your reserves are empty, start training first."],
 ["Какая станция пригодится твоему полку|Посчитай ТС каждой стихии в основном составе. Допустим, у тебя три термальные машины и две электромагнитные. Термальная станция усилит три машины, Электромагнитная — две. Атомная пригодится, когда возьмёшь ядерное ТС. При близкой цене начни со станции, которая охватит больше машин, или с той, что усилит главного стрелка.","Which station fits your lineup?|Count the vehicles of each element in your main regiment. With three thermal and two electromagnetic vehicles, the Thermal Station benefits three and the Electromagnetic Station benefits two. Save the Atomic Station for a nuclear vehicle. At similar cost, favor the station that covers more vehicles or boosts your main shooter."],
-["Как проверить отдачу от стройки|Сохрани отчёт о бое до стройки. В окне «Улучшить» нажми ⓘ и сравни соседние уровни. Сверь стоимость и время с запасами. Если не хватает ресурсов, выбери на карте исполина с нужным грузом и проверь запас схем. После улучшения пополни отряды и проведи несколько боёв с тем же типом исполина того же уровня. Сохрани состав и расстановку. Сравни урон и потери.","How to check the payoff|Save a battle report before building. Tap ⓘ on the upgrade screen and compare adjacent levels. Check the cost and build time. Short on resources? Check your schematics and hunt a map boss with the right cargo. After the upgrade, refill your squads and fight the same type and level of boss several times. Keep your lineup and positions fixed. Compare damage and casualties."],
+["Как проверить отдачу от стройки|Сохрани отчёт о бое до стройки. В окне «Улучшить» нажми ⓘ и сравни соседние уровни. Сверь стоимость и время с запасами. Если не хватает ресурсов, выбери на карте исполина с нужным грузом и проверь запас схем. После улучшения пополни отряды и проведи несколько боёв с тем же типом исполина того же уровня. Сохрани тот же состав. Сравни урон и потери.","How to check the payoff|Save a battle report before building. Tap ⓘ on the upgrade screen and compare adjacent levels. Check the cost and build time. Short on resources? Check your schematics and hunt a map boss with the right cargo. After the upgrade, refill your squads and fight the same type and level of boss several times. Keep your lineup fixed. Compare damage and casualties."],
 ["Пример выбора при ограниченном запасе ресурсов|Хватает либо на Институт 6, либо на Завод сплавов 10. Если танк быстро погибает и бойцов едва хватает на пополнение, сначала улучши завод и запусти обучение. Если все пять отрядов доживают до конца боя и тысяча резервистов ждёт на базе, Институт позволит сразу отправить их в бой.","Example on a tight budget|You can afford either Institute 6 or Alloy Plant 10. If your tank falls early and you can barely replace losses, upgrade the plant and start training. If all five squads survive and 1,000 reserves sit idle, the Institute lets them join the fight immediately."],
 ["Выбери следующую стройку и проверь её эффект в отчёте о бое.","Choose your next building upgrade and check the result in a battle report."]
 ],
@@ -544,7 +558,7 @@ const chapters=[
 ['Распредели роли|Одному отряду поручишь принимать первые удары. Другие будут наносить урон. Для поддержки выбери героя, который дает щиты, лечит, ослабляет цель или усиливает соседей. Если поддержка гибнет в начале боя, остальная четверка теряет ее помощь.','Assign roles|Have one squad absorb the opening hits. Others deal damage. For support, choose a hero who shields, heals, weakens enemies or boosts allies. Losing that squad early can leave four others without its help.'],
 ['Проверь три значка|Открой описание слияния у героя. Если навык требует ТС и ОТС термальной стихии, поставь оба юнита в отряд этого героя. В других отрядах могут быть ядерные и электромагнитные комплекты. После каждой замены снова проверь активные навыки.','Match the three icons|Read the hero’s fusion requirements. If both the vehicle and its weapon must be thermal, equip two thermal units in that squad. You can still run nuclear and electromagnetic squads alongside it. Recheck active skills after every swap.'],
 ['Проверь условие в бою|Даже открытый навык может ждать попадания, щита или эффекта на цели. Например, Билли накладывает ожог. На первой звезде его дополнительный удар требует, чтобы цель уже горела. Если противник быстро погибает, часть пользы пропадает.','Check the combat trigger|An unlocked skill may still need a hit, a shield or a status effect. Billy can apply Burn. At one star, his extra strike needs an enemy that is already burning. Very short fights can end before that pays off.'],
-['Пример пятерки на 25 очков|Попробуй Лоррейн для защиты (5), Татьяну для усиления полка (7), Билли (4) и Юкико (4) для урона, Нингаль для щитов (5). Лоррейн и Юкико нужны два электромагнитных комплекта, остальным нужны три термальных. Если техники мало, замени одного героя на того, кому можешь включить слияние. Это пример распределения очков.','A sample 25-point lineup|Try Lorraine for defense (5), Tatiana for team buffs (7), Billy (4) and Yukiko (4) for damage, and Ningal for shields (5). Lorraine and Yukiko need two electromagnetic sets between them. The other three need thermal sets. If gear is limited, swap in a hero whose fusion you can activate. This is one way to spend the budget.'],
+['Пример пятерки на 25 очков|В этом примере Лоррейн отвечает за защиту (5), Татьяна усиливает полк (7), Билли (4) и Юкико (4) наносят урон, а Нингаль даёт щиты (5). Лоррейн и Юкико нужны два электромагнитных комплекта, остальным нужны три термальных. Если техники мало, замени одного героя на того, кому можешь включить слияние.','A sample 25-point lineup|In this example, Lorraine provides defense (5), Tatiana buffs the regiment (7), Billy (4) and Yukiko (4) deal damage, and Ningal provides shields (5). Lorraine and Yukiko need two electromagnetic sets between them. The other three need thermal sets. If gear is limited, swap in a hero whose fusion you can activate.'],
 ['Сложи цены героев и проверь слияние в каждом отряде.','Add up your hero costs and verify fusion in each squad.']
 ],
 [
@@ -558,14 +572,17 @@ const chapters=[
 ['Назови эффект следующей звезды до обмена универсальных шифров.','Identify the next star’s effect before trading universal ciphers.']
 ],
 [
-['Снаряжение и техника','Gear and vehicles'],
-['Как усилить нужный навык','Strengthening the right skill'],
-['Прочитай, от какой характеристики зависит навык. Затем подбери под нее вещи героя, транспорт и аксессуары. Два отряда одной стихии могут нуждаться в совершенно разных улучшениях.','Read which stat the skill uses. Then match hero gear, vehicle and accessories to it. Even squads of the same element can need very different upgrades.'],
-['Вещи героя|В первую очередь отдай защитную броню и шлем тому, кто принимает удары. Пистолет с огневой атакой полезен стрелку, чей навык от нее зависит. Проверь и ботинки, на них встречается атака энергии. Строки с пометкой «Исполин гродов» учитывай только против этой цели.','Hero equipment|Give defensive armor and a helmet to the squad taking hits first. A pistol with firepower helps a shooter whose skill scales with that stat. Check boots for energy attack too. Bonuses labeled for Grod bosses only apply against that target.'],
+["Снаряжение D5 и техника","D5 gear and vehicles"],
+["Как D5 усиливает полк","How D5 gear helps your regiment"],
+["Когда открыты все пять отрядов, проверь снаряжение каждого героя. Иногда исход боя решает одна вещь. Если броня помогает переднему ряду выдержать ещё одну атаку, стрелки получают время на дополнительный залп. Так усиление одного отряда помогает остальным.","Once you have five squads, check each hero’s gear. One piece can change a fight. If better armor lets the front line survive another hit, your shooters may get an extra volley. That’s how an upgrade on one squad can help the rest."],
+["Кому достанется первая легендарная вещь|Открой несколько отчётов. Если один отряд постоянно гибнет первым, посмотри на его броню и шлем. Если он держится, а полку не хватает урона, проверь пистолет основного стрелка. Для героя поддержки прочитай описание навыка. Например, прочность щита Нингаль зависит от атаки энергии. Она встречается и на ботинках.","Who gets your first legendary item?|Check several battle reports. If the same squad keeps falling first, inspect its armor and helmet. If it holds but the regiment lacks damage, check your main shooter’s pistol. For support heroes, read the skill description. Ningal’s shield strength, for example, scales with Energy attack, which can also appear on boots."],
+["Как перейти от D3 и D4 к D5|Пока собираешь материалы, используй доступные вещи с нужными характеристиками. Для создания редких вещей D3 нужен высокотемпературный сплав, для эпических D4 — сверхпроводящая керамика, для легендарных D5 — Ядро Энергии. Фабрика снаряжения на 10-м уровне даёт 100 Пустокамня в час и +25% к скорости создания. Перед изготовлением проверь полный рецепт.","Moving from D3 and D4 to D5|Use gear with relevant stats while collecting materials. Rare D3 gear uses High-Temperature Alloy, epic D4 uses Superconducting Ceramics and legendary D5 uses an Energy Core. At level 10 the Equipment Factory produces 100 Void Stone per hour and gives +25% crafting speed. Check the full recipe before crafting."],
+["Когда стоит вложиться в следующий уровень|Для улучшения вещей нужны кристаллы Амп. Сравни ближайшие бонусы до того, как раздашь кристаллы всем поровну. Например, у «Сингулярности» при переходе с 29-го уровня на 30-й огневая атака растёт с 45,5 до 47 и открывается ещё +10 к пробитию защиты от огневой мощи. После 40-го уровня на каждое четвёртое улучшение нужен компонент CG-T4.","When is the next level worth it?|Use Amp Crystals to upgrade gear. Compare upcoming bonuses before splitting crystals evenly. Going from level 29 to 30, Singularity’s flat Firepower rises from 45.5 to 47 and it unlocks +10 Firepower defense penetration. Every fourth upgrade after level 40 also requires a CG-T4 component."],
+["Как проверить пользу для полка|Замени одну вещь. Сохрани состав и начальную численность. Если режим позволяет задать позиции, оставь их прежними. Сравни несколько боёв с одинаковым противником до и после замены. У брони смотри потери и время жизни переднего ряда. У пистолета сравни урон стрелка и общий урон полка. Строки «Урон по исполину гродов» и «Снижение урона от исполина гродов» работают только против этой цели.","How to measure the impact|Swap one piece, keeping your lineup and starting troop counts the same. Keep positions fixed where the mode allows it. Compare several fights against the same opponent before and after. For armor, check losses and front-line survival. For a pistol, compare the shooter’s damage and the regiment’s total damage. Grod boss damage and damage reduction bonuses only apply against that boss."],
 ['ТС и ОТС|Сравни дальность, частоту атак и условие особого навыка машины. Затем проверь, как заряжается ОТС. В коротком бою ценен ранний первый выстрел. В длинном посчитай, сколько раз оружие успеет сработать. Пистолет входит в снаряжение героя. ОТС занимает отдельное место в отряде и считается самостоятельным юнитом.','Vehicle and vehicle weapon|Compare range, attack interval and the vehicle skill trigger. Then check how its weapon charges. An early first shot matters in a short fight. In longer battles, count total activations. A pistol is part of the hero’s gear. A vehicle weapon takes its own squad slot and counts as a separate unit.'],
-['Как развивать технику|За каждую ступень транспорта дают 10 очков характеристик. Направляй их в то, от чего зависит основной эффект отряда. Фабрика снаряжения дает Пустокамень и ускоряет создание вещей. Пластины идут на исследования аксессуаров, которые также дают опыт транспорту.','Upgrading equipment|Each vehicle tier gives ten stat points. Invest in the stat behind the squad’s main effect. The Equipment Factory produces Void Stone and speeds up crafting. Spend plates on accessory research, which also grants vehicle EXP.'],
+['Как развивать технику|За каждую ступень транспорта дают 10 очков характеристик. Направляй их в то, от чего зависит основной эффект отряда. Пластины идут на исследования аксессуаров, которые также дают опыт транспорту.','Upgrading vehicles|Each vehicle tier gives ten stat points. Invest in the stat behind the squad’s main effect. Spend plates on accessory research, which also grants vehicle EXP.'],
 ['Три примера подбора|Юкико наносит урон по площади от огневой атаки машины. Прибавка в 20 единиц при множителе 300% дает 60 базового урона до защиты. У Нингаль прочность щита зависит от атаки энергии, а частота попыток наложить щит зависит от скорости атак. У Вульф восстановление после применения ядерного оружия зависит от основной защиты.','Three examples|Yukiko’s area damage scales with vehicle firepower. Adding 20 at a 300% multiplier adds 60 raw damage before defenses. Ningal’s shield strength scales with energy attack, while faster attacks give her more chances to cast it. Wulf’s healing after firing a nuclear weapon scales with base defense.'],
-['Переставь одну вещь и сравни нужную характеристику до и после.','Swap one item and compare the relevant stat before and after.']
+['Выбери вещь для основного полка и проверь, что она получит на ближайшем рубеже.','Pick an item for your main regiment and check its next milestone bonus.']
 ],
 [
 ['Фракции и фишки','Factions and chips'],
@@ -578,24 +595,31 @@ const chapters=[
 ['Найди бонус от фишек в характеристиках своего отряда.','Find the faction chip bonus in your squad stats.']
 ],
 [
-['Бои и расстановка','Battle tactics'],
-['Как понять причину поражения','Reading a defeat'],
-['Выбирай состав под противника. На исполине важен урон за весь бой. В турнире многое решает первый контакт. В поле нужно еще и довести отряды до выбранной цели.','Build for the opponent. Boss fights reward sustained damage. In a tournament, first contact matters. In the field, your squads also have to reach the target you pick.'],
-['Исполины и рои|Против одной живучей цели полезны снижение защиты и повторные атаки. Проверь, доживает ли поддержка до второго применения навыка. Против группы цени урон по площади. Для сбора ресурсов сравнивай добычу и потери за несколько походов.','Bosses and swarms|Defense reduction and repeat attacks help against a durable target. See if your support lives to cast twice. Against groups, favor area damage. For farming, compare rewards and losses across several runs.'],
-['Турнир и поле|В автобою противник обычно атакует ближайшего. Выдвини стойкий отряд, оставь стрелков позади и проверь радиус щитов. В поле выбери доступную цель, по которой смогут стрелять сразу несколько отрядов. Если один отряд ушел вперед за дальней целью, смени цель или собери полк заново.','Tournament and field|Auto-battle enemies usually attack the nearest squad. Push a durable squad forward, keep shooters behind it and check shield range. In the field, focus on a target several squads can reach. If one squad runs ahead to chase a distant enemy, retarget or regroup.'],
-['Как сравнить две сборки|Повтори бой с похожим соперником. Меняй одну вещь за раз. Сначала смотри на победы, потом на потери и время жизни отрядов. Если первым падает стрелок, попробуй другую позицию. Если полк жив до конца, но урона мало, проверь слияния и частоту срабатываний.','Comparing two lineups|Repeat against a similar opponent. Change one thing at a time. Compare wins first, then losses and squad survival. If your shooter dies first, try a new position. If everyone survives but damage is low, check fusion and trigger frequency.'],
+["Турнир, Кольцо и поле","Tournament, Ring and field"],
+["Как собрать полк под бой","Build for the battle mode"],
+["Состав — это пять отрядов, которые ты берёшь в бой. Расстановка задаёт их стартовые позиции там, где игра позволяет их выбрать. В турнирном автобою от этих позиций зависит первый удар. В ручном бою противник сам решает, кого атаковать. Поэтому один и тот же полк может хорошо выступать на Арене и быстро терять стрелков в поле.","Your lineup is the set of squads you take into battle. Formation means their starting positions in modes where you can set them. In tournament auto-battles, positions influence the first hit. In manual combat your opponent can choose a target. A strong Arena lineup can lose its shooters quickly in the field."],
+["Зачем участвовать в Межзвёздном турнире|Место в рейтинге приносит жетоны Арены каждый день. В магазине Арены за 600 жетонов можно взять универсальный легендарный шифр героя или универсальный легендарный чертёж ТС. Ядро Энергии для D5 стоит 15 жетонов, кристалл Амп — один. В конце сезона место определяет награду в монетах и доступ к чертежам «Центавра». Каждый день есть пять бесплатных вызовов. За пять вызовов дают 30 очков миссий дня, даже если ты не выиграл все бои. Дальше нужны билеты.","Why enter the Interstellar Tournament?|Your rank earns daily Arena Tokens to spend in the Arena Shop. A universal legendary hero cipher or vehicle blueprint costs 600 tokens. An Energy Core for D5 costs 15 and an Amp Crystal costs one. Your final season rank determines your coin reward and whether you earn Centaur blueprints. You get five free challenges per day. Making five challenges earns 30 Daily Mission points regardless of the results. Further challenges require tickets."],
+["Как подготовиться к автобою|Открой в рейтинге соперника выше тебя. Посмотри его позиции, героев, снаряжение и ТС. При победе вы поменяетесь местами. В автобою первой целью часто становится ближайший отряд. Проверь, кто выйдет вперёд из-за короткой дальности и успеет ли поддержка прикрыть его щитом.","Preparing for auto-battle|Inspect a higher-ranked opponent’s formation, heroes, gear and vehicles. Win and you swap ranks. Auto-battle often targets the nearest squad first. Check which short-range squad will advance and whether your support can reach it with a shield."],
+["Зачем выходить в Галактическое кольцо|В Кольце ты управляешь пятью отрядами в реальном времени против игрока своего сезона. Отряды, герои, ТС и ОТС получают 50-й уровень. Стартовая численность всё равно может отличаться, в том числе из-за Стратегического института. За победы ты получаешь галактические билеты и пластины для исследования аксессуаров. Награду за победу можно забрать до трёх раз в день.", "Why play Galactic Ring?|Control five squads in real time against another player from your season. Squads, heroes, vehicles and vehicle weapons are set to level 50. Starting troop counts can still differ, partly because of the Strategic Institute. Wins earn Galactic Tickets and plates for accessory research. You can earn up to three victory rewards per day."],
+["Как сменить состав для ручного боя|Допустим, в турнире стойкий отряд впереди защищал двух стрелков. В Кольце противник сразу атакует одного из них. Если стрелок гибнет до первого навыка, попробуй заменить один отряд усиления на поддержку со щитом или взять более живучего стрелка. Проверь слияние после замены. Состав Кольца сохраняется отдельно, а снаряжение героя общее для режимов.","Adapting a lineup for manual combat|Suppose a sturdy front squad protected two shooters in the tournament. In the Ring an opponent can target one shooter immediately. If that shooter falls before using a skill, try swapping a buff squad for shield support or bringing a more durable shooter. Recheck fusion after a swap. The Ring saves a separate lineup, but hero equipment is shared across modes."],
+["Дуэль и массовый бой на карте|В поле отряды могут начать в линию или в случайном порядке. В дуэли сосредоточь огонь на доступной цели, которую получится быстро вывести из боя. В массовой схватке держись рядом с союзниками. Урон по площади особенно полезен против плотной группы. Если ради одной цели половина полка едет вперёд и перестаёт стрелять, выбери цель ближе.","Duels and large battles on the map|Field squads may start in a line or in random order. In a duel, concentrate fire on a reachable target you can eliminate quickly. In a large fight, stay near allies. Area attacks work best against clustered enemies. If half your regiment stops shooting to chase one target, switch to a closer one."],
+["Зачем сражаться с командирами на карте|За победы над другими командирами на карте ты получаешь жетоны трофеев. В магазине трофеев за 1 000 можно взять 3 000 резервистов, за 2 500 — Ядро Энергии для D5, за 5 000 — универсальный легендарный шифр героя. Доступность части товаров зависит от звания. В понедельник в 00:00 UTC обновляется магазин и сбрасывается недельный прогресс трофеев.", "Why fight commanders on the map?|Defeating commanders on the map earns Trophy Tokens. The Trophy Shop offers 3,000 reserves for 1,000 tokens, an Energy Core for D5 gear for 2,500, or a universal legendary hero cipher for 5,000. Some offers require a specific rank. The shop and weekly trophy progress reset on Mondays at 00:00 UTC."],
 ['Пример разбора отчета|В одном бою ты уничтожил 12 000 бойцов и потерял 20 000. В другом уничтожил 15 000, потеряв 30 000. На каждые 100 потерянных бойцов ты уничтожил 60 противников в первом бою и 50 во втором. При одинаковом исходе первый вариант выгоднее по обмену. Разные режимы и уровни соперников сравнивай отдельно.','A battle report example|In one fight you defeated 12,000 troops and lost 20,000. That is 60 per 100 lost. In another, you defeated 15,000 and lost 30,000, or 50 per 100. With the same outcome, the first trade was better. Compare different modes and opponent levels separately.'],
 ['Выбери один режим и проверь одну замену в похожих боях.','Pick a mode and test one swap in comparable battles.']
 ],
 [
-['Альянс и события','Alliance and events'],
-['Что делать каждый день','A daily routine'],
-["Сначала проверь, сколько у тебя схем и чего не хватает для ближайшей стройки. Подбери исполина с нужным грузом и посмотри, какие миссии дня можно выполнить заодно.", "First check your schematic supply and what your next upgrade needs. Pick a map boss with the right cargo and see which daily missions you can complete along the way."],
-["Забери схему за 125 очков|Открой «Миссии дня». За победы над исполинами и роями, разведку и взносы в альянс ты получаешь очки активности. Набери 125 и открой ящик со схемой. Так можно получать до шести схем в день бесплатно.", "Claim the 125-point schematic|Open Daily Missions. Defeating map bosses and swarms, completing intel missions and making alliance contributions earn activity points. Reach 125 and claim the schematic chest for up to six free schematics a day."],
-["Согласуй бои с альянсом|Запусти стройку, пополни резерв и забери припасы альянса. Попроси помощь в подготовке резервистов и исследованиях. Уточни у офицера время вызова Дредвирма и точку сбора перед захватом. В бою за территорию держись группы.", "Coordinate with your alliance|Start construction, replenish reserves and claim alliance supplies. Ask for help with reserve training and research. Check with an officer about the Dreadwyrm summon and where to meet for captures. Stay with the group in territory battles."],
+["Альянс и захваты", "Alliance and captures"],
+["Чем ты полезен альянсу уже сегодня", "How to help your alliance today"],
+["Приходи на захваты, даже если пока собираешь первую пятёрку. Чем больше союзных войск в зоне стратегического пункта, тем быстрее альянс получает право на оккупацию. А между боями твои взносы, миссии и участие в событиях помогают подготовить следующий захват.", "Join captures even while building your first five squads. The more allied troops inside a strategic point’s zone, the faster your alliance can secure occupation rights. Between battles, contributions, missions and events help prepare the next capture."],
+["Пополни хранилище|Открой «Альянс → Хранение → Ресурсы альянса». Выбери провиант, энергию или металл с учётом потребностей клана и ближайшей стройки. Попытки восстанавливаются по таймеру, одновременно можно накопить пять. Если видишь 5/5, используй доступные взносы, чтобы освободить место для новых. Пять взносов за день дают 15 очков в «Миссиях дня».", "Restock alliance supplies|Open Alliance → Storage → Alliance Resources. Choose food, energy or metal based on the alliance’s needs and your next build. Attempts refill on a timer and you can hold five. At 5/5, contribute to make room for the next refill. Five contributions earn 15 Daily Mission points."],
+["На что идут ресурсы и фонд|Провиант, энергия и металл нужны для маяков, политик альянса и вызова Дредвирма. Для объявления войны стратегическому пункту нужен отдельный фонд. Его пополняют взносы, бои с роями и исполинами, турнир, разведмиссии и получение трофеев. Дневной предел пополнения — 10 000, вместимость — 15 000. Даже когда фонд полон, у альянса могут заканчиваться обычные ресурсы.", "Where contributions go|Food, energy and metal pay for beacons, alliance policies and Dreadwyrm summons. Declaring war on a strategic point uses a separate fund. Contributions, swarm and boss fights, tournament participation, intel missions and trophies help fill it. The fund can gain 10 000 per day and hold 15 000. Even with a full fund, alliance resources can run low."],
+["Помоги своим между боями|Загляни в «Помощь», откликнись на запросы союзников и попроси помощь с обучением резервистов и исследованиями. Забирай личные задания каждый день. За них и за взносы ты получаешь очки для магазина альянса. Совместные миссии обновляются по понедельникам в 00:00 UTC. Рои, разведка и захваты могут одновременно идти в личный и общий зачёт.", "Support teammates between fights|Open Help, respond to requests and ask for help with reserve training and research. Claim personal missions daily. Missions and donations earn points for the Alliance Shop. Shared missions reset on Mondays at 00:00 UTC. Swarms, intel and captures can count toward both personal and shared goals."],
+["Подготовься к захвату|Уточни время и точку сбора у офицера. Пополни отряды и оставь резерв для повторного выхода. Если доступно плановое развёртывание, назначенные отряды переместятся на сбор за пять минут до боя. Войди в зону цели вместе с союзниками. Погоня за одним противником за пределами зоны может замедлить захват.", "Prepare for a capture|Confirm the time and rally point with an officer. Refill your squads and keep reserves for a second push. When scheduled deployment is available, assigned squads teleport to the rally point five minutes before battle. Enter the objective zone together. Chasing a single opponent out of the zone can slow the capture."],
+["Доведи осаду до конца|Сначала альянсу нужно заполнить шкалу и получить право на оккупацию. Затем уничтожьте защитника и атакуйте сам пункт. Его бонусы получит весь альянс, а участникам осады положены отдельные награды. После боя открой «Альянс → Награды». В «Припасах» забирай ежедневную выдачу, в «Добыче» проверяй таймеры ящиков.", "Finish the siege|First fill the occupation bar to secure the right to take the point. Then defeat the defender and attack the point itself. Its benefits apply to the alliance, with separate rewards for siege participants. Open Alliance → Rewards after the fight. Claim daily Supplies and check chest timers under Loot."],
+["Приходи на Дредвирма и другие события|Проверь время призыва и найди место боя через «Войны альянса». За участие дают Виталити кристаллы и ресурсы. За победу участники дополнительно получают монеты, батарейки и опыт. Следи за объявлениями о совместной охоте, вызовах альянса и Шоудауне. Если пропускаешь сбор, всё равно можно выполнить задания и пополнить хранилище.", "Join Dreadwyrm and other events|Check the summon time and find the fight under Alliance Wars. Participation earns Vitality Crystals and resources. A kill also rewards participants with coins, batteries and EXP. Watch for joint hunts, alliance challenges and Showdown announcements. Even if you miss a rally, you can still complete missions and restock supplies."],
 ['Перед крупной тратой|С КЦ 12 проверь участие альянса в Шоудауне. Открой тему дня до расхода запасов. Если завтра засчитывают шифры и замена героя терпит, сохрани их до завтра. Откладывать из-за очков пятый отряд обычно невыгодно.','Before a big spend|From CC 12, check whether your alliance is in Showdown. Look at the daily theme before using stockpiles. If ciphers score tomorrow and your hero upgrade can wait, save them. Delaying your fifth squad just for points is usually a poor trade.'],
 ["Как набрать 125 очков|Например, вход даёт 10 очков, три победы над исполинами на карте и десять побед над роями дают по 45 с промежуточными наградами. За пять разведмиссий и пять взносов в альянс получишь ещё по 15. В сумме 130 очков. Сверь задания и награды со своим списком.", "How to reach 125 points|For example, logging in earns 10 points. Three map boss wins and ten swarm wins earn 45 each, including intermediate milestones. Five intel missions and five alliance contributions earn 15 each. That makes 130 points. Check the tasks and rewards in your current list."],
-["Забери ящик за 125 очков и проверь место для следующего пополнения.", "Claim the 125-point chest and check how much room you have for the next refill."]
+["Сделай взнос, проверь время ближайшего сбора и забери ящик за 125 очков.", "Contribute, check the next rally time and claim the 125-point chest."]
 ],
 [
 ['Донат и сезоны','Spending and seasons'],
@@ -611,8 +635,8 @@ const chapters=[
 const stages=[
  {pages:[0,1],image:0,title:['Пять отрядов','Five squads'],hint:['Доведи базу до уровня 15','Reach base level 15']},
  {pages:[2,3],image:2,title:['Сильный полк','A stronger regiment'],hint:['Атака, защита и численность','Attack, defense and troop capacity']},
- {pages:[4,5,6],image:4,title:['Герои и техника','Heroes and vehicles'],hint:['Распредели опыт, чипы и вещи','Allocate EXP, chips and gear']},
- {pages:[7,8,9],image:7,title:['Бои и сезон','Battles and seasons'],hint:['Подготовься к боям и событиям','Prepare for battles and events']}
+ {pages:[4,5,6],image:4,title:['Герои и техника','Heroes and vehicles'],hint:['Опыт, чипы и снаряжение D5','EXP, chips and D5 gear']},
+ {pages:[7,8,9],image:7,title:['Бои и сезон','Battles and seasons'],hint:['Участвуй в захватах и событиях','Join captures and alliance events']}
 ]
 const art=['cover','resources','science','tank','commander','equipment','circuit','battle','alliance','season']
 const vehicles={
@@ -628,16 +652,33 @@ const briefs=[
  ['Что даст следующий уровень здания','Compare building upgrades'],
  ['Как распределить 25 очков','How to spend 25 command points'],
  ['Сколько чипов нужно на звезду','How many chips a star costs'],
- ['Какая характеристика важнее','Which stat to prioritize'],
+ ['Что даёт снаряжение D5','How legendary D5 gear helps'],
  ['Как активировать бонус фракции','How to activate a faction bonus'],
- ['Как расставить отряды','How to position your squads'],
- ['Что сделать при входе в игру','What to do when you log in'],
+ ['Турнир, Кольцо и бои на карте','Tournament, Ring and field battles'],
+ ['Взносы, захваты и события','Contributions, captures and events'],
  ['Что дают фонды и что сохранится','Paid funds and season resets']
 ]
 function buildingStats(n){
  const troops=[0,100,200,300,400,500,700,900,1100,1300,1500,1700,1900,2100,2300,2500]
  return {attack:n,base:n,reduction:n,defense:2*n,element:n,troops:troops[n]}
 }
+const d5Items=[
+ {name:['Броня Stellarcore','Stellarcore armor'],bonuses:[
+  ['Основная защита +5','Base defense +5'],
+  ['Основная защита +2,5%','Base defense +2.5%'],
+  ['Получаемый щит +2,5%','Shield received +2.5%'],
+  ['Снижение энергетического урона на 2,5%','Energy damage taken −2.5%']]},
+ {name:['Шлем «Псионик»','Psionic helmet'],bonuses:[
+  ['Защита от огневой мощи +10','Firepower defense +10'],
+  ['Энергетическая защита +10','Energy defense +10'],
+  ['Получаемое восстановление +2,5%','Healing received +2.5%'],
+  ['Снижение урона от огневой мощи на 2,5%','Firepower damage taken −2.5%']]},
+ {name:['Пистолет «Сингулярность»','Singularity pistol'],bonuses:[
+  ['Атака огневой мощи +10','Firepower +10'],
+  ['Атака огневой мощи +2,5%','Firepower +2.5%'],
+  ['Пробитие защиты от огневой мощи +10','Firepower defense penetration +10'],
+  ['Пробивание основной защиты +10','Base defense penetration +10']]}
+]
 const portraits={
  commander:['Татьяна Валиева','Tatiana Valieva'],
  equipment:vehicles[5],
@@ -728,7 +769,7 @@ function footer(){
 }
 function showInvite(){
  dialog.innerHTML='<button class="close" aria-label="'+t('Закрыть','Close')+'">×</button><div class="label">['+alliance.tag+'] '+alliance.name+'</div><h2>'+t('Вступай в наш альянс','Join our alliance')+'</h2><p>'+
- t('Хочешь вместе проходить события и сражаться за территории? Найди [AVG] AVENGERS в списке альянсов Star Expansion и подай заявку. Если нужна помощь, напиши в игре любому из офицеров.','Want to run events and fight for territory together? Find [AVG] AVENGERS in the Star Expansion alliance list and apply. For help, message any of our officers in the game.')+'</p><b>'+t('Офицеры AVG','AVG officers')+'</b><div class="names">'+alliance.officers.map(n=>'<b>'+n+'</b>').join('')+'</div><p class="hint">'+t('Состав на 29 декабря 2026 года.','Roster as of December 29, 2026.')+'</p>'
+ t('Приходи на захваты, охоту и Дредвирма вместе с AVG. Даже если полк ещё растёт, твои отряды помогают занять цель. Найди [AVG] AVENGERS в списке альянсов Star Expansion и подай заявку. Если нужна помощь, напиши в игре любому из офицеров.','Join AVG for captures, hunts and Dreadwyrm battles. Even a growing regiment helps secure objectives. Find [AVG] AVENGERS in the Star Expansion alliance list and apply. For help, message any of our officers in the game.')+'</p><b>'+t('Офицеры AVG','AVG officers')+'</b><div class="names">'+alliance.officers.map(n=>'<b>'+n+'</b>').join('')+'</div><p class="hint">'+t('Состав на 29 декабря 2026 года.','Roster as of December 29, 2026.')+'</p>'
  $('.close').onclick=()=>dialog.close()
  dialog.showModal()
 }
@@ -834,7 +875,7 @@ function supportBuildings(){
  ['Герой достиг предела','Центр героев на уровнях 10, 15 и 20 поднимает предел до 28, 38 и 50 соответственно. Уровень самого героя тоже увеличивает вместимость его отряда.'],
  ['На героя не хватает очка','Центр управления полками даёт от 1 до 5 дополнительных очков командования. Они определяют, каких героев можно взять вместе. За число бойцов отвечает лимит войск.'],
  ['Нужен запасной состав','Центр управления расстановкой даёт от 3 до 15 мест для кадетов. Их уровень равен самому низкому из уровней пяти героев-инструкторов.'],
- ['Долго создаются вещи','Фабрика снаряжения ускоряет изготовление и даёт Пустокамень. Улучши её, когда готовишь вещи для основного полка.'],
+ ['Не хватает снаряжения','Фабрика снаряжения ускоряет изготовление и даёт Пустокамень. В главе 6 сравни броню D4 и D5 и проверь бонусы на ближайших уровнях.'],
  ['Нужный уровень закрыт','Открой требования стройки. Например, для КЦ 17 нужен Центр мобилизации 16, а для Центра управления полками 4 нужен КЦ 18.']
  ],[
  ['Slow replacements','Compare training speed, capacity and batch size at the Mobilization Center and Combat Training Center. Reserve resources for training.'],
@@ -842,7 +883,7 @@ function supportBuildings(){
  ['Hero at level cap','Hero Center levels 10, 15 and 20 raise the cap to 28, 38 and 50 respectively. Leveling the hero also increases squad capacity.'],
  ['One point short for a hero','The Regiment Management Center adds 1 to 5 command points. They determine which heroes you can field together. Troop capacity determines how many soldiers they bring.'],
  ['Need backup heroes','The Formation Management Center has 3 to 15 cadet slots. Cadets match the lowest level among your five instructors.'],
- ['Slow crafting','The Equipment Factory speeds up crafting and provides Voidstone. Upgrade it when making gear for your main regiment.'],
+ ['Gear shortage','The Equipment Factory speeds up crafting and provides Voidstone. See chapter 6 for D4 vs. D5 armor and upcoming bonuses.'],
  ['Upgrade locked','Check prerequisites. CC 17 requires Mobilization 16, and Regiment Management 4 requires CC 18.']
  ]))
 }
@@ -851,12 +892,84 @@ function artCard(key,label){
 }
 function unitDiagram(faction){
  const title=faction?t('Три юнита одной стихии','Three units of one element'):t('Один отряд — три юнита','One squad, three units')
- const note=faction?t('У Татьяны для слияния «Атомное сердце» нужны термальные ТС и ОТС. Пока её отряд в бою, огневая атака всех отрядов растёт на 12%, а шанс срабатывания навыков всех твоих ТС увеличивается на 15%. Отдельно проверь бонус термальных фишек в характеристиках отряда.','Tatiana’s Atomic Heart fusion needs a thermal vehicle and a thermal vehicle weapon. While her squad is fighting, all squads gain 12% Firepower and all your vehicles gain 15% skill activation chance. Check the thermal chip bonus separately in squad stats.'):t('Татьяна ведёт отряд. «Грифон» занимает место транспортного средства (ТС). «Реликварий» занимает место оружия транспортного средства (ОТС) и может дать союзникам щиты. Снаряжение героя надевается отдельно.','Tatiana leads the squad. Gryphon fills the vehicle slot. Reliquary fills the vehicle weapon slot and can shield allies. Equip the hero’s personal gear separately.')
+ const note=faction?t('У Татьяны для слияния «Атомное сердце» нужны термальные ТС и ОТС. Пока её отряд в бою, огневая атака всех отрядов растёт на 12%, а шанс срабатывания навыков всех твоих ТС увеличивается на 15%. Отдельно проверь бонус термальных фишек в характеристиках отряда.','Tatiana’s Atomic Heart fusion needs a thermal vehicle and a thermal vehicle weapon. While her squad is fighting, all squads gain 12% Firepower and all your vehicles gain 15% skill activation chance. Check the thermal chip bonus separately in squad stats.'):t('В этом примере Татьяна ведёт отряд. «Грифон» занимает место транспортного средства (ТС). «Реликварий» занимает место оружия транспортного средства (ОТС) и может дать союзникам щиты. Снаряжение героя надевается отдельно.','In this example, Tatiana leads the squad. Gryphon fills the vehicle slot. Reliquary fills the vehicle weapon slot and can shield allies. Equip the hero’s personal gear separately.')
  return '<section class="reference trio"><h2>'+title+'</h2><div class="trio-grid">'+[art[4],art[5],'weapon'].map((key,j)=>artCard(key,units[j][lang])).join('')+'</div><p>'+note+'</p></section>'
 }
+let chosenGear=0
+function gearLevels(i){
+ const item=d5Items[i]
+ return table(item.name[lang],t(['Ур.','Новый бонус'],['Lv.','New bonus']),item.bonuses.map((pair,j)=>[10*(j+1),pair[lang]]))
+}
+function gearOverview(){
+ const decimal=n=>String(n).replace('.',t(',','.'))
+ function bars(title,d4,d5,unit=''){
+  return '<div class="gear-bars"><b>'+title+'</b>'+[d4,d5].map((v,i)=>'<div><span>D'+(4+i)+'</span><i aria-hidden="true" style="width:'+100*v/d5+'%"></i><strong>'+decimal(v)+unit+'</strong></div>').join('')+'</div>'
+ }
+ return '<section class="reference gear"><h2>'+t('Эпическая и легендарная броня на 20-м уровне','Epic vs. legendary armor at level 20')+'</h2><p>'+t('Сравним две строки в карточках плазменной брони D4 и брони Stellarcore D5.','Compare two stats on D4 Plasma Armor and D5 Stellarcore armor.')+'</p>'+
+ bars(t('Основная защита в очках','Base defense in points'),3.84,19.2)+
+ bars(t('Усиление получаемого щита','Shield received bonus'),1.8,9,'%')+
+ '<p>'+t('У D5 обе прибавки в пять раз выше. Ещё у неё есть 9% снижения входящего урона. Эти цифры относятся к самой вещи. Из них нельзя сделать вывод, что весь полк проживёт в пять раз дольше.','D5 gives five times as much of each bonus. It also lists 9% incoming damage reduction. These are item stats. They don’t imply a fivefold increase in regiment survival.')+'</p></section>'+
+ '<details class="more"><summary>'+t('А что с атакой? Сравнение пистолетов на 25-м уровне','What about attack? Two level 25 pistols')+'</summary><p>'+t('В предпросмотре улучшения «Пульса» D4 до 25-го уровня указано 8,02 очка огневой атаки. У «Сингулярности» D5 того же уровня в этой строке 40,1. Отдельно у неё есть +5% к наносимому урону. Сравнивай одинаковые строки. Очки атаки, проценты и пробитие влияют на урон по-разному.','The D4 Pulse upgrade preview shows 8.02 flat Firepower at level 25. A level 25 D5 Singularity shows 40.1 on the same line and a separate +5% damage dealt bonus. Compare matching stats. Flat attack, percentages and penetration affect damage differently.')+'</p></details>'+
+ '<section class="reference gear-steps"><h2>'+t('Что открывается на уровнях 10, 20, 30 и 40','What unlocks at levels 10, 20, 30 and 40')+'</h2><p>'+t('Выбери предмет D5. В таблице показаны дополнительные бонусы, которые открываются по мере прокачки. Базовые характеристики вещи растут отдельно.','Choose a D5 item. The table shows extra bonuses unlocked at each milestone. The item’s base stats grow separately.')+'</p><label>'+t('Предмет D5','D5 item')+'<select id="gear-select">'+d5Items.map((item,i)=>'<option value="'+i+'"'+(chosenGear===i?' selected':'')+'>'+item.name[lang]+'</option>').join('')+'</select></label><div id="gear-levels" aria-live="polite">'+gearLevels(chosenGear)+'</div></section>'
+}
 function weaponChoice(){
- return '<section class="reference trio"><h2>'+t('Два ОТС для Татьяны и «Грифона»','Two weapon choices for Tatiana and Gryphon')+'</h2><div class="trio-grid pair">'+artCard('weapon',t('Щиты','Shielding'))+artCard('p71',t('Урон по площади','Area damage'))+'</div><p>'+
- t('«Святость» даёт каждому отряду отдельный шанс получить «Могучий щит». Если передний ряд и так держится, попробуй Р71. Бомба бьёт по цели и врагам в радиусе одной клетки от неё. Урон зависит от огневой атаки ТС. Оба ОТС термальные, поэтому при замене условие слияния Татьяны сохранится.','Holiness gives each squad a separate chance to gain Mighty Shield. If your front line holds, try the P71. It hits the target and enemies within one tile of it. Damage scales with vehicle Firepower. Both weapons are thermal, so switching keeps Tatiana’s fusion requirement satisfied.')+'</p></section>'
+ return '<section class="reference trio"><h2>'+t('Пример замены ОТС в одном отряде','Example of a vehicle weapon swap')+'</h2><div class="trio-grid pair">'+artCard('weapon',t('Щиты','Shielding'))+artCard('p71',t('Урон по площади','Area damage'))+'</div><p>'+
+ t('Оставим в отряде Татьяну и «Грифона» и поменяем только ОТС. «Реликварий — Святость» даёт каждому отряду отдельный шанс получить «Могучий щит». Р71 наносит урон цели и врагам в радиусе одной клетки от неё. Урон зависит от огневой атаки ТС. Оба ОТС термальные, поэтому при замене меняется эффект оружия, а условие слияния «Атомное сердце» по-прежнему выполнено.','In this example, Tatiana and Gryphon stay in the squad. Only the vehicle weapon changes. Reliquary — Holiness gives each squad a separate chance to gain Mighty Shield. The P71 deals damage to the target and enemies within one tile of it. Damage scales with vehicle Firepower. Both weapons are thermal, so switching changes the weapon effect while keeping the requirements for Atomic Heart fusion satisfied.')+'</p></section>'
+}
+function modeGuide(){
+ return table(t('Что важно в каждом режиме','What matters in each mode'),t(['Режим','Какие отряды пригодятся'],['Mode','Squads to consider']),t([
+ ['Межзвёздный турнир','Стойкий передний отряд, поддержка в радиусе щитов и стрелки за ними. Здесь важна расстановка.'],
+ ['Галактическое кольцо','Стрелки, способные пережить прямую атаку, и поддержка, которая успеет их прикрыть. Цель выбираешь вручную.'],
+ ['Дуэль в поле','Несколько отрядов с близкой дальностью, которые могут одновременно бить одну цель.'],
+ ['Массовая война','Урон по площади против группы, защита от ответного огня и поддержка союзников.']
+ ],[
+ ['Interstellar Tournament','A durable front squad, support within shield range and shooters behind them. Starting positions matter here.'],
+ ['Galactic Ring','Shooters who can withstand direct attacks and support that can protect them in time. You pick targets manually.'],
+ ['Field duel','Squads with similar range that can hit the same target together.'],
+ ['Large-scale warfare','Area damage against tightly packed groups, protection from return fire and support for allies.']
+ ]))
+}
+function arenaRewards(){
+ return table(t('Пример наград турнира','Sample tournament rewards'),t(['Место','Жетоны в день','Итог сезона'],['Rank','Tokens per day','Season reward']),t([
+ ['101–150',600,'300 монет'],['81–100',800,'400 монет и 5 чертежей «Центавра»']
+ ],[['101–150',600,'300 coins'],['81–100',800,'400 coins and 5 Centaur blueprints']]))+
+ '<p>'+t('Например, переход со 101-го на 100-е место даёт на 200 жетонов в день больше. За неделю на этой позиции разница составит 1 400 жетонов. Сезонная награда зависит от места на финише. Сверь свою таблицу в разделе «Турнир → Ранг → Награды».','Moving from rank 101 to 100 earns 200 more tokens a day. Hold that rank for a week and the difference is 1,400 tokens. The season reward depends on your finishing rank. Check Tournament → Rank → Rewards for your season.')+'</p>'
+}
+function arenaFormation(){
+ return '<section class="reference field-plan"><h2>'+t('Пример расстановки на турнире','Tournament auto-battle example')+'</h2><div class="formation"><div class="opponent">'+t('Противник','Enemy')+'</div><div class="front">'+t('Танк','Tank')+'</div><div class="middle"><span>'+t('Щиты','Shields')+'</span><span>'+t('Усиление','Buffs')+'</span></div><div class="rear"><span>'+t('Стрелок','Shooter')+'</span><span>'+t('Стрелок','Shooter')+'</span></div></div><p>'+t('В этом примере танк выдвинут вперёд, чтобы принять первый удар. Проверь, дотягиваются ли щиты до него и достают ли стрелки до цели.','Here the tank starts out front to draw the first hit. Check that shields reach it and your shooters are in range.')+'</p></section>'
+}
+function energySources(){
+ return table(t('Где взять Ядро Энергии для D5','Where to get an Energy Core for D5'),t(['Магазин','Цена за одно ядро'],['Shop','Price per core']),t([
+ ['Арены','15 жетонов за место в турнире'],
+ ['Альянса','300 личных очков за задания и взносы'],
+ ['Трофеев','2 500 жетонов за победы над командирами на карте']
+ ],[
+ ['Arena','15 Arena Tokens from the tournament ranking'],
+ ['Alliance','300 personal points from missions and contributions'],
+ ['Trophy','2 500 Trophy Tokens from defeating commanders on the map']
+ ]))+'<p>'+t('Это три разные валюты. В магазине Арены лимит этой позиции составлял 50 ядер, в магазине альянса — 20. Перед покупкой сверь свой лимит, таймер обновления и рецепт вещи.','These are three separate currencies. The observed limits were 50 cores in the Arena Shop and 20 in the Alliance Shop. Check your purchase limit, refresh timer and recipe before spending.')+'</p>'
+}
+function ringRewards(){
+ return table(t('Кольцо · награда за одну победу','Ring rewards per win'),t(['Ранг','Билеты','Пластины'],['Rank','Tickets','Plates']),[
+  [t('Бронза','Bronze'),150,'5 000'],[t('Серебро','Silver'),250,'7 500'],[t('Золото','Gold'),350,'10 000'],[t('Мастер','Master'),450,'12 500'],[t('Король','King'),600,'15 000']
+ ])+'<p>'+t('Три победы в ранге «Золото» дают 1 050 галактических билетов и 30 000 пластин. В ранге «Мастер» за три победы выйдет 1 350 билетов и 37 500 пластин. Когда счётчик наград исчерпан, следующие матчи всё ещё влияют на рейтинг.','Three Gold wins earn 1 050 Galactic Tickets and 30 000 plates. Three Master wins earn 1 350 tickets and 37 500 plates. After the daily victory rewards run out, further matches still affect your rating.')+'</p>'+
+ '<details class="more"><summary>'+t('Галактический магазин и итог сезона','Galactic Shop and season rewards')+'</summary><p>'+t('Один чертёж «Центавра» стоит 1 000 билетов. За 100 билетов можно взять 100 Виталити батареек для улучшения аксессуаров или капсулу со случайной фишкой первого уровня. Детектор Звёздного Сдвига стоит 500 билетов. Проверь остаток покупок у каждого товара.','One Centaur blueprint costs 1,000 tickets. For 100 tickets you can get 100 Vitality Batteries for accessory upgrades or a capsule with a random level 1 faction chip. A Star Shift Detector costs 500 tickets. Check the remaining purchases for each item.')+'</p>'+
+ table(t('Награды за итоговый ранг','By final rank'),t(['Ранг','Чертежи «Центавра»','Виталити кристаллы'],['Rank','Centaur blueprints','Vitality Crystals']),[
+ [t('Бронза','Bronze'),10,20],[t('Серебро','Silver'),15,30],[t('Золото','Gold'),20,40],[t('Мастер','Master'),35,70],[t('Король','King'),50,100]
+ ])+'<p>'+t('Кристаллы нужны для изменения свойств эпических и более редких аксессуаров. За достижение нового ранга есть ещё разовая награда. Таблица доступна в «Галактическое кольцо → Ранг → Награды».','Crystals let you change properties on epic or higher accessories. Reaching a new rank also gives a separate one-time reward. See Galactic Ring → Rank → Rewards.')+'</p></details>'
+}
+function contributionExample(){
+ return '<section class="reference"><h2>'+t('Один взнос в AVG · пример для альянса 8-го уровня','One contribution in AVG · level 8 alliance example')+'</h2><p>'+t('В хранилище за 14 000 единиц одного ресурса дают 325 личных очков. Критический взнос может принести до ×5. В этом примере это до 1 625 очков за один раз. Сверь базовую награду под кнопками взноса в своём альянсе.','Contributing 14 000 units of a single resource gives 325 personal points here. A critical contribution can award up to 5× the points, or 1 625 in this example. Check the base reward below the contribution buttons in your alliance.')+'</p><p>'+
+ t('В магазине альянса Ядро Энергии стоит 300 очков. Даже одного обычного взноса хватит на ядро, и ещё 25 очков останется. Другие варианты — 1 000 пластин за 50 очков или универсальный легендарный шифр героя за 6 000. Прирост общего фонда рассчитывается отдельно.','An Energy Core costs 300 points in the Alliance Shop. One regular contribution covers it with 25 points left. Other options include 1,000 plates for 50 points or a universal legendary hero cipher for 6,000. Alliance fund gains are calculated separately.')+'</p></section>'
+}
+function chapterExtra(i,j){
+ if(i===5&&j===1)return energySources()
+ if(i===7&&j===2)return ringRewards()
+ if(i===8&&j===0)return contributionExample()
+ if(i===7&&j===0)return arenaRewards()
+ if(i===7&&j===1)return arenaFormation()
+ if(i===5&&j===4)return weaponChoice()
+ return ''
 }
 function picture(i){
  switch(i){
@@ -869,14 +982,14 @@ function picture(i){
    ['Лоррейн','Защита',5],['Татьяна','Усиление полка',7],['Билли','Ожог',4],['Юкико','Урон по площади',4],['Нингаль','Щиты',5]
   ],[['Lorraine','Defense',5],['Tatiana','Team buffs',7],['Billy','Burn',4],['Yukiko','Area damage',4],['Ningal','Shields',5]]))
   case 4:return '<section class="reference stars"><h2>'+t('Цена каждой новой звезды','Cost per new star')+'</h2><div class="star-grid">'+costs.map((cost,j)=>'<div><span>'+(j+1)+' ★</span><strong>'+(cost*5)+'</strong><small>'+t('чипов','chips')+'</small></div>').join('')+'</div></section>'+chipPanel()
-  case 5:return weaponChoice()+table(t('Что усиливать у героя','Match the stat to the skill'),t(['Способность','Характеристика'],['Skill','Stat']),t([
+  case 5:return gearOverview()+table(t('Что усиливать у героя','Match the stat to the skill'),t(['Способность','Характеристика'],['Skill','Stat']),t([
    ['Урон Юкико','Огневая атака'],['Прочность щита Нингаль','Атака энергии'],['Частота щитов Нингаль','Скорость атаки'],['Лечение Вульф','Основная защита']
   ],[['Yukiko’s damage','Firepower'],['Ningal’s shield strength','Energy attack'],['Ningal’s shield frequency','Attack speed'],['Wulf’s healing','Base defense']]))
   case 6:return unitDiagram(true)
-  case 7:return '<section class="reference field-plan"><h2>'+t('Пример расстановки в автобою','Sample auto-battle formation')+'</h2><div class="formation"><div class="opponent">'+t('Противник','Enemy')+'</div><div class="front">'+t('Танк','Tank')+'</div><div class="middle"><span>'+t('Щиты','Shields')+'</span><span>'+t('Усиление','Buffs')+'</span></div><div class="rear"><span>'+t('Стрелок','Shooter')+'</span><span>'+t('Стрелок','Shooter')+'</span></div></div><p>'+t('Первый удар принимает танк. Проверь, дотягиваются ли щиты до него и достают ли стрелки до цели.','The tank takes the first hit. Check that shields reach it and your shooters are in range.')+'</p></section>'
+  case 7:return modeGuide()
   case 8:return table(t('Порядок действий на день','Daily routine'),t(['Когда','Что сделать'],['When','What to do']),t([
-   ['При входе','Проверить схемы и выбрать исполина по значку груза'],['За 125 очков','Забрать схему из ящика миссий дня'],['Перед расходом запасов','Проверить тему Шоудауна'],['Перед боем','Сверить время и точку сбора с альянсом'],['До 00:00 UTC','Освободить место для пяти схем']
-  ],[['On login','Check schematics and pick a boss by its cargo icon'],['At 125 points','Claim the Daily Missions schematic'],['Before spending','Check the Showdown theme'],['Before battle','Confirm the alliance rally time and location'],['Before 00:00 UTC','Make room for five schematics']]))
+   ['При входе','Прочитать объявления альянса, проверить время сбора, запас схем и груз исполина'],['В хранилище','Проверить попытки и пополнить нужный ресурс'],['В Кольце','Проверить, сколько наград за победы осталось из трёх'],['На Арене','Сделать пять бесплатных вызовов в турнире и забрать 30 очков миссий'],['За 125 очков','Забрать схему из ящика миссий дня'],['Перед расходом запасов','Проверить тему Шоудауна'],['Перед боем','Сверить время и точку сбора с альянсом'],['До 00:00 UTC','Забрать награды миссий и освободить место для пяти схем']
+  ],[['On login','Read alliance notices and check rally time, schematics and boss cargo'],['In Storage','Check attempts and contribute the resource your alliance needs'],['In the Ring','Check how many of the three daily victory rewards remain'],['In the Arena','Use five free tournament challenges and claim 30 mission points'],['At 125 points','Claim the Daily Missions schematic'],['Before spending','Check the Showdown theme'],['Before battle','Confirm the alliance rally time and location'],['Before 00:00 UTC','Claim mission rewards and make room for five schematics']]))
   case 9:return table(t('Что переносится в новый сезон','What carries over'),t(['Остается','Сбрасывается'],['Keep','Reset']),t([
    ['Герои и специализации','Уровни героев'],['Транспорт и чертежи','Уровни транспорта'],['Чипы и фишки','Основные ресурсы'],['Аксессуары','Уровни зданий и резервисты']
   ],[['Heroes and specializations','Hero levels'],['Vehicles and blueprints','Vehicle levels'],['Hero and faction chips','Basic resources'],['Accessories','Building levels and reserves']]))
@@ -907,7 +1020,7 @@ function reader(){
  '<div class="row chapter-head"><div class="label">'+t('Глава ','Chapter ')+num(i)+' / '+total+'</div>'+arrows(i,true)+'</div>'+
  '<div class="chapter-art"><img alt="" src="'+asset(art[i])+'"><div><small>'+stageOf(i).title[lang]+'</small><h1 tabindex="-1">'+c[1]+'</h1></div>'+galleryButton(i)+'</div><p class="lead">'+c[2]+'</p>'+
  picture(i)+
- '<div class="walkthrough">'+c.slice(3,-2).map((s,j)=>{const [h,p]=s.split('|');return '<section><h2><span>'+num(j)+'</span>'+h+'</h2><p>'+p+'</p></section>'}).join('')+'</div>'+
+ '<div class="walkthrough">'+c.slice(3,-2).map((s,j)=>{const [h,p]=s.split('|');return '<section><h2><span>'+num(j)+'</span>'+h+'</h2><p>'+p+'</p></section>'+chapterExtra(i,j)}).join('')+'</div>'+
  (i===2?supportBuildings():'')+
  '<details class="more"><summary>'+more+'</summary><p>'+example+'</p></details><label class="task"><input type="checkbox" id="done" '+(done.includes(i)?'checked':'')+'>'+c.at(-1)+'</label>'+
  arrows(i,false)+homeButton(false)+sources()+'</article></main>'
@@ -933,6 +1046,12 @@ function render(){
  $('.who b').textContent=nick
  $('#logout').onclick=()=>{forgetPlayer();render();window.scrollTo(0,0)}
  if(mapOpen)return
+ if(profile.page===5){
+  $('#gear-select').onchange=e=>{
+   chosenGear=Number(e.target.value)
+   $('#gear-levels').innerHTML=gearLevels(chosenGear)
+  }
+ }
  if(profile.page===2){
   $('#build-from').onchange=e=>{
    buildFrom=Number(e.target.value)

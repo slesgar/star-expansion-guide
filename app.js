@@ -74,7 +74,7 @@ function footer(){
 }
 function showInvite(){
  dialog.innerHTML='<button class="close" aria-label="'+t('Закрыть','Close')+'">×</button><div class="label">['+alliance.tag+'] '+alliance.name+'</div><h2>'+t('Вступай в наш альянс','Join our alliance')+'</h2><p>'+
- t('Хочешь вместе проходить события и сражаться за территории? Найди [AVG] AVENGERS в списке альянсов Star Expansion и подай заявку. Если нужна помощь, напиши в игре любому из офицеров.','Want to run events and fight for territory together? Find [AVG] AVENGERS in the Star Expansion alliance list and apply. For help, message any of our officers in the game.')+'</p><b>'+t('Офицеры AVG','AVG officers')+'</b><div class="names">'+alliance.officers.map(n=>'<b>'+n+'</b>').join('')+'</div><p class="hint">'+t('Состав на 29 декабря 2026 года.','Roster as of December 29, 2026.')+'</p>'
+ t('Приходи на захваты, охоту и Дредвирма вместе с AVG. Даже если полк ещё растёт, твои отряды помогают занять цель. Найди [AVG] AVENGERS в списке альянсов Star Expansion и подай заявку. Если нужна помощь, напиши в игре любому из офицеров.','Join AVG for captures, hunts and Dreadwyrm battles. Even a growing regiment helps secure objectives. Find [AVG] AVENGERS in the Star Expansion alliance list and apply. For help, message any of our officers in the game.')+'</p><b>'+t('Офицеры AVG','AVG officers')+'</b><div class="names">'+alliance.officers.map(n=>'<b>'+n+'</b>').join('')+'</div><p class="hint">'+t('Состав на 29 декабря 2026 года.','Roster as of December 29, 2026.')+'</p>'
  $('.close').onclick=()=>dialog.close()
  dialog.showModal()
 }
@@ -180,7 +180,7 @@ function supportBuildings(){
  ['Герой достиг предела','Центр героев на уровнях 10, 15 и 20 поднимает предел до 28, 38 и 50 соответственно. Уровень самого героя тоже увеличивает вместимость его отряда.'],
  ['На героя не хватает очка','Центр управления полками даёт от 1 до 5 дополнительных очков командования. Они определяют, каких героев можно взять вместе. За число бойцов отвечает лимит войск.'],
  ['Нужен запасной состав','Центр управления расстановкой даёт от 3 до 15 мест для кадетов. Их уровень равен самому низкому из уровней пяти героев-инструкторов.'],
- ['Долго создаются вещи','Фабрика снаряжения ускоряет изготовление и даёт Пустокамень. Улучши её, когда готовишь вещи для основного полка.'],
+ ['Не хватает снаряжения','Фабрика снаряжения ускоряет изготовление и даёт Пустокамень. В главе 6 сравни броню D4 и D5 и проверь бонусы на ближайших уровнях.'],
  ['Нужный уровень закрыт','Открой требования стройки. Например, для КЦ 17 нужен Центр мобилизации 16, а для Центра управления полками 4 нужен КЦ 18.']
  ],[
  ['Slow replacements','Compare training speed, capacity and batch size at the Mobilization Center and Combat Training Center. Reserve resources for training.'],
@@ -188,7 +188,7 @@ function supportBuildings(){
  ['Hero at level cap','Hero Center levels 10, 15 and 20 raise the cap to 28, 38 and 50 respectively. Leveling the hero also increases squad capacity.'],
  ['One point short for a hero','The Regiment Management Center adds 1 to 5 command points. They determine which heroes you can field together. Troop capacity determines how many soldiers they bring.'],
  ['Need backup heroes','The Formation Management Center has 3 to 15 cadet slots. Cadets match the lowest level among your five instructors.'],
- ['Slow crafting','The Equipment Factory speeds up crafting and provides Voidstone. Upgrade it when making gear for your main regiment.'],
+ ['Gear shortage','The Equipment Factory speeds up crafting and provides Voidstone. See chapter 6 for D4 vs. D5 armor and upcoming bonuses.'],
  ['Upgrade locked','Check prerequisites. CC 17 requires Mobilization 16, and Regiment Management 4 requires CC 18.']
  ]))
 }
@@ -197,12 +197,84 @@ function artCard(key,label){
 }
 function unitDiagram(faction){
  const title=faction?t('Три юнита одной стихии','Three units of one element'):t('Один отряд — три юнита','One squad, three units')
- const note=faction?t('У Татьяны для слияния «Атомное сердце» нужны термальные ТС и ОТС. Пока её отряд в бою, огневая атака всех отрядов растёт на 12%, а шанс срабатывания навыков всех твоих ТС увеличивается на 15%. Отдельно проверь бонус термальных фишек в характеристиках отряда.','Tatiana’s Atomic Heart fusion needs a thermal vehicle and a thermal vehicle weapon. While her squad is fighting, all squads gain 12% Firepower and all your vehicles gain 15% skill activation chance. Check the thermal chip bonus separately in squad stats.'):t('Татьяна ведёт отряд. «Грифон» занимает место транспортного средства (ТС). «Реликварий» занимает место оружия транспортного средства (ОТС) и может дать союзникам щиты. Снаряжение героя надевается отдельно.','Tatiana leads the squad. Gryphon fills the vehicle slot. Reliquary fills the vehicle weapon slot and can shield allies. Equip the hero’s personal gear separately.')
+ const note=faction?t('У Татьяны для слияния «Атомное сердце» нужны термальные ТС и ОТС. Пока её отряд в бою, огневая атака всех отрядов растёт на 12%, а шанс срабатывания навыков всех твоих ТС увеличивается на 15%. Отдельно проверь бонус термальных фишек в характеристиках отряда.','Tatiana’s Atomic Heart fusion needs a thermal vehicle and a thermal vehicle weapon. While her squad is fighting, all squads gain 12% Firepower and all your vehicles gain 15% skill activation chance. Check the thermal chip bonus separately in squad stats.'):t('В этом примере Татьяна ведёт отряд. «Грифон» занимает место транспортного средства (ТС). «Реликварий» занимает место оружия транспортного средства (ОТС) и может дать союзникам щиты. Снаряжение героя надевается отдельно.','In this example, Tatiana leads the squad. Gryphon fills the vehicle slot. Reliquary fills the vehicle weapon slot and can shield allies. Equip the hero’s personal gear separately.')
  return '<section class="reference trio"><h2>'+title+'</h2><div class="trio-grid">'+[art[4],art[5],'weapon'].map((key,j)=>artCard(key,units[j][lang])).join('')+'</div><p>'+note+'</p></section>'
 }
+let chosenGear=0
+function gearLevels(i){
+ const item=d5Items[i]
+ return table(item.name[lang],t(['Ур.','Новый бонус'],['Lv.','New bonus']),item.bonuses.map((pair,j)=>[10*(j+1),pair[lang]]))
+}
+function gearOverview(){
+ const decimal=n=>String(n).replace('.',t(',','.'))
+ function bars(title,d4,d5,unit=''){
+  return '<div class="gear-bars"><b>'+title+'</b>'+[d4,d5].map((v,i)=>'<div><span>D'+(4+i)+'</span><i aria-hidden="true" style="width:'+100*v/d5+'%"></i><strong>'+decimal(v)+unit+'</strong></div>').join('')+'</div>'
+ }
+ return '<section class="reference gear"><h2>'+t('Эпическая и легендарная броня на 20-м уровне','Epic vs. legendary armor at level 20')+'</h2><p>'+t('Сравним две строки в карточках плазменной брони D4 и брони Stellarcore D5.','Compare two stats on D4 Plasma Armor and D5 Stellarcore armor.')+'</p>'+
+ bars(t('Основная защита в очках','Base defense in points'),3.84,19.2)+
+ bars(t('Усиление получаемого щита','Shield received bonus'),1.8,9,'%')+
+ '<p>'+t('У D5 обе прибавки в пять раз выше. Ещё у неё есть 9% снижения входящего урона. Эти цифры относятся к самой вещи. Из них нельзя сделать вывод, что весь полк проживёт в пять раз дольше.','D5 gives five times as much of each bonus. It also lists 9% incoming damage reduction. These are item stats. They don’t imply a fivefold increase in regiment survival.')+'</p></section>'+
+ '<details class="more"><summary>'+t('А что с атакой? Сравнение пистолетов на 25-м уровне','What about attack? Two level 25 pistols')+'</summary><p>'+t('В предпросмотре улучшения «Пульса» D4 до 25-го уровня указано 8,02 очка огневой атаки. У «Сингулярности» D5 того же уровня в этой строке 40,1. Отдельно у неё есть +5% к наносимому урону. Сравнивай одинаковые строки. Очки атаки, проценты и пробитие влияют на урон по-разному.','The D4 Pulse upgrade preview shows 8.02 flat Firepower at level 25. A level 25 D5 Singularity shows 40.1 on the same line and a separate +5% damage dealt bonus. Compare matching stats. Flat attack, percentages and penetration affect damage differently.')+'</p></details>'+
+ '<section class="reference gear-steps"><h2>'+t('Что открывается на уровнях 10, 20, 30 и 40','What unlocks at levels 10, 20, 30 and 40')+'</h2><p>'+t('Выбери предмет D5. В таблице показаны дополнительные бонусы, которые открываются по мере прокачки. Базовые характеристики вещи растут отдельно.','Choose a D5 item. The table shows extra bonuses unlocked at each milestone. The item’s base stats grow separately.')+'</p><label>'+t('Предмет D5','D5 item')+'<select id="gear-select">'+d5Items.map((item,i)=>'<option value="'+i+'"'+(chosenGear===i?' selected':'')+'>'+item.name[lang]+'</option>').join('')+'</select></label><div id="gear-levels" aria-live="polite">'+gearLevels(chosenGear)+'</div></section>'
+}
 function weaponChoice(){
- return '<section class="reference trio"><h2>'+t('Два ОТС для Татьяны и «Грифона»','Two weapon choices for Tatiana and Gryphon')+'</h2><div class="trio-grid pair">'+artCard('weapon',t('Щиты','Shielding'))+artCard('p71',t('Урон по площади','Area damage'))+'</div><p>'+
- t('«Святость» даёт каждому отряду отдельный шанс получить «Могучий щит». Если передний ряд и так держится, попробуй Р71. Бомба бьёт по цели и врагам в радиусе одной клетки от неё. Урон зависит от огневой атаки ТС. Оба ОТС термальные, поэтому при замене условие слияния Татьяны сохранится.','Holiness gives each squad a separate chance to gain Mighty Shield. If your front line holds, try the P71. It hits the target and enemies within one tile of it. Damage scales with vehicle Firepower. Both weapons are thermal, so switching keeps Tatiana’s fusion requirement satisfied.')+'</p></section>'
+ return '<section class="reference trio"><h2>'+t('Пример замены ОТС в одном отряде','Example of a vehicle weapon swap')+'</h2><div class="trio-grid pair">'+artCard('weapon',t('Щиты','Shielding'))+artCard('p71',t('Урон по площади','Area damage'))+'</div><p>'+
+ t('Оставим в отряде Татьяну и «Грифона» и поменяем только ОТС. «Реликварий — Святость» даёт каждому отряду отдельный шанс получить «Могучий щит». Р71 наносит урон цели и врагам в радиусе одной клетки от неё. Урон зависит от огневой атаки ТС. Оба ОТС термальные, поэтому при замене меняется эффект оружия, а условие слияния «Атомное сердце» по-прежнему выполнено.','In this example, Tatiana and Gryphon stay in the squad. Only the vehicle weapon changes. Reliquary — Holiness gives each squad a separate chance to gain Mighty Shield. The P71 deals damage to the target and enemies within one tile of it. Damage scales with vehicle Firepower. Both weapons are thermal, so switching changes the weapon effect while keeping the requirements for Atomic Heart fusion satisfied.')+'</p></section>'
+}
+function modeGuide(){
+ return table(t('Что важно в каждом режиме','What matters in each mode'),t(['Режим','Какие отряды пригодятся'],['Mode','Squads to consider']),t([
+ ['Межзвёздный турнир','Стойкий передний отряд, поддержка в радиусе щитов и стрелки за ними. Здесь важна расстановка.'],
+ ['Галактическое кольцо','Стрелки, способные пережить прямую атаку, и поддержка, которая успеет их прикрыть. Цель выбираешь вручную.'],
+ ['Дуэль в поле','Несколько отрядов с близкой дальностью, которые могут одновременно бить одну цель.'],
+ ['Массовая война','Урон по площади против группы, защита от ответного огня и поддержка союзников.']
+ ],[
+ ['Interstellar Tournament','A durable front squad, support within shield range and shooters behind them. Starting positions matter here.'],
+ ['Galactic Ring','Shooters who can withstand direct attacks and support that can protect them in time. You pick targets manually.'],
+ ['Field duel','Squads with similar range that can hit the same target together.'],
+ ['Large-scale warfare','Area damage against tightly packed groups, protection from return fire and support for allies.']
+ ]))
+}
+function arenaRewards(){
+ return table(t('Пример наград турнира','Sample tournament rewards'),t(['Место','Жетоны в день','Итог сезона'],['Rank','Tokens per day','Season reward']),t([
+ ['101–150',600,'300 монет'],['81–100',800,'400 монет и 5 чертежей «Центавра»']
+ ],[['101–150',600,'300 coins'],['81–100',800,'400 coins and 5 Centaur blueprints']]))+
+ '<p>'+t('Например, переход со 101-го на 100-е место даёт на 200 жетонов в день больше. За неделю на этой позиции разница составит 1 400 жетонов. Сезонная награда зависит от места на финише. Сверь свою таблицу в разделе «Турнир → Ранг → Награды».','Moving from rank 101 to 100 earns 200 more tokens a day. Hold that rank for a week and the difference is 1,400 tokens. The season reward depends on your finishing rank. Check Tournament → Rank → Rewards for your season.')+'</p>'
+}
+function arenaFormation(){
+ return '<section class="reference field-plan"><h2>'+t('Пример расстановки на турнире','Tournament auto-battle example')+'</h2><div class="formation"><div class="opponent">'+t('Противник','Enemy')+'</div><div class="front">'+t('Танк','Tank')+'</div><div class="middle"><span>'+t('Щиты','Shields')+'</span><span>'+t('Усиление','Buffs')+'</span></div><div class="rear"><span>'+t('Стрелок','Shooter')+'</span><span>'+t('Стрелок','Shooter')+'</span></div></div><p>'+t('В этом примере танк выдвинут вперёд, чтобы принять первый удар. Проверь, дотягиваются ли щиты до него и достают ли стрелки до цели.','Here the tank starts out front to draw the first hit. Check that shields reach it and your shooters are in range.')+'</p></section>'
+}
+function energySources(){
+ return table(t('Где взять Ядро Энергии для D5','Where to get an Energy Core for D5'),t(['Магазин','Цена за одно ядро'],['Shop','Price per core']),t([
+ ['Арены','15 жетонов за место в турнире'],
+ ['Альянса','300 личных очков за задания и взносы'],
+ ['Трофеев','2 500 жетонов за победы над командирами на карте']
+ ],[
+ ['Arena','15 Arena Tokens from the tournament ranking'],
+ ['Alliance','300 personal points from missions and contributions'],
+ ['Trophy','2 500 Trophy Tokens from defeating commanders on the map']
+ ]))+'<p>'+t('Это три разные валюты. В магазине Арены лимит этой позиции составлял 50 ядер, в магазине альянса — 20. Перед покупкой сверь свой лимит, таймер обновления и рецепт вещи.','These are three separate currencies. The observed limits were 50 cores in the Arena Shop and 20 in the Alliance Shop. Check your purchase limit, refresh timer and recipe before spending.')+'</p>'
+}
+function ringRewards(){
+ return table(t('Кольцо · награда за одну победу','Ring rewards per win'),t(['Ранг','Билеты','Пластины'],['Rank','Tickets','Plates']),[
+  [t('Бронза','Bronze'),150,'5 000'],[t('Серебро','Silver'),250,'7 500'],[t('Золото','Gold'),350,'10 000'],[t('Мастер','Master'),450,'12 500'],[t('Король','King'),600,'15 000']
+ ])+'<p>'+t('Три победы в ранге «Золото» дают 1 050 галактических билетов и 30 000 пластин. В ранге «Мастер» за три победы выйдет 1 350 билетов и 37 500 пластин. Когда счётчик наград исчерпан, следующие матчи всё ещё влияют на рейтинг.','Three Gold wins earn 1 050 Galactic Tickets and 30 000 plates. Three Master wins earn 1 350 tickets and 37 500 plates. After the daily victory rewards run out, further matches still affect your rating.')+'</p>'+
+ '<details class="more"><summary>'+t('Галактический магазин и итог сезона','Galactic Shop and season rewards')+'</summary><p>'+t('Один чертёж «Центавра» стоит 1 000 билетов. За 100 билетов можно взять 100 Виталити батареек для улучшения аксессуаров или капсулу со случайной фишкой первого уровня. Детектор Звёздного Сдвига стоит 500 билетов. Проверь остаток покупок у каждого товара.','One Centaur blueprint costs 1,000 tickets. For 100 tickets you can get 100 Vitality Batteries for accessory upgrades or a capsule with a random level 1 faction chip. A Star Shift Detector costs 500 tickets. Check the remaining purchases for each item.')+'</p>'+
+ table(t('Награды за итоговый ранг','By final rank'),t(['Ранг','Чертежи «Центавра»','Виталити кристаллы'],['Rank','Centaur blueprints','Vitality Crystals']),[
+ [t('Бронза','Bronze'),10,20],[t('Серебро','Silver'),15,30],[t('Золото','Gold'),20,40],[t('Мастер','Master'),35,70],[t('Король','King'),50,100]
+ ])+'<p>'+t('Кристаллы нужны для изменения свойств эпических и более редких аксессуаров. За достижение нового ранга есть ещё разовая награда. Таблица доступна в «Галактическое кольцо → Ранг → Награды».','Crystals let you change properties on epic or higher accessories. Reaching a new rank also gives a separate one-time reward. See Galactic Ring → Rank → Rewards.')+'</p></details>'
+}
+function contributionExample(){
+ return '<section class="reference"><h2>'+t('Один взнос в AVG · пример для альянса 8-го уровня','One contribution in AVG · level 8 alliance example')+'</h2><p>'+t('В хранилище за 14 000 единиц одного ресурса дают 325 личных очков. Критический взнос может принести до ×5. В этом примере это до 1 625 очков за один раз. Сверь базовую награду под кнопками взноса в своём альянсе.','Contributing 14 000 units of a single resource gives 325 personal points here. A critical contribution can award up to 5× the points, or 1 625 in this example. Check the base reward below the contribution buttons in your alliance.')+'</p><p>'+
+ t('В магазине альянса Ядро Энергии стоит 300 очков. Даже одного обычного взноса хватит на ядро, и ещё 25 очков останется. Другие варианты — 1 000 пластин за 50 очков или универсальный легендарный шифр героя за 6 000. Прирост общего фонда рассчитывается отдельно.','An Energy Core costs 300 points in the Alliance Shop. One regular contribution covers it with 25 points left. Other options include 1,000 plates for 50 points or a universal legendary hero cipher for 6,000. Alliance fund gains are calculated separately.')+'</p></section>'
+}
+function chapterExtra(i,j){
+ if(i===5&&j===1)return energySources()
+ if(i===7&&j===2)return ringRewards()
+ if(i===8&&j===0)return contributionExample()
+ if(i===7&&j===0)return arenaRewards()
+ if(i===7&&j===1)return arenaFormation()
+ if(i===5&&j===4)return weaponChoice()
+ return ''
 }
 function picture(i){
  switch(i){
@@ -215,14 +287,14 @@ function picture(i){
    ['Лоррейн','Защита',5],['Татьяна','Усиление полка',7],['Билли','Ожог',4],['Юкико','Урон по площади',4],['Нингаль','Щиты',5]
   ],[['Lorraine','Defense',5],['Tatiana','Team buffs',7],['Billy','Burn',4],['Yukiko','Area damage',4],['Ningal','Shields',5]]))
   case 4:return '<section class="reference stars"><h2>'+t('Цена каждой новой звезды','Cost per new star')+'</h2><div class="star-grid">'+costs.map((cost,j)=>'<div><span>'+(j+1)+' ★</span><strong>'+(cost*5)+'</strong><small>'+t('чипов','chips')+'</small></div>').join('')+'</div></section>'+chipPanel()
-  case 5:return weaponChoice()+table(t('Что усиливать у героя','Match the stat to the skill'),t(['Способность','Характеристика'],['Skill','Stat']),t([
+  case 5:return gearOverview()+table(t('Что усиливать у героя','Match the stat to the skill'),t(['Способность','Характеристика'],['Skill','Stat']),t([
    ['Урон Юкико','Огневая атака'],['Прочность щита Нингаль','Атака энергии'],['Частота щитов Нингаль','Скорость атаки'],['Лечение Вульф','Основная защита']
   ],[['Yukiko’s damage','Firepower'],['Ningal’s shield strength','Energy attack'],['Ningal’s shield frequency','Attack speed'],['Wulf’s healing','Base defense']]))
   case 6:return unitDiagram(true)
-  case 7:return '<section class="reference field-plan"><h2>'+t('Пример расстановки в автобою','Sample auto-battle formation')+'</h2><div class="formation"><div class="opponent">'+t('Противник','Enemy')+'</div><div class="front">'+t('Танк','Tank')+'</div><div class="middle"><span>'+t('Щиты','Shields')+'</span><span>'+t('Усиление','Buffs')+'</span></div><div class="rear"><span>'+t('Стрелок','Shooter')+'</span><span>'+t('Стрелок','Shooter')+'</span></div></div><p>'+t('Первый удар принимает танк. Проверь, дотягиваются ли щиты до него и достают ли стрелки до цели.','The tank takes the first hit. Check that shields reach it and your shooters are in range.')+'</p></section>'
+  case 7:return modeGuide()
   case 8:return table(t('Порядок действий на день','Daily routine'),t(['Когда','Что сделать'],['When','What to do']),t([
-   ['При входе','Проверить схемы и выбрать исполина по значку груза'],['За 125 очков','Забрать схему из ящика миссий дня'],['Перед расходом запасов','Проверить тему Шоудауна'],['Перед боем','Сверить время и точку сбора с альянсом'],['До 00:00 UTC','Освободить место для пяти схем']
-  ],[['On login','Check schematics and pick a boss by its cargo icon'],['At 125 points','Claim the Daily Missions schematic'],['Before spending','Check the Showdown theme'],['Before battle','Confirm the alliance rally time and location'],['Before 00:00 UTC','Make room for five schematics']]))
+   ['При входе','Прочитать объявления альянса, проверить время сбора, запас схем и груз исполина'],['В хранилище','Проверить попытки и пополнить нужный ресурс'],['В Кольце','Проверить, сколько наград за победы осталось из трёх'],['На Арене','Сделать пять бесплатных вызовов в турнире и забрать 30 очков миссий'],['За 125 очков','Забрать схему из ящика миссий дня'],['Перед расходом запасов','Проверить тему Шоудауна'],['Перед боем','Сверить время и точку сбора с альянсом'],['До 00:00 UTC','Забрать награды миссий и освободить место для пяти схем']
+  ],[['On login','Read alliance notices and check rally time, schematics and boss cargo'],['In Storage','Check attempts and contribute the resource your alliance needs'],['In the Ring','Check how many of the three daily victory rewards remain'],['In the Arena','Use five free tournament challenges and claim 30 mission points'],['At 125 points','Claim the Daily Missions schematic'],['Before spending','Check the Showdown theme'],['Before battle','Confirm the alliance rally time and location'],['Before 00:00 UTC','Claim mission rewards and make room for five schematics']]))
   case 9:return table(t('Что переносится в новый сезон','What carries over'),t(['Остается','Сбрасывается'],['Keep','Reset']),t([
    ['Герои и специализации','Уровни героев'],['Транспорт и чертежи','Уровни транспорта'],['Чипы и фишки','Основные ресурсы'],['Аксессуары','Уровни зданий и резервисты']
   ],[['Heroes and specializations','Hero levels'],['Vehicles and blueprints','Vehicle levels'],['Hero and faction chips','Basic resources'],['Accessories','Building levels and reserves']]))
@@ -253,7 +325,7 @@ function reader(){
  '<div class="row chapter-head"><div class="label">'+t('Глава ','Chapter ')+num(i)+' / '+total+'</div>'+arrows(i,true)+'</div>'+
  '<div class="chapter-art"><img alt="" src="'+asset(art[i])+'"><div><small>'+stageOf(i).title[lang]+'</small><h1 tabindex="-1">'+c[1]+'</h1></div>'+galleryButton(i)+'</div><p class="lead">'+c[2]+'</p>'+
  picture(i)+
- '<div class="walkthrough">'+c.slice(3,-2).map((s,j)=>{const [h,p]=s.split('|');return '<section><h2><span>'+num(j)+'</span>'+h+'</h2><p>'+p+'</p></section>'}).join('')+'</div>'+
+ '<div class="walkthrough">'+c.slice(3,-2).map((s,j)=>{const [h,p]=s.split('|');return '<section><h2><span>'+num(j)+'</span>'+h+'</h2><p>'+p+'</p></section>'+chapterExtra(i,j)}).join('')+'</div>'+
  (i===2?supportBuildings():'')+
  '<details class="more"><summary>'+more+'</summary><p>'+example+'</p></details><label class="task"><input type="checkbox" id="done" '+(done.includes(i)?'checked':'')+'>'+c.at(-1)+'</label>'+
  arrows(i,false)+homeButton(false)+sources()+'</article></main>'
@@ -279,6 +351,12 @@ function render(){
  $('.who b').textContent=nick
  $('#logout').onclick=()=>{forgetPlayer();render();window.scrollTo(0,0)}
  if(mapOpen)return
+ if(profile.page===5){
+  $('#gear-select').onchange=e=>{
+   chosenGear=Number(e.target.value)
+   $('#gear-levels').innerHTML=gearLevels(chosenGear)
+  }
+ }
  if(profile.page===2){
   $('#build-from').onchange=e=>{
    buildFrom=Number(e.target.value)

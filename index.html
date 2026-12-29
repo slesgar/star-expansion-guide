@@ -301,6 +301,18 @@ button.brand{min-height:44px;padding:0}
 .bonus small{font-size:.88rem}
 .builds label{grid-template-columns:1fr 116px;font-size:.94rem}
 }
+.gear-bars,.gear-steps label{display:block;padding:0 20px 18px;line-height:1.45}
+.gear-bars div{display:grid;grid-template-columns:2em minmax(0,1fr) 4em;align-items:center;margin-top:7px;gap:8px;color:#c7afff;font-weight:800}
+.gear-bars div:last-child{color:var(--amber)}
+.gear-bars i{display:block;height:10px;background:currentColor;border-radius:2px}
+.gear-bars strong{text-align:right;font-variant-numeric:tabular-nums}
+.gear-steps select{display:block;height:46px;margin-top:8px;font-size:1rem;padding-left:10px}
+#gear-levels .reference{border:0;border-radius:0;margin:0}
+#gear-levels h2{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;padding:0}
+#gear-levels th:first-child{width:16%}
+@media(max-width:540px){.gear-bars,.gear-steps label{padding-inline:12px}.gear-steps select{padding-left:6px;padding-right:28px;background-position:right 8px center;font-size:.91rem}}
+.walkthrough .reference h2{display:block}
+.walkthrough .reference p{padding-inline:18px}
 </style>
 </head>
 <body><div id="app"></div><dialog id="join"></dialog><dialog id="viewer" aria-labelledby="vehicle-title"><button class="close">×</button><img alt=""><h2 id="vehicle-title"></h2></dialog>

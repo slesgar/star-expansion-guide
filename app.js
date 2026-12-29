@@ -9,6 +9,7 @@ const icons={
  exit:'<path d="M11 3H4v18h7M9 12h12m-5-5 5 5-5 5"/>'
 }
 function icon(name){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+icons[name]+'</svg>'}
+const asset=name=>name+'.webp'
 const memory=new Map()
 let transient=false
 function save(k,v){memory.set(k,v);try{localStorage.setItem('avg-guide:'+k,JSON.stringify(v))}catch{transient=true}}
@@ -83,7 +84,7 @@ function contents(){
  return '<main class="overview"><div class="map-intro"><div><div class="label">Star Expansion</div><h1 tabindex="-1">'+t('План развития','Progression guide')+'</h1><p>'+t('Начни с базы или выбери задачу, которая сейчас мешает расти.','Start with your base or pick the question that’s holding you back.')+'</p></div>'+
  '<button class="primary resume" data-page="'+n+'">'+(profile.started?t('Продолжить','Resume'):t('Начать с первой главы','Start chapter one'))+ (profile.started?' · '+num(n):'')+icon('right')+'</button></div>'+
  '<div class="stage-grid">'+stages.map((s,k)=>'<section class="stage">'+
- '<div class="scene"><img src="'+art[s.image]+'.webp" alt=""><div><small>'+t('Этап ','Stage ')+num(k)+'</small><h2>'+s.title[lang]+'</h2><p>'+s.hint[lang]+'</p></div></div>'+
+ '<div class="scene"><img src="'+asset(art[s.image])+'" alt=""><div><small>'+t('Этап ','Stage ')+num(k)+'</small><h2>'+s.title[lang]+'</h2><p>'+s.hint[lang]+'</p></div></div>'+
  '<div class="stage-links">'+chapterList(s,true)+'</div></section>').join('')+'</div></main>'
 }
 function table(title,headers,rows){
@@ -106,7 +107,7 @@ function picture(i){
    ['Урон Юкико','Огневая атака'],['Прочность щита Нингаль','Атака энергии'],['Частота щитов Нингаль','Скорость атаки'],['Лечение Вульф','Основная защита']
   ],[['Yukiko’s damage','Firepower'],['Ningal’s shield strength','Energy attack'],['Ningal’s shield frequency','Attack speed'],['Wulf’s healing','Base defense']]))
   case 6:return '<section class="reference trio"><h2>'+t('Один отряд, одна стихия','One squad, one element')+'</h2><div class="trio-grid">'+
-   [4,3,5].map((a,j)=>'<div><img src="'+art[a]+'.webp" alt=""><b>'+t(['Герой','Транспорт','Оружие ТС'],['Hero','Vehicle','Vehicle weapon'])[j]+'</b></div>').join('')+'</div><p>'+t('Для примера подбери все три компонента термальной стихии. Проверь, появился ли бонус термальных фишек в характеристиках.','Try a thermal hero, vehicle and weapon. Look for the thermal chip bonus in the resulting squad stats.')+'</p></section>'
+   [art[4],art[5],'weapon'].map((a,j)=>'<div><img src="'+asset(a)+'" alt=""><b>'+t(['Герой','Транспорт','Оружие ТС'],['Hero','Vehicle','Vehicle weapon'])[j]+'</b></div>').join('')+'</div><p>'+t('Для примера подбери все три компонента термальной стихии. Проверь, появился ли бонус термальных фишек в характеристиках.','Try a thermal hero, vehicle and weapon. Look for the thermal chip bonus in the resulting squad stats.')+'</p></section>'
   case 7:return '<section class="reference field-plan"><h2>'+t('Пример расстановки в автобою','Sample auto-battle formation')+'</h2><div class="formation"><div class="opponent">'+t('Противник','Enemy')+'</div><div class="front">'+t('Танк','Tank')+'</div><div class="middle"><span>'+t('Щиты','Shields')+'</span><span>'+t('Усиление','Buffs')+'</span></div><div class="rear"><span>'+t('Стрелок','Shooter')+'</span><span>'+t('Стрелок','Shooter')+'</span></div></div><p>'+t('Первый удар принимает танк. Проверь, дотягиваются ли щиты до него и достают ли стрелки до цели.','The tank takes the first hit. Check that shields reach it and your shooters are in range.')+'</p></section>'
   case 8:return table(t('Порядок действий на день','Daily routine'),t(['Когда','Что сделать'],['When','What to do']),t([
    ['При входе','Собрать добычу, начать стройку и обучение'],['Перед расходом запасов','Проверить тему Шоудауна'],['Перед боем','Сверить время и точку сбора с альянсом'],['Перед выходом','Забрать награды и отправить PB2']
@@ -116,6 +117,19 @@ function picture(i){
   ],[['Heroes and specializations','Hero levels'],['Vehicles and blueprints','Vehicle levels'],['Hero and faction chips','Basic resources'],['Accessories','Building levels and reserves']]))
  }
 }
+function galleryButton(i){
+ if(!vehicles[i])return ''
+ return '<button class="enlarge" data-view aria-haspopup="dialog"><span aria-hidden="true">⤢</span>'+t('Рассмотреть ТС','View vehicles')+'</button>'
+}
+function viewVehicles(i){
+ const viewer=$('#viewer')
+ viewer.querySelector('img').src=asset(art[i])
+ viewer.querySelector('h2').textContent=vehicles[i][lang]
+ viewer.querySelector('button').ariaLabel=t('Закрыть','Close')
+ viewer.querySelector('button').onclick=()=>viewer.close()
+ viewer.onclick=e=>{if(e.target===viewer)viewer.close()}
+ viewer.showModal()
+}
 function reader(){
  const i=profile.page,c=chapters[i].map(pair=>pair[lang]),total=chapters.length,done=profile.done
  const nav=stages.map((s,k)=>'<div class="group-title">'+num(k)+' &nbsp; '+s.title[lang]+'</div>'+chapterList(s,false)).join('')
@@ -123,7 +137,7 @@ function reader(){
  return '<main><aside><button id="map" data-map>'+icon('grid')+t('Карта гайда','Guide map')+'</button><div class="progress"><span>'+t('Мой прогресс','My progress')+' &nbsp;'+done.length+' / '+total+'</span></div><progress max="'+total+'" value="'+done.length+'"></progress><nav id="toc">'+nav+'</nav>'+invite()+'</aside><article>'+
  (transient?'<p>'+t('Браузер запретил сохранение. Прогресс доступен до перезагрузки.','Storage is disabled. Progress lasts until you reload.')+'</p>':'')+
  '<div class="row chapter-head"><div class="label">'+t('Глава ','Chapter ')+num(i)+' / '+total+'</div>'+arrows(i,true)+'</div>'+
- '<div class="chapter-art"><img alt="" src="'+art[i]+'.webp"><div><small>'+stageOf(i).title[lang]+'</small><h1 tabindex="-1">'+c[1]+'</h1></div></div><p class="lead">'+c[2]+'</p>'+
+ '<div class="chapter-art"><img alt="" src="'+asset(art[i])+'"><div><small>'+stageOf(i).title[lang]+'</small><h1 tabindex="-1">'+c[1]+'</h1></div>'+galleryButton(i)+'</div><p class="lead">'+c[2]+'</p>'+
  picture(i)+
  '<div class="walkthrough">'+c.slice(3,-2).map((s,j)=>{const [h,p]=s.split('|');return '<section><h2><span>'+num(j)+'</span>'+h+'</h2><p>'+p+'</p></section>'}).join('')+'</div>'+
  '<details class="more"><summary>'+more+'</summary><p>'+example+'</p></details><label class="task"><input type="checkbox" id="done" '+(done.includes(i)?'checked':'')+'>'+c.at(-1)+'</label>'+
@@ -176,6 +190,7 @@ function render(){
 app.onclick=e=>{
  const b=e.target.closest('button')
  if(!b)return
+ if(b.hasAttribute('data-view'))return viewVehicles(profile.page)
  if(b.hasAttribute('data-map')){mapOpen=true;render();window.scrollTo(0,0);$('h1').focus({preventScroll:true});return}
  if(b.hasAttribute('data-join'))return showInvite()
  if(b.dataset.level)return updateLevel(b.dataset.level)
@@ -194,7 +209,7 @@ function openPage(i){
  window.scrollTo(0,0);$('h1').focus({preventScroll:true})
 }
 document.addEventListener('keydown',e=>{
- if(!nick||mapOpen||dialog.open||e.defaultPrevented||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||e.repeat||e.target.closest('input,select,textarea,[contenteditable]'))return
+ if(!nick||mapOpen||dialog.open||$('#viewer').open||e.defaultPrevented||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||e.repeat||e.target.closest('input,select,textarea,[contenteditable]'))return
  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
   e.preventDefault()
   openPage(profile.page+(e.key==='ArrowLeft'?-1:1))

@@ -1,4 +1,4 @@
-const version='1.1.0'
+const version='1.2.0'
 const alliance={author:'Slesgar',tag:'AVG',name:'AVENGERS',officers:['Slesgar','Commander-','Лейка','Алекс60','Сергей210977','Vetter']}
 const limits=[3,3,3,6,7,8,10,11,12,13,15,18,20,22,25,25,25,25,25,25,25,25,25,25,25]
 const milestones=[1,4,7,12,15]
@@ -113,10 +113,16 @@ const chapters=[
 const stages=[
  {pages:[0,1],image:0,title:['Пять отрядов','Five squads'],hint:['Доведи базу до уровня 15','Reach base level 15']},
  {pages:[2,3],image:3,title:['Сильный полк','A stronger regiment'],hint:['Увеличь лимиты и собери пятерку','Raise limits and build your lineup']},
- {pages:[4,5,6],image:4,title:['Герои и техника','Heroes and vehicles'],hint:['Распредели опыт, чипы и вещи','Allocate EXP, chips and gear']},
- {pages:[7,8,9],image:8,title:['Бои и сезон','Battles and seasons'],hint:['Подготовься к боям и событиям','Prepare for battles and events']}
+ {pages:[4,5,6],image:6,title:['Герои и техника','Heroes and vehicles'],hint:['Распредели опыт, чипы и вещи','Allocate EXP, chips and gear']},
+ {pages:[7,8,9],image:7,title:['Бои и сезон','Battles and seasons'],hint:['Подготовься к боям и событиям','Prepare for battles and events']}
 ]
 const art=['cover','resources','science','tank','commander','equipment','circuit','battle','alliance','season']
+const vehicles={
+ 3:['Призма и Высший примат','Prism and Apex Primate'],
+ 5:['Грифон','Gryphon'],
+ 6:['Апостол и Ковчег','Apostle and Ark'],
+ 7:['Дикобраз и Грозовая турбина','Porcupine and Storm Turbine']
+}
 const briefs=[
  ['Когда откроется новый отряд','When your next squad unlocks'],
  ['Где искать ресурсы для стройки','Where to find building materials'],
@@ -130,4 +136,4 @@ const briefs=[
  ['Что сохранится после сброса','What survives a season reset']
 ]
 const stageOf=i=>stages.find(s=>s.pages.includes(i))
-if(typeof module!=='undefined')module.exports={route,gap,chapters,limits,version,stages,art,stageOf,briefs}
+if(typeof module!=='undefined')module.exports={route,gap,chapters,limits,version,stages,art,stageOf,briefs,vehicles}

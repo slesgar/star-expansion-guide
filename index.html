@@ -267,8 +267,16 @@ aside{column-gap:8px}
 #map{font-size:.84rem}
 th,td{font-size:.87rem;padding:8px}
 }
+.chapter-art:has(.enlarge){padding-bottom:52px}
+.enlarge{display:flex;align-items:center;position:absolute;bottom:8px;right:10px;gap:6px;height:39px;padding:0 12px;background:#06101ee6;color:#fff;border:1px solid #ffffff4a;border-radius:7px;font-size:.8rem}
+.enlarge span{color:var(--amber);font-size:1.4rem}
+.enlarge:hover{background:#223448}
+#viewer{padding:0;max-width:min(94vw,960px);max-height:94svh}
+#viewer img{display:block;width:100%;max-height:76svh;object-fit:contain;background:#070e17}
+#viewer h2{font-size:clamp(1rem,2.2vw,1.35rem);margin:16px 20px}
+#viewer button{background:#071321eb;border-radius:50%;width:44px;height:44px;color:white}
 </style>
 </head>
-<body><div id="app"></div><dialog id="join"></dialog>
+<body><div id="app"></div><dialog id="join"></dialog><dialog id="viewer" aria-labelledby="vehicle-title"><button class="close">×</button><img alt=""><h2 id="vehicle-title"></h2></dialog>
 <noscript>Включи JavaScript, чтобы открыть гайд. Enable JavaScript to open the guide.</noscript>
 <script src="guide.js"></script><script src="app.js"></script></body></html>

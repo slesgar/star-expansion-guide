@@ -1,4 +1,4 @@
-const version='1.5.0'
+const version='1.6.0'
 const units=[['Герой','Hero'],['ТС','Vehicle'],['ОТС','Vehicle weapon']]
 const alliance={author:'Slesgar',tag:'AVG',name:'AVENGERS',officers:['Slesgar','Commander-','Лейка','Алекс60','Сергей210977','Vetter']}
 const limits=[3,3,3,6,7,8,10,11,12,13,15,18,20,22,25,25,25,25,25,25,25,25,25,25,25]
@@ -107,7 +107,7 @@ const chapters=[
 ["Пополни хранилище|Открой «Альянс → Хранение → Ресурсы альянса». Выбери провиант, энергию или металл с учётом потребностей клана и ближайшей стройки. Попытки восстанавливаются по таймеру, одновременно можно накопить пять. Если видишь 5/5, используй доступные взносы, чтобы освободить место для новых. Пять взносов за день дают 15 очков в «Миссиях дня».", "Restock alliance supplies|Open Alliance → Storage → Alliance Resources. Choose food, energy or metal based on the alliance’s needs and your next build. Attempts refill on a timer and you can hold five. At 5/5, contribute to make room for the next refill. Five contributions earn 15 Daily Mission points."],
 ["На что идут ресурсы и фонд|Провиант, энергия и металл нужны для маяков, политик альянса и вызова Дредвирма. Для объявления войны стратегическому пункту нужен отдельный фонд. Его пополняют взносы, бои с роями и исполинами, турнир, разведмиссии и получение трофеев. Дневной предел пополнения — 10 000, вместимость — 15 000. Даже когда фонд полон, у альянса могут заканчиваться обычные ресурсы.", "Where contributions go|Food, energy and metal pay for beacons, alliance policies and Dreadwyrm summons. Declaring war on a strategic point uses a separate fund. Contributions, swarm and boss fights, tournament participation, intel missions and trophies help fill it. The fund can gain 10 000 per day and hold 15 000. Even with a full fund, alliance resources can run low."],
 ["Помоги своим между боями|Загляни в «Помощь», откликнись на запросы союзников и попроси помощь с обучением резервистов и исследованиями. Забирай личные задания каждый день. За них и за взносы ты получаешь очки для магазина альянса. Совместные миссии обновляются по понедельникам в 00:00 UTC. Рои, разведка и захваты могут одновременно идти в личный и общий зачёт.", "Support teammates between fights|Open Help, respond to requests and ask for help with reserve training and research. Claim personal missions daily. Missions and donations earn points for the Alliance Shop. Shared missions reset on Mondays at 00:00 UTC. Swarms, intel and captures can count toward both personal and shared goals."],
-["Подготовься к захвату|Уточни время и точку сбора у офицера. Пополни отряды и оставь резерв для повторного выхода. Если доступно плановое развёртывание, назначенные отряды переместятся на сбор за пять минут до боя. Войди в зону цели вместе с союзниками. Погоня за одним противником за пределами зоны может замедлить захват.", "Prepare for a capture|Confirm the time and rally point with an officer. Refill your squads and keep reserves for a second push. When scheduled deployment is available, assigned squads teleport to the rally point five minutes before battle. Enter the objective zone together. Chasing a single opponent out of the zone can slow the capture."],
+["Подготовься к захвату|Проход открывает путь дальше. Лаборатория ускоряет обучение, а солнечная батарея и центр мониторинга повышают урон всего альянса. Уточни время и точку сбора у офицера. Пополни отряды и оставь резерв для повторного выхода. Если доступно плановое развёртывание, назначенные отряды переместятся на сбор за пять минут до боя. Войди в зону цели вместе с союзниками. Погоня за одним противником за пределами зоны может замедлить захват.", "Prepare for a capture|Passes open routes. Labs speed up training, while the solar array and monitoring center boost damage across the alliance. Confirm the time and rally point with an officer. Refill your squads and keep reserves for a second push. When scheduled deployment is available, assigned squads teleport to the rally point five minutes before battle. Enter the objective zone together. Chasing a single opponent out of the zone can slow the capture."],
 ["Доведи осаду до конца|Сначала альянсу нужно заполнить шкалу и получить право на оккупацию. Затем уничтожьте защитника и атакуйте сам пункт. Его бонусы получит весь альянс, а участникам осады положены отдельные награды. После боя открой «Альянс → Награды». В «Припасах» забирай ежедневную выдачу, в «Добыче» проверяй таймеры ящиков.", "Finish the siege|First fill the occupation bar to secure the right to take the point. Then defeat the defender and attack the point itself. Its benefits apply to the alliance, with separate rewards for siege participants. Open Alliance → Rewards after the fight. Claim daily Supplies and check chest timers under Loot."],
 ["Приходи на Дредвирма и другие события|Проверь время призыва и найди место боя через «Войны альянса». За участие дают Виталити кристаллы и ресурсы. За победу участники дополнительно получают монеты, батарейки и опыт. Следи за объявлениями о совместной охоте, вызовах альянса и Шоудауне. Если пропускаешь сбор, всё равно можно выполнить задания и пополнить хранилище.", "Join Dreadwyrm and other events|Check the summon time and find the fight under Alliance Wars. Participation earns Vitality Crystals and resources. A kill also rewards participants with coins, batteries and EXP. Watch for joint hunts, alliance challenges and Showdown announcements. Even if you miss a rally, you can still complete missions and restock supplies."],
 ['Перед крупной тратой|С КЦ 12 проверь участие альянса в Шоудауне. Открой тему дня до расхода запасов. Если завтра засчитывают шифры и замена героя терпит, сохрани их до завтра. Откладывать из-за очков пятый отряд обычно невыгодно.','Before a big spend|From CC 12, check whether your alliance is in Showdown. Look at the daily theme before using stockpiles. If ciphers score tomorrow and your hero upgrade can wait, save them. Delaying your fifth squad just for points is usually a poor trade.'],
@@ -188,11 +188,72 @@ const schemePlan=(stock,capacity)=>Math.max(0,stock+5-capacity)
 const stageOf=i=>stages.find(s=>s.pages.includes(i))
 if(typeof module!=='undefined')module.exports={route,gap,chapters,limits,version,stages,art,stageOf,briefs,vehicles,schemePlan,units,buildingStats}
 
-const seasonDefaults={supply:30,kills:35,captures:true,ss:true,crusade:true,dash:true,growth:true}
+const sites=[
+ ['Станция хранения энергии','Energy storage station',4,100,1,1,'Атака энергии +1%','Energy attack +1%'],
+ ['Проход Филипа','Philip Pass',9,100,1,0,'Доступ в новую зону','Access to the next zone'],
+ ['Региональный форпост','Regional outpost',10,200,1,2,'Основная защита +5%','Base defense +5%'],
+ ['Лаборатория гродов','Grod laboratory',12,300,1,1,'Скорость обучения +5%','Training speed +5%'],
+ ['Центр управления полётами','Flight control center',14,300,1,2,'Основная защита +6%','Base defense +6%'],
+ ['Проход Дюма','Dumas Pass',15,100,1,0,'Доступ в новую зону','Access to the next zone'],
+ ['Солнечная батарея','Solar array',16,300,2,2,'Весь наносимый урон +3%','All damage dealt +3%'],
+ ['Центр мониторинга','Monitoring center',18,500,3,3,'Весь наносимый урон +5%','All damage dealt +5%']
+]
+function siegeLoot(states,held){
+ const result={shared:0,personal:0,pods:0,chests:0,first:0}
+ sites.forEach((site,i)=>{
+  if(!states[i])return
+  result.shared+=50
+  result.chests+=site[5]*held[i]
+  if(states[i]===2){
+   result.first++
+   result.personal+=site[3]
+   result.pods+=site[4]
+  }
+ })
+ return result
+}
+const seasonDefaults={supply:30,kills:35,captures:true,ss:true,crusade:true,dash:true,min8:true,min12:true,min16:true,growth:true,sites:sites.map(()=>2),held:sites.map(()=>10)}
+function selectedSieges(s){
+ return siegeLoot(s.captures?s.sites:[],s.held)
+}
 function seasonCoins(s){
  const base=40*50+8*100
  const prizes=(s.ss?2000:0)+(s.crusade?2000:0)+(s.dash?3900:0)
- const member=base+s.supply*80+(s.captures?400:0)+prizes
- const active=member+s.kills*50+(s.captures?1900:0)+(s.growth?700:0)
- return {daily:[70,150,200],totals:[base,member,active],prizes}
+ const {shared,personal}=selectedSieges(s)
+ const minimum=(s.ss?500:0)+(s.crusade?500:0)+(s.dash?((s.min8?288:0)+(s.min12?488:0)+(s.min16?1100:0)):0)
+ const common=base+s.supply*80+shared
+ const member=common+minimum
+ const active=common+prizes+s.kills*50+personal+(s.growth?700:0)
+ return {daily:[70,150,200],totals:[base,member,active],prizes,minimum}
+}
+const lootDefaults={won:5,lost:0,daysWon:30,beaconDays:30,level:1,missions:120,sharedGoals:15,donations:200,rate:325,extra:0,cycles:6,priority:0,stock:0}
+function allianceLoot(s,l){
+ const {pods,chests,shared,personal}=selectedSieges(s)
+ const {level,won,lost,daysWon}=l
+ const points=l.missions*1000+l.sharedGoals*3000+l.donations*l.rate+l.extra
+ const weekly=5*won+3*lost
+ const fusion=daysWon*100+won*300+lost*200
+ const freePlates=l.sharedGoals*3000+l.beaconDays*9000+daysWon*2000+won*2000+lost*1000
+ const batteries=won*400+lost*200+s.kills*[300,350,400,450,500,550,600,600,650,650,700,700][level-1]
+ const exp=s.kills*(level+1)*20000
+ const basic=s.kills*(15+5*level)*10000
+ const bossCrystals=2*s.kills
+ return {shared,personal,pods,chests,points,weekly,fusion,freePlates,batteries,exp,basic,bossCrystals}
+}
+
+// Unit price, maximum items per observed Alliance Shop cycle (level 8).
+const allianceStock={gear:[300,20],cipher:[6000,5],pack:[50,30],toby:[1000,10],energy:[1500,10],synthesis:[200,20]}
+function spendPoints(points,cycles,priority){
+ const order=[
+  ['gear','cipher','pack','toby','energy','synthesis'],
+  ['cipher','gear','toby','pack','energy','synthesis'],
+  ['pack','gear','synthesis','energy','cipher','toby']
+ ][priority]
+ const goods={points,left:points}
+ for(const key of order){
+  const [price,limit]=allianceStock[key]
+  goods[key]=Math.min(limit*cycles,Math.floor(goods.left/price))
+  goods.left-=goods[key]*price
+ }
+ return goods
 }

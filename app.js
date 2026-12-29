@@ -267,194 +267,57 @@ function contributionExample(){
  return '<section class="reference"><h2>'+t('Один взнос в AVG · пример для альянса 8-го уровня','One contribution in AVG · level 8 alliance example')+'</h2><p>'+t('В хранилище за 14 000 единиц одного ресурса дают 325 личных очков. Критический взнос может принести до ×5. В этом примере это до 1 625 очков за один раз. Сверь базовую награду под кнопками взноса в своём альянсе.','Contributing 14 000 units of a single resource gives 325 personal points here. A critical contribution can award up to 5× the points, or 1 625 in this example. Check the base reward below the contribution buttons in your alliance.')+'</p><p>'+
  t('В магазине альянса Ядро Энергии стоит 300 очков. Даже одного обычного взноса хватит на ядро, и ещё 25 очков останется. Другие варианты — 1 000 пластин за 50 очков или универсальный легендарный шифр героя за 6 000. Прирост общего фонда рассчитывается отдельно.','An Energy Core costs 300 points in the Alliance Shop. One regular contribution covers it with 25 points left. Other options include 1,000 plates for 50 points or a universal legendary hero cipher for 6,000. Alliance fund gains are calculated separately.')+'</p></section>'
 }
-const season={...seasonDefaults,sites:[...seasonDefaults.sites],held:[...seasonDefaults.held]}
 const coins=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,' ')
-function seasonResults(){
- const {daily,totals,prizes,minimum}=seasonCoins(season)
- const names=t(['Без альянса','Без участия · низкие места','Активный боец · лидеры'],['Solo','Passive · low ranks','Active · top ranks'])
- return names.map((name,i)=>'<div class="income"><strong>'+name+'</strong><span>'+daily[i]+' '+t('в день¹','per day¹')+'</span><b>'+coins(totals[i])+'</b>'+
- '<div><i style="width:'+100*totals[i]/18900+'%"></i></div><small>≈ '+Math.round(totals[i]/40)+' '+t('в сутки с учётом разовых наград','per day including one-off rewards')+'</small></div>').join('')+
- '<p>'+t('Призовые за ранг и места — ','Ranking payouts · ')+'<b>'+coins(minimum)+'</b>'+t(' у пассивного игрока и ',' for a passive member and ')+'<b>'+coins(prizes)+'</b>'+t(' у активного. Разница в монетах — ',' for an active member. Of the ')+coins(totals[2]-totals[1])+t('. Из них личное участие даёт ',' extra coins, personal participation adds ')+coins(totals[2]-totals[1]-prizes+minimum)+t(', результаты альянса — ',', alliance results add ')+coins(prizes-minimum)+'.</p>'
-}
-const loot={...lootDefaults}
-function siteChoices(){
- return '<div id="site-list" '+(season.captures?'':'hidden')+'><p>'+t('За первую оккупацию каждый получает 50 монет. Укажи, где ты сам участвовал впервые. За повторный захват того же объекта второй раз награду не считай. Впиши дни владения для расчёта ящиков.','Each first occupation pays every member 50 coins. Mark your own first participation. Do not count a recapture twice. Enter days held for the chest estimate.')+'</p>'+
- sites.map((site,i)=>{
-  const name=site[lang]+' · '+site[2]
-  return '<div class="objective"><strong>'+name+'</strong><small>'+site[6+lang]+'</small>'+
-   '<span>'+t('Участнику дополнительно ','Participation adds ')+site[3]+t(' монет · капсулы ×',' coins · capsules ×')+site[4]+'</span>'+
-   '<select id="site-'+i+'" aria-label="'+name+'">'+t(['Не захватили','Только альянс','Я участвовал'],['Not captured','Alliance only','I took part']).map((x,k)=>'<option value="'+k+'" '+(season.sites[i]===k?'selected':'')+'>'+x+'</option>').join('')+'</select>'+
-   (site[5]?'<label>'+t('Ящиков в день ×','Chests per day ×')+site[5]+t(' · дней',' · days')+'<input aria-label="'+name+t(' · дней удержания',' · days held')+'" type="number" inputmode="numeric" id="hold-'+i+'" min="0" max="40" value="'+season.held[i]+'" '+(!season.sites[i]?'disabled':'')+'></label>':'')+'</div>'
- }).join('')+'</div>'
-}
-function siegeResults(){
- const a=selectedSieges(season)
- return '<p>'+t('Каждому в альянсе ','Each member gets ')+'<b>'+coins(a.shared)+'</b>'+t(' монет. За твоё участие ещё ',' coins. Your participation adds ')+'<b>'+coins(a.personal)+'</b>'+t(' монет. Обычных капсул V1.0 — ',' coins. Regular V1.0 capsules · ')+a.pods+t('. Ящиков за первый захват — ','. First capture chests · ')+a.first+t('. Ящиков за удержание — ','. Holding chests · ')+coins(a.chests)+'.</p>'
-}
-function rewardRows(rows){
- return '<dl class="resource-lines">'+rows.map(([n,v])=>'<div><dt>'+n+'</dt><dd>'+v+'</dd></div>').join('')+'</dl>'
-}
-function lootResults(){
- const a=allianceLoot(season,loot)
- const g=spendPoints(a.points,loot.cycles,loot.priority)
- const pool=loot.stock+g.gear
- const passive=spendPoints(loot.sharedGoals*3000,loot.cycles,loot.priority)
- const passivePlates=loot.beaconDays*9000+loot.sharedGoals*3000+passive.pack*1000
- const tickets=season.ss?2000:0
- const eventCrystals=season.crusade?200:0
- const stats=[
-  [t('Легендарные шифры','Legendary ciphers'),a.weekly+g.cipher,a.weekly,g.cipher],
-  [t('Ядра Энергии для D5','D5 Energy Cores'),g.gear,0,g.gear],
-  [t('Пластины','Plates'),a.freePlates+1000*g.pack,a.freePlates,1000*g.pack],
-  [t('Ядра синтеза','Fusion Cores'),a.fusion+g.synthesis,a.fusion,g.synthesis]
- ]
- return '<div class="reward-grid">'+stats.map(([label,total,direct,shop])=>'<div><span>'+label+'</span><b>'+coins(total)+'</b><small>'+coins(direct)+' + '+coins(shop)+'</small></div>').join('')+'</div>'+
- '<p>'+t('Под итогами указаны прямые награды плюс покупки. Один легендарный шифр можно обменять на один шифр подходящего героя. На первые две звезды нужно 75. Осталось собрать ','Each total shows direct rewards plus purchases. Exchange a legendary cipher for one matching hero cipher. Two stars cost 75 from scratch. Still needed · ')+'<b>'+Math.max(0,75-a.weekly-g.cipher)+'</b>.</p>'+
- '<p>'+t('Пистолет D5 требует 350 ядер. С учётом твоего запаса доступно ','A D5 pistol costs 350 cores. Including your starting stock, you have ')+coins(pool)+t('. Хватит на ','. Enough for ')+'<b>'+Math.floor(pool/350)+'</b>'+t(' шт. До следующего не хватает ',' pistol(s). For the next one you need ')+(350-pool%350)+t(' ядер. Сверь рецепт своей вещи на фабрике.',' more cores. Check the recipe for your item in the factory.')+'</p>'+
- '<h3>'+t('На что уйдут очки альянса','Your Alliance Shop plan')+'</h3>'+
- rewardRows([
-  [t('Личные миссии','Personal missions'),coins(loot.missions*1000)],
-  [t('Совместные миссии','Shared missions'),coins(loot.sharedGoals*3000)],
-  [t('Взносы и дополнительные очки','Contributions and extra points'),coins(loot.donations*loot.rate+loot.extra)],
-  [t('Всего очков','Total points'),coins(a.points)],
-  [t('Потрачено / осталось','Used / left'),coins(a.points-g.left)+' / '+coins(g.left)]
- ])+
- '<p>'+t('Покупки по порядку. В скобках указан расход очков.','Purchases in order, with points spent in parentheses.')+'</p>'+
- rewardRows(Object.keys(g).filter(k=>allianceStock[k]&&g[k]).map(k=>[shopNames[k][lang],coins(g[k])+' ('+coins(g[k]*allianceStock[k][0])+')']))+
- '<h3>'+t('Другие награды бойца','Other rewards')+'</h3>'+
- rewardRows([
-  [t('Провиант, энергия и металл, каждого','Food, energy and metal, each'),coins(a.basic)],
-  [t('Опыт героев','Hero EXP'),coins(a.exp)],
-  [t('Виталити батарейки','Vitality Batteries'),coins(a.batteries)],
-  [t('Виталити кристаллы','Vitality Crystals'),a.bossCrystals],
-  [t('Обычные / первоклассные капсулы','Regular / premium capsules'),a.pods+' / '+Number(season.ss)],
-  [t('Жетоны завоевателя','Conqueror Tokens'),coins(tickets)],
-  [t('Энергокристаллы с покупками','Energy crystals incl. purchases'),eventCrystals+g.energy],
-  [t('Ящики «Крестоносцев»','Crusaders crates'),season.crusade?6:0]
- ])+
- '<h3>'+t('Если только забирать общие награды','If you only collect shared rewards')+'</h3>'+
- '<p>'+t('Без альянса из этих источников получишь 0. У пассивного бойца есть очки за совместные миссии и тот же порядок покупок. При низких местах итог такой.','Solo players earn zero from these sources. A passive player spends shared mission points in the same order and gets the lowest paid ranks.')+'</p>'+
- rewardRows([
-  [t('Очки за общие цели','Shared mission points'),coins(passive.points)],
-  [t('Шифры / чипы Тоби','Ciphers / Toby chips'),passive.cipher+' / '+passive.toby],
-  [t('Ядра Энергии / синтеза','Energy / Fusion Cores'),passive.gear+' / '+passive.synthesis],
-  [t('Пластины с покупками','Plates incl. purchases'),coins(passivePlates)],
-  [t('Жетоны завоевателя','Conqueror Tokens'),season.ss?500:0],
-  [t('Энергокристаллы с покупками','Energy crystals incl. purchases'),(season.crusade?100:0)+passive.energy],
-  [t('Ящики «Крестоносцев»','Crusaders crates'),season.crusade?1:0]
- ])
-}
-const shopNames={
- gear:['Ядра Энергии','Energy Cores'],cipher:['Легендарные шифры','Legendary ciphers'],
- pack:['Пластины ×1 000','Plates ×1 000'],toby:['Чипы Тоби Эрнеста','Toby Ernest chips'],
- energy:['Энергокристаллы','Energy crystals'],synthesis:['Ядра синтеза','Fusion Cores']
-}
-function lootPanel(){
- const field=(k,label,min,max)=>'<label>'+label+'<input type="number" inputmode="numeric" id="loot-'+k+'" min="'+min+'" max="'+max+'" value="'+loot[k]+'"></label>'
- const select=(k,label,options)=>'<label>'+label+'<select id="loot-'+k+'">'+options.map((x,i)=>'<option value="'+i+'" '+(loot[k]===i?'selected':'')+'>'+x+'</option>').join('')+'</select></label>'
- return '<section class="season loot"><div class="label">'+t('40 дней · активный боец','40 days · active member')+'</div><h2>'+t('Чипы, снаряжение и ресурсы','Chips, gear and resources')+'</h2>'+
- '<p>'+t('Пример для альянса 8-го уровня. Взяли пять полных недель побед в Шоудауне и шесть циклов магазина. Проверь свой календарь и отметь только те награды, которые успеешь получить.','Example for a level 8 alliance with five full weeks of Showdown wins and six shop cycles. Check your calendar and count only rewards you can claim.')+'</p>'+
- '<details><summary>'+t('Миссии и взносы','Missions and contributions')+'</summary>'+
- '<p>'+t('Три личных задания в день по 1 000 очков. За пять недель закроем 15 совместных целей, каждая даёт 3 000 очков и 3 000 пластин. За пять взносов в день получим ещё 200 × 325 очков. Впиши фактические числа за весь период.','Three daily tasks at 1 000 points each. Over five weeks, 15 shared goals each give 3 000 points and 3 000 plates. Five contributions a day add 200 × 325 points. Enter totals for the full period.')+'</p>'+
- field('missions',t('Личные задания','Personal tasks'),0,200)+field('sharedGoals',t('Совместные задания','Shared tasks'),0,21)+field('donations',t('Число взносов','Contributions'),0,9999)+field('rate',t('Очки за обычный взнос','Points per normal contribution'),0,99999)+
- field('extra',t('Сверх базы, включая криты','Extra points incl. critical bonuses'),0,9999999)+
- '<p>'+t('При ×5 на взносе за 325 очков добавь только разницу в 1 300. Взносы расходуют твои запасы. За 200 взносов по 14 000 отдашь 2 800 000 единиц ресурсов. Ниже показан весь полученный объём до расходов.','For a ×5 critical on 325 points, add only the extra 1 300. Contributions use your resources. At 14 000 each, 200 cost 2 800 000 units. Rewards below are gross amounts before spending.')+'</p></details>'+
- '<details><summary>'+t('Шоудаун, маяки и Дредвирм','Showdown, beacons and Dreadwyrm')+'</summary>'+
- '<p>'+t('Считай только выплаты за победные дни с 150 000 личных очков и недели с 500 000. За неделю дают 5 шифров при победе и 3 при поражении. За день победы дают 100 ядер синтеза и 2 000 пластин. В примере максимум пять полных недель по шесть боевых дней. Считаем дни только за указанные недели. В проигранной неделе возможно до трёх побед.','Count only paid wins at 150 000 personal points per day and paid weeks at 500 000. A weekly win pays five ciphers, a loss three. A daily win pays 100 Fusion Cores and 2 000 plates. This example covers up to five full weeks of six battle days each. Count only days in the selected weeks, up to three wins per lost week.')+'</p>'+
- field('won',t('Недель с победой','Weekly wins'),0,5)+field('lost',t('Недель с поражением','Weekly losses'),0,5)+field('daysWon',t('Победных дней с выплатой','Paid daily wins'),0,30)+
- '<p>'+t('За 40 маяков дают 9 000 пластин в день. Число побед над Дредвирмом берём из расчёта монет выше. Учитываем участие и убийство на выбранном уровне. Призы за один лишь призыв и бои без победы не включены.','Holding 40 beacons pays 9 000 plates daily. Dreadwyrm kills come from the coin calculator above. We count both participation and kills at the chosen level. Summon mail and unfinished fights are excluded.')+'</p>'+
- field('beaconDays',t('Дней с 40 маяками','Days with 40 beacons'),0,40)+field('level',t('Уровень Дредвирма','Dreadwyrm level'),1,12)+'</details>'+
- '<details><summary>'+t('Лимиты магазина и план покупок','Shop limits and spending plan')+'</summary>'+
- '<p>'+t('За 40 дней число обновлений зависит от даты старта. Считай доступные партии товара, включая первую. Расчёт предполагает, что к каждой покупке ты успел накопить очки. Неиспользованный лимит прошлой недели может сгореть.','Refreshes depend on your start date. Count available stock cycles including the first. The estimate assumes you have earned points in time to buy before each refresh. Missed stock may expire.')+'</p>'+
- field('cycles',t('Циклов магазина','Shop cycles'),0,7)+field('stock',t('Ядер Энергии в запасе до покупок','Energy Cores before shopping'),0,999999)+
- select('priority',t('Что брать первым','Buy first'),t(['Снаряжение D5','Легендарные шифры','Пластины и технологии'],['D5 gear','Legendary ciphers','Plates and tech']))+
- '<p>'+t('Цена в очках / лимит за цикл. Сверь с разделом «Альянс → Магазин». Очки распределяются по очереди до лимита или исчерпания запаса.','Points per item / stock per cycle. Check Alliance → Shop. Each item is bought in order until it sells out or you run out of points.')+'</p>'+
- rewardRows(Object.keys(allianceStock).map(k=>[shopNames[k][lang],coins(allianceStock[k][0])+' / '+allianceStock[k][1]]))+'</details>'+
- '<div id="loot-results" aria-live="polite">'+lootResults()+'</div></section>'
-}
-function bindLoot(){
- function refresh(){
-  $('#season-results').innerHTML=seasonResults()
-  $('#siege-results').innerHTML=siegeResults()
-  $('#loot-results').innerHTML=lootResults()
- }
- function number(id,assign){
-  const el=$(id)
-  el.oninput=()=>{
-   if(el.value==='')return
-   assign(Math.max(+el.min,Math.min(+el.max,Math.floor(+el.value))))
-   refresh()
-  }
-  el.onchange=()=>{
-   el.value=Math.max(+el.min,Math.min(+el.max,Math.floor(+el.value)))
-   el.oninput()
-  }
- }
- for(const k of Object.keys(loot)){
-  if(k==='priority')continue
-  number('#loot-'+k,v=>{
-   loot[k]=v
-   if(loot.won+loot.lost>5){
-    const other=k==='won'?'lost':'won'
-    $('#loot-'+other).value=loot[other]=5-v
-   }
-   const maxDays=6*loot.won+3*loot.lost
-   if(loot.daysWon>maxDays)$('#loot-daysWon').value=loot.daysWon=maxDays
-  })
- }
- $('#loot-priority').onchange=e=>{loot.priority=+e.target.value;refresh()}
- sites.forEach((site,i)=>{
-  $('#site-'+i).onchange=e=>{
-   season.sites[i]=+e.target.value
-   if(site[5])$('#hold-'+i).disabled=!season.sites[i]
-   refresh()
-  }
-  if(site[5])number('#hold-'+i,n=>{season.held[i]=n})
- })
- return refresh
-}
 function seasonPanel(){
- const slider=(key,title)=>'<div><output id="days-'+key+'" for="season-'+key+'">'+season[key]+'</output><label for="season-'+key+'">'+title+'</label><input id="season-'+key+'" type="range" min="0" max="40" value="'+season[key]+'"></div>'
- const check=(key,title)=>'<label><input type="checkbox" id="season-'+key+'" '+(season[key]?'checked':'')+'>'+title+'</label>'
- return '<section class="season"><div class="label">'+t('Монеты · пример без доната','Coins · free-to-play example')+'</div><h2>'+t('Сколько можно собрать за 40 дней','What can you earn in 40 days?')+'</h2>'+
- '<p>'+t('Все трое ежедневно играют и закрывают миссии дня. В одном альянсе боец только собирает общие награды, а сам альянс занимает последние призовые места. В другом боец участвует в сборах, а альянс выходит в лидеры. Для сравнения считаем одинаковые припасы, владения и совместные миссии.','All three play daily and complete Daily Missions. A passive player collects shared rewards in an alliance taking the lowest paid places. An active player joins rallies in a top alliance. Both scenarios assume the same supplies, holdings and shared missions.')+'</p>'+
- '<div id="season-results" aria-live="polite">'+seasonResults()+'</div>'+
- '<p>¹ '+t('День с полными припасами у альянса и победой активного бойца над Дредвирмом. Подарки за вход усреднены. Разовые призы входят только в итог за 40 дней справа.','A day with full supplies and a Dreadwyrm kill, averaging login gifts. Only the 40-day totals on the right include one-off prizes.')+'</p>'+
- '<div class="season-days">'+slider('supply',t('Дней с полными припасами','Full supply days'))+slider('kills',t('Побед над Дредвирмом','Dreadwyrm kills'))+'</div>'+
- '<details class="prizes"><summary>'+t('Участие в захватах · выбрать объекты','Capture participation · select sites')+'</summary>'+
- check('captures',t('Учитывать захваты в расчёте','Include captures in totals'))+siteChoices()+'</details>'+
- '<h3>'+t('Что принесут захваты','Capture rewards')+'</h3><div id="siege-results" aria-live="polite">'+siegeResults()+'</div>'+
- '<p>'+t('В примере каждый объект удерживали по 10 дней. За первый захват с твоим участием считаем по одному ящику по наблюдениям AVG. Ящики за владение считаем отдельно по карточкам объектов. Проверь, как их распределяет альянс. Случайное содержимое в расчёт не входит.','The example assumes 10 days per site. AVG counts one chest for each first capture you join. Daily holding chests come from site cards. Check how your alliance distributes them. Random contents are excluded.')+'</p>'+
- '<details class="prizes"><summary>'+t('Призовые за события · изменить','Event rewards · adjust')+'</summary>'+
- '<p>'+t('Оставь только полученные награды. Общие выплаты учитываются для обоих бойцов, личные только для активного. Дни с неполными припасами можно пересчитать в полные. Два дня по 40 монет равны одному дню по 80.','Keep only rewards received. Shared awards count for both members and personal awards for the active one. Two days at 40 coins each count as one full 80-coin day.')+'</p>'+
- check('ss',t('Сезонный ранг · B за 5 000 очков даёт 500 монет, SS за 20 000 даёт 2 000','Season rank · B at 5 000 points pays 500 coins, SS at 20 000 pays 2 000'))+
- check('crusade',t('«Альянс Крестоносцы» · места 11–20 дают 500, первое даёт 2 000','Alliance Crusaders · places 11–20 pay 500, first pays 2 000'))+
- check('dash',t('«Доминион Дэш» · три первых места у лидера, 3 900','Dominion Dash · three first places for the leader, 3 900'))+
- '<div id="minimum-races" '+(season.dash?'':'hidden')+'><p>'+t('У пассивного бойца учитывай только этапы с призовым местом. Без места за этап начисляем ноль.','For the passive player, count only races with a paid finish. Unplaced races pay zero.')+'</p>'+
- check('min8',t('Ур. 8 · места 7–10, 288','Level 8 · places 7–10, 288'))+
- check('min12',t('Ур. 12 · места 7–10, 488','Level 12 · places 7–10, 488'))+
- check('min16',t('Ур. 16 · место 3, 1 100','Level 16 · third place, 1 100'))+'</div>'+
- check('growth',t('«Развитие» · альянс от 7-го уровня и личный вклад, полная награда 700','Development · level 7+ alliance and personal contribution, full reward 700'))+'</details>'+
- '<details><summary>'+t('Откуда берутся монеты и что ещё дают','Where the coins come from and other rewards')+'</summary>'+
- '<p>'+t('У всех по 50 монет за 150 очков миссий дня. За вход дают 100 монет каждые пять дней. За 40 дней выходит 2 000 + 800. Без альянса замени взносы другими заданиями.','Everyone earns 50 coins for 150 Daily Mission points and 100 every fifth login. That makes 2 000 + 800 over 40 days. Solo players need other tasks to replace contributions.')+'</p>'+
- '<p>'+t('10 территорий посадочной зоны дают 50 монет в день, 5 территорий зоны столкновений ещё 30. За 40 маяков можно получить до 9 000 пластин в день. За убийство Дредвирма участник получит ещё 50 монет один раз в сутки.','Ten landing territories pay 50 coins a day and five collision territories add 30. Holding 40 beacons yields up to 9 000 plates daily. A Dreadwyrm kill pays participants 50 coins once a day.')+'</p>'+
- '<p>'+t('SS зависит от очков к концу сезона и даёт ещё 2 000 жетонов завоевателя и первоклассную капсулу. «Крестоносцы» — отдельный промежуточный рейтинг. За первое место также дают 200 энергокристаллов и 6 ящиков. В «Доминион Дэш» проверь почту по трём гонкам за пункты уровней 8, 12 и 16. Первые места приносят 1 100 + 1 300 + 1 500.','SS depends on final points and also grants 2 000 Conqueror Tokens and a premium capsule. Crusaders is a separate mid-season ranking. First also earns 200 energy crystals and six crates. Check your mail for three Dominion Dash races at levels 8, 12 and 16. First places pay 1 100 + 1 300 + 1 500.')+'</p>'+
- '<p>'+t('Состав событий меняется. В расчёт не включены случайная добыча, бонусы офицеров и личные рейтинги. Например, за первое место при устранении защитника можно добавить по 300 монет. Если занять первое место на всех восьми захватах, это ещё 2 400.','Events vary. Random loot, officer bonuses and individual rankings are excluded. For instance, first place against a defender adds 300 coins. First in all eight would add 2 400.')+'</p></details></section>'
-}
-function bindSeason(){
- const refresh=bindLoot()
- for(const key of ['supply','kills','ss','captures','crusade','dash','growth','min8','min12','min16']){
-  const input=$('#season-'+key)
-  input.oninput=()=>{
-   if(input.type==='range'){
-    season[key]=Number(input.value)
-    $('#days-'+key).textContent=input.value
-   }else season[key]=input.checked
-   $('#site-list').hidden=!season.captures
-   $('#minimum-races').hidden=!season.dash
-   refresh()
-  }
- }
+ const cards=seasonExamples.map((e,i)=>'<div class="income"><h3>'+e.name[lang]+'</h3><b>'+coins(e.total)+t(' монет',' coins')+'</b><span> ≈ '+Math.round(e.total/40)+t(' в день',' a day')+'</span>'+
+  '<div><i style="width:'+100*e.total/seasonExamples[2].total+'%"></i></div><p>'+e.note[lang]+'</p></div>').join('')
+ const rows=[
+  [t('Очки альянса','Alliance points'),'points'],
+  [t('Легендарные шифры','Legendary ciphers'),'ciphers'],
+  [t('Ядра Энергии для D5','D5 Energy Cores'),'gear'],
+  [t('Пластины','Plates'),'plates']
+ ]
+ const payouts=rows.map(([title,key])=>'<div class="yield-row"><strong>'+title+'</strong>'+seasonExamples.map(e=>'<span>'+coins(e[key])+'</span>').join('')+'</div>').join('')
+ const captures=sites.map(r=>'<div class="site-line"><strong>'+r[lang]+' · '+r[2]+'</strong><span>'+r[6+lang]+'</span><small>+'+r[3]+t(' монет · капсулы ×',' coins · capsules ×')+r[4]+(r[5]?t(' · ящиков в день ×',' · daily chests ×')+r[5]:'')+'</small></div>').join('')
+ const info=(label,body)=>'<details><summary>'+label+'</summary>'+body.map(x=>'<p>'+x+'</p>').join('')+'</details>'
+ return '<section class="season"><div class="label">'+t('40 дней без доната','40 days without spending')+'</div><h2>'+t('Три варианта развития за сезон','Three ways to play a season')+'</h2>'+
+ '<p>'+t('У всех одинаковые ежедневные задания и подарки за вход. Сравним, что меняется в зависимости от силы альянса и твоего участия. Это примеры, реальные награды зависят от сезона.','Everyone earns the same daily mission and login rewards. Compare how alliance strength and your participation affect the outcome. Actual rewards vary by season.')+'</p>'+cards+
+ '<h3>'+t('Что даёт альянс за 40 дней','Alliance rewards over 40 days')+'</h3>'+
+ '<div class="yield-row headings"><span>'+t('Без альянса','Solo')+'</span><span>'+t('Слабый','Weak')+'</span><span>'+t('Сильный','Strong')+'</span></div>'+payouts+
+ '<p>'+t('Здесь только награды за альянс и покупки на заработанные очки. Ноль в первой колонке означает, что этих наград у одиночки нет. Героя и снаряжение можно развивать и другими способами.','Only alliance rewards and the items bought with those points count here. Solo players can still improve heroes and gear through other activities.')+'</p>'+
+ '<p>'+t('В сильном альянсе 25 шифров даёт Шоудаун и ещё 30 можно купить. Это первая звезда легендарного героя и 30 из 50 шифров на вторую. Из 350 ядер на пистолет D5 магазин закроет 120. Остальные 230 собирай на фабрике, на Арене и в магазине трофеев.','In the strong alliance, 25 ciphers come from Showdown and 30 from the shop. That covers a legendary hero’s first star and 30 of the 50 ciphers for the second. The shop supplies 120 of the 350 cores for a D5 pistol. Find the other 230 in the factory, Arena and Trophy shops.')+'</p>'+
+ '<details><summary>'+t('Зачем идти на захват вместе со всеми','Why show up for captures')+'</summary>'+
+ '<p>'+t('Пока союзники бьют защитника, оставайся в зоне цели. Каждый отряд помогает занять пункт. За первую оккупацию каждый в альянсе получает 50 монет. Ниже показаны дополнительные монеты и капсулы за первое участие в каждом бою. По наблюдениям AVG за первый захват с твоим участием дают ещё один ящик.','Stay in the zone while teammates fight the defender. Every squad helps claim the point. First occupation awards every member 50 coins. The coins and capsules below are extra for your first participation at each site. AVG has also observed one extra chest for each first capture you join.')+'</p>'+captures+
+ '<p>'+t('За все восемь пунктов каждый получает 400 монет. Участник дополнительно заберёт 1 900 монет, 11 обычных капсул и 8 ящиков. За удержание этих объектов по 10 дней предусмотрено ещё 110 ящиков. Их распределение уточни в альянсе. Содержимое ящиков и личные места за устранение защитника в итог не входят.','All eight sites pay 400 coins to each member. Participants earn another 1 900 coins, 11 regular capsules and 8 chests. Holding each site for ten days yields 110 more chests. Check distribution with your alliance. Chest contents and personal defender rankings are excluded.')+'</p></details>'+
+ info(t('Откуда берутся монеты','Where the coins come from'),t([
+ 'У всех по 50 монет за 150 очков ежедневных миссий и восемь подарков по 100 за вход. Получается 2 800 за 40 дней. Среднее за день включает разовые призы.',
+ 'Слабый альянс удерживает три территории посадочной зоны 30 дней по 20 монет и впервые занимает четыре пункта по 50. За ранг B и места 11–20 в «Крестоносцах» боец получает по 500, за места 7–10 в гонке «Доминион Дэш» на уровне 8 ещё 288. На уровнях 12 и 16 альянс остаётся без призов.',
+ 'Сильный альянс даёт полные припасы 30 дней по 80 монет. Боец получает 400 + 1 900 за захваты, 35 × 50 за победы над Дредвирмом и 700 за «Развитие» с личным вкладом. Ранг SS за 20 000 очков и победа в «Крестоносцах» дают по 2 000. Три первых места в «Доминион Дэш» дают 1 100 + 1 300 + 1 500 = 3 900.'
+ ],[
+ 'Everyone earns 50 coins for 150 Daily Mission points plus eight login gifts of 100 coins. That is 2 800 over 40 days. Daily averages include one-off prizes.',
+ 'The weak alliance holds three landing territories for 30 days at 20 coins per day and claims four sites at 50 each. Rank B and places 11–20 in Crusaders pay 500 each. Places 7–10 in level 8 Dominion Dash pay 288. No prizes at levels 12 or 16.',
+ 'The strong alliance earns full supplies for 30 days at 80 coins per day. The player earns 400 + 1 900 from captures, 35 × 50 from Dreadwyrm kills and 700 for contributing to Development. SS at 20 000 points and first in Crusaders pay 2 000 each. Winning all three Dominion Dash races pays 1 100 + 1 300 + 1 500 = 3 900.'
+ ]))+
+ info(t('Что купить на очки альянса','How to spend alliance points'),t([
+ 'Слабый альянс выполняет одну общую миссию в неделю. За пять недель боец получает 15 000 очков и покупает 50 ядер Энергии по 300. За каждую совместную миссию также дают 3 000 пластин. Ещё 60 000 пластин приносят 10 маяков за 30 дней.',
+ 'Активный боец закрывает по три личных задания в день, участвует в 15 общих миссиях и делает по пять взносов. Суммарно это 120 × 1 000 + 15 × 3 000 + 200 × 325 = 230 000 очков. Криты до ×5 не учитывали. При цене взноса 14 000 уйдёт 2 800 000 ресурсов.',
+ 'За шесть циклов магазина 8-го уровня весь запас очков можно потратить на 120 ядер Энергии за 36 000, 30 легендарных шифров за 180 000, 180 000 пластин за 9 000 и 5 чипов Тоби Эрнеста за 5 000. Лимит за цикл — 20 ядер, 5 шифров и 30 пачек по 1 000 пластин. Проверяй таймер, чтобы успеть выкупить их до обновления.'
+ ],[
+ 'The weak alliance completes one shared mission a week. Over five weeks the member earns 15 000 points and buys 50 Energy Cores at 300 each. Each shared mission also pays 3 000 plates. Holding ten beacons for 30 days adds 60 000 plates.',
+ 'An active member finishes three personal missions a day, joins 15 shared missions and contributes five times a day. That is 120 × 1 000 + 15 × 3 000 + 200 × 325 = 230 000 points before critical bonuses of up to ×5. At 14 000 per contribution, this costs 2 800 000 resources.',
+ 'Across six level 8 shop cycles, the full budget buys 120 Energy Cores for 36 000, 30 legendary ciphers for 180 000, 180 000 plates for 9 000 and 5 Toby Ernest chips for 5 000. Each cycle offers 20 cores, 5 ciphers and 30 packs of 1 000 plates. Check the refresh timer and buy before it resets.'
+ ]))+
+ info(t('Другие награды за бои и места','Other battle and ranking rewards'),t([
+ 'За 35 побед над Дредвирмом первого уровня с личным участием боец получает по 7 млн провианта, энергии и металла до расходов, 1,4 млн опыта героев, 70 Виталити кристаллов и 10 500 батареек.',
+ 'В примере сильный альянс выигрывает пять полных недель Шоудауна и все 30 боевых дней. При 150 000 личных очков за день и 500 000 за неделю суммарно выходит 25 шифров, 4 500 ядер синтеза, 70 000 пластин и 2 000 батареек. За проигранную неделю с нужными очками дают 3 шифра вместо 5.',
+ 'В 565 000 пластин уже входят 270 000 за 40 маяков в течение 30 дней, 45 000 за совместные задания, 70 000 за Шоудаун и 180 000 из магазина.',
+ 'За B и низкое призовое место в «Крестоносцах» боец получит 500 жетонов завоевателя, 100 энергокристаллов и 1 ящик. За SS и первое место — 2 000 жетонов, первоклассную капсулу, 200 энергокристаллов и 6 ящиков.'
+ ],[
+ 'Taking part in 35 level 1 Dreadwyrm kills earns 7 million each of food, energy and metal before expenses, 1.4 million hero EXP, 70 Vitality Crystals and 10 500 batteries.',
+ 'The strong alliance wins five full Showdown weeks and all 30 battle days. With 150 000 personal points per day and 500 000 per week, that awards 25 ciphers, 4 500 Fusion Cores, 70 000 plates and 2 000 batteries. A qualifying weekly loss gives three ciphers instead of five.',
+ 'The 565 000 plates already include 270 000 from holding 40 beacons for 30 days, 45 000 from shared tasks, 70 000 from Showdown and 180 000 from the shop.',
+ 'B and a low paid Crusaders place earn 500 Conqueror Tokens, 100 energy crystals and one crate. SS and first place earn 2 000 tokens, a premium capsule, 200 energy crystals and six crates.'
+ ]))+'</section>'
 }
 function chapterExtra(i,j){
  if(i===0&&j===2)return '<button class="earn-link" data-page="8">'+icon('team')+t('Сравнить доход за сезон с альянсом и без него','Compare season earnings with and without an alliance')+icon('right')+'</button>'
@@ -482,7 +345,7 @@ function picture(i){
   ],[['Yukiko’s damage','Firepower'],['Ningal’s shield strength','Energy attack'],['Ningal’s shield frequency','Attack speed'],['Wulf’s healing','Base defense']]))
   case 6:return unitDiagram(true)
   case 7:return modeGuide()
-  case 8:return seasonPanel()+lootPanel()+table(t('Порядок действий на день','Daily routine'),t(['Когда','Что сделать'],['When','What to do']),t([
+  case 8:return seasonPanel()+table(t('Порядок действий на день','Daily routine'),t(['Когда','Что сделать'],['When','What to do']),t([
    ['При входе','Прочитать объявления альянса, проверить время сбора, запас схем и груз исполина'],['В хранилище','Проверить попытки и пополнить нужный ресурс'],['В Кольце','Проверить, сколько наград за победы осталось из трёх'],['На Арене','Сделать пять бесплатных вызовов в турнире и забрать 30 очков миссий'],['За 125 очков','Забрать схему из ящика миссий дня'],['Перед расходом запасов','Проверить тему Шоудауна'],['Перед боем','Сверить время и точку сбора с альянсом'],['До 00:00 UTC','Забрать награды миссий и освободить место для пяти схем']
   ],[['On login','Read alliance notices and check rally time, schematics and boss cargo'],['In Storage','Check attempts and contribute the resource your alliance needs'],['In the Ring','Check how many of the three daily victory rewards remain'],['In the Arena','Use five free tournament challenges and claim 30 mission points'],['At 125 points','Claim the Daily Missions schematic'],['Before spending','Check the Showdown theme'],['Before battle','Confirm the alliance rally time and location'],['Before 00:00 UTC','Claim mission rewards and make room for five schematics']]))
   case 9:return table(t('Что выбрать под свою задачу','Choose by goal'),t(['Цель','Сначала проверь'],['Goal','Check first']),t([
@@ -549,7 +412,6 @@ function render(){
  $('.who b').textContent=nick
  $('#logout').onclick=()=>{forgetPlayer();render();window.scrollTo(0,0)}
  if(mapOpen)return
- if(profile.page===8)bindSeason()
  if(profile.page===5){
   $('#gear-select').onchange=e=>{
    chosenGear=Number(e.target.value)

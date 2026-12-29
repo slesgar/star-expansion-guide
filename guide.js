@@ -1,4 +1,4 @@
-const version='1.6.0'
+const version='1.6.1'
 const units=[['Герой','Hero'],['ТС','Vehicle'],['ОТС','Vehicle weapon']]
 const alliance={author:'Slesgar',tag:'AVG',name:'AVENGERS',officers:['Slesgar','Commander-','Лейка','Алекс60','Сергей210977','Vetter']}
 const limits=[3,3,3,6,7,8,10,11,12,13,15,18,20,22,25,25,25,25,25,25,25,25,25,25,25]
@@ -198,62 +198,17 @@ const sites=[
  ['Солнечная батарея','Solar array',16,300,2,2,'Весь наносимый урон +3%','All damage dealt +3%'],
  ['Центр мониторинга','Monitoring center',18,500,3,3,'Весь наносимый урон +5%','All damage dealt +5%']
 ]
-function siegeLoot(states,held){
- const result={shared:0,personal:0,pods:0,chests:0,first:0}
- sites.forEach((site,i)=>{
-  if(!states[i])return
-  result.shared+=50
-  result.chests+=site[5]*held[i]
-  if(states[i]===2){
-   result.first++
-   result.personal+=site[3]
-   result.pods+=site[4]
-  }
- })
- return result
-}
-const seasonDefaults={supply:30,kills:35,captures:true,ss:true,crusade:true,dash:true,min8:true,min12:true,min16:true,growth:true,sites:sites.map(()=>2),held:sites.map(()=>10)}
-function selectedSieges(s){
- return siegeLoot(s.captures?s.sites:[],s.held)
-}
-function seasonCoins(s){
- const base=40*50+8*100
- const prizes=(s.ss?2000:0)+(s.crusade?2000:0)+(s.dash?3900:0)
- const {shared,personal}=selectedSieges(s)
- const minimum=(s.ss?500:0)+(s.crusade?500:0)+(s.dash?((s.min8?288:0)+(s.min12?488:0)+(s.min16?1100:0)):0)
- const common=base+s.supply*80+shared
- const member=common+minimum
- const active=common+prizes+s.kills*50+personal+(s.growth?700:0)
- return {daily:[70,150,200],totals:[base,member,active],prizes,minimum}
-}
-const lootDefaults={won:5,lost:0,daysWon:30,beaconDays:30,level:1,missions:120,sharedGoals:15,donations:200,rate:325,extra:0,cycles:6,priority:0,stock:0}
-function allianceLoot(s,l){
- const {pods,chests,shared,personal}=selectedSieges(s)
- const {level,won,lost,daysWon}=l
- const points=l.missions*1000+l.sharedGoals*3000+l.donations*l.rate+l.extra
- const weekly=5*won+3*lost
- const fusion=daysWon*100+won*300+lost*200
- const freePlates=l.sharedGoals*3000+l.beaconDays*9000+daysWon*2000+won*2000+lost*1000
- const batteries=won*400+lost*200+s.kills*[300,350,400,450,500,550,600,600,650,650,700,700][level-1]
- const exp=s.kills*(level+1)*20000
- const basic=s.kills*(15+5*level)*10000
- const bossCrystals=2*s.kills
- return {shared,personal,pods,chests,points,weekly,fusion,freePlates,batteries,exp,basic,bossCrystals}
-}
-
-// Unit price, maximum items per observed Alliance Shop cycle (level 8).
-const allianceStock={gear:[300,20],cipher:[6000,5],pack:[50,30],toby:[1000,10],energy:[1500,10],synthesis:[200,20]}
-function spendPoints(points,cycles,priority){
- const order=[
-  ['gear','cipher','pack','toby','energy','synthesis'],
-  ['cipher','gear','toby','pack','energy','synthesis'],
-  ['pack','gear','synthesis','energy','cipher','toby']
- ][priority]
- const goods={points,left:points}
- for(const key of order){
-  const [price,limit]=allianceStock[key]
-  goods[key]=Math.min(limit*cycles,Math.floor(goods.left/price))
-  goods.left-=goods[key]*price
- }
- return goods
-}
+// Fixed 40-day examples. Each shop budget is spent only once.
+const baseCoins=40*50+8*100
+const seasonExamples=[
+ {name:['Без альянса','No alliance'],
+  note:['Играешь сам, каждый день забираешь подарки за вход и закрываешь миссии дня.','You play solo, collect login gifts and finish Daily Missions.'],
+  total:baseCoins,points:0,plates:0,gear:0,ciphers:0},
+ {name:['Слабый альянс · без активности','Weak alliance · passive player'],
+  note:['Забираешь общие награды. Альянс удерживает немного земель и получает минимальные призы. Ты пропускаешь сборы и не делаешь взносов.','You collect shared rewards. The alliance holds a few territories and earns low-tier prizes. You skip rallies and contributions.'],
+  total:baseCoins+30*20+4*50+500+500+288,points:5*3000,plates:30*2000+5*3000,gear:50,ciphers:0},
+ {name:['Сильный альянс · активный боец','Strong alliance · active player'],
+  note:['Пополняешь хранилище, выполняешь задания и участвуешь в захватах. Вместе с альянсом побеждаешь Дредвирма и выигрываешь Шоудаун.','You restock supplies, complete missions and join captures. Your alliance kills Dreadwyrm and wins Showdown.'],
+  total:baseCoins+30*80+8*50+1900+35*50+700+2000+2000+3900,
+  points:120*1000+15*3000+200*325,plates:30*9000+15*3000+30*2000+5*2000+180*1000,gear:6*20,ciphers:5*5+6*5}
+]

@@ -125,11 +125,32 @@ function chapterList(s,full){
   return '<button class="chapter" data-page="'+i+'" '+(!mapOpen&&i===profile.page?'aria-current="page"':'')+'><span class="'+(done?'done':'')+'">'+(done?'✓':num(i))+'</span><b>'+(full?briefs[i][lang]:chapters[i][0][lang])+'</b>'+(full?icon('right'):'')+'</button>'
  }).join('')
 }
+function rallyPoster(){
+ const active=seasonExamples[2]
+ const action=(i,num,title,body)=>'<button class="rally-step" data-page="'+i+'"><strong><small>'+num+'</small>'+title+icon('right')+'</strong><span>'+body+'</span></button>'
+ const labels=t(['Без альянса','Слабый · без участия','Сильный · с участием'],['Solo','Weak · passive','Strong · active'])
+ return '<section class="rally" aria-labelledby="rally-title"><div class="rally-art"><img alt="" src="'+asset('alliance')+'">'+
+ '<div class="rally-copy"><div class="label">'+icon('team')+alliance.tag+t(' · Ближайший сбор',' · Next rally')+'</div>'+
+ '<h2 id="rally-title">'+t('Твой первый отряд уже нужен на захвате','Your first squad can help take a site')+'</h2>'+
+ '<p>'+t('Узнай время сбора в объявлениях альянса. Встань вместе со своими в зоне цели. Чем больше там наших войск, тем быстрее мы получим право на захват.','Check alliance notices for the rally time. Move into the objective zone with your allies. More troops inside help us secure occupation rights sooner.')+'</p>'+
+ '<div class="rally-example"><strong>'+t('Лаборатория ур. 12','Level 12 lab')+'</strong><p>'+t('За первую оккупацию всем по 50 монет. За первое участие тебе ещё 300, капсула и ящик. Пока держим лабораторию, обучение войск ускоряется на 5%.','Everyone earns 50 coins on first occupation. Your first participation adds 300 coins, a capsule and a chest. Holding the lab boosts troop training speed by 5%.')+'</p></div></div>'+
+ '<div class="rally-bounty"><b>'+icon('aim')+'350</b>'+t('монет за первый захват лаборатории с командой','coins for joining the first lab capture')+'</div></div>'+
+ '<div class="rally-path">'+
+ action(0,'01',t('Собери пять отрядов','Field five squads'),t('Охоться на исполинов со схемами. На добытые ресурсы подними Командный центр (КЦ) до уровня 15, чтобы открыть пятый отряд.','Use schematics to hunt bosses. Spend the loot on Command Center (CC) upgrades to unlock your fifth squad at level 15.'))+
+ action(2,'02',t('Усиль полк','Build up your regiment'),t('После КЦ 15 развивай атаку, защиту и численность войск. Перед сбором попроси союзников помочь с обучением резервистов.','After CC 15, build up attack, defense and troop capacity. Ask allies to help train reserves before a rally.'))+
+ action(5,'03',t('Собирай снаряжение D5','Work toward D5 gear'),t('Пополняй хранилище альянса. В AVG пять обычных взносов дают 1 625 очков. Это пять ядер Энергии на легендарную вещь.','While building, contribute to alliance storage. In AVG five regular contributions earn 1 625 points, enough for five Energy Cores in the shop.'))+
+ action(8,'04',t('Приходи на сборы','Join rallies'),t('Побеждай Дредвирма вместе с альянсом ради ресурсов на стройку. Перед улучшением героев сверь тему дня в Шоудауне.','Check the Dreadwyrm summon time. A win funds your next upgrade. Check the Showdown theme before spending hero materials.'))+
+ '</div><div class="rally-stats"><div><h3>'+t('Монеты за 40 дней','Coins over 40 days')+'</h3>'+
+ seasonExamples.map((e,i)=>'<div class="rally-bar"><span>'+labels[i]+'</span><div><i style="width:'+100*e.total/active.total+'%"></i></div><b>'+coins(e.total)+'</b></div>').join('')+
+ '</div><div><p>'+t('В примере с сильным альянсом ты также получишь ','In the strong alliance example, you also get ')+'<b>'+active.ciphers+t(' легендарных шифров',' legendary ciphers')+'</b>'+t(' и ',' and ')+'<b>'+active.gear+t(' ядер для D5',' D5 cores')+'</b>'+t(' за Шоудаун и покупки на очки альянса.',' from Showdown and Alliance Shop purchases.')+'</p>'+
+ '<div class="rally-links"><button data-page="8">'+t('Сравнить варианты','Compare paths')+icon('right')+'</button>'+invite()+'</div></div></div></section>'
+}
 function contents(){
  const n=profile.page
- return '<main class="overview"><div class="map-intro"><div><div class="label">Star Expansion</div><h1 tabindex="-1">'+t('План развития','Progression guide')+'</h1><p>'+t('Начни с базы. Пока идёт стройка, узнай время сбора в альянсе. На захвате пригодится даже твой первый отряд.','Start with your base. While you build, ask your alliance about the next rally. Even your first squad helps secure a capture.')+'</p></div>'+
- '<button class="primary resume" data-page="'+n+'">'+(profile.started?t('Продолжить','Resume'):t('Начать с первой главы','Start chapter one'))+ (profile.started?' · '+num(n):'')+icon('right')+'</button></div>'+
- '<div class="stage-grid">'+stages.map((s,k)=>'<section class="stage">'+
+ return '<main class="overview"><div class="map-intro"><div><div class="label">Star Expansion</div><h1 tabindex="-1">'+t('План развития','Progression guide')+'</h1></div>'+
+ '<div class="map-actions"><button class="primary resume" data-page="'+n+'">'+(profile.started?t('Продолжить','Resume'):t('Начать с первой главы','Start chapter one'))+ (profile.started?' · '+num(n):'')+icon('right')+'</button>'+
+ '<button class="jump" data-chapters>'+icon('grid')+t('Все главы','All chapters')+'</button></div></div>'+
+ rallyPoster()+'<div class="stage-grid" tabindex="-1">'+stages.map((s,k)=>'<section class="stage">'+
  '<div class="scene"><img src="'+asset(art[s.image])+'" alt=""><div><small>'+t('Этап ','Stage ')+num(k)+'</small><h2>'+s.title[lang]+'</h2><p>'+s.hint[lang]+'</p></div></div>'+
  '<div class="stage-links">'+chapterList(s,true)+'</div></section>').join('')+'</div></main>'
 }
@@ -457,6 +478,12 @@ app.onclick=e=>{
  if(b.dataset.art)return showArt(b.dataset.art,portraits[b.dataset.art])
  if(b.hasAttribute('data-view'))return showArt(art[profile.page],vehicles[profile.page]||portraits[art[profile.page]])
  if(b.hasAttribute('data-map'))return openHome()
+ if(b.hasAttribute('data-chapters')){
+  const grid=$('.stage-grid')
+  grid.focus({preventScroll:true})
+  grid.scrollIntoView({block:'start'})
+  return
+ }
  if(b.hasAttribute('data-join'))return showInvite()
  if(b.dataset.level)return updateLevel(b.dataset.level)
  if(b.dataset.lang){

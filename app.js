@@ -128,25 +128,52 @@ function chapterList(s,full){
 function rallyToggleText(){
  return (rallyExpanded?t('Свернуть','Show less'):t('Как участвовать','How to join'))+icon('right')
 }
-function rallyTeaser(){
+function rallyMessage(now){
+ if(now>=passDay.from&&now<passDay.until)return {
+  label:t('Сегодня · 29 декабря','Today · Dec 29'),
+  ask:t('Берём проход Интериори!','Take Interiori Pass!'),
+  when:t('Приходи даже с одним отрядом. Вместе быстрее займём новые земли.','Even one squad helps us claim new territory faster.'),
+  reward:t('16:00 UTC · 19:00 МСК','16:00 UTC · 19:00 MSK'),
+  extra:'',
+  title:t('Сегодня берём проход Интериори!','Help take Interiori Pass today!'),
+  text:t('Первый захват в 16:00 UTC (19:00 МСК). Проход откроет путь к новой территории. Пополни отряды и приходи к метке офицера заранее. Даже один отряд поможет нам занять землю быстрее.','The first capture starts at 16:00 UTC (19:00 MSK). The pass opens a route into new territory. Refill your squads and meet at the officer’s marker early. Even one squad helps us claim land faster.'),
+  example:t('Что делать на месте','At the pass'),
+  detail:t('Войди в зону прохода вместе с союзниками. Чем больше там наших войск, тем быстрее мы получим право на захват. Оставайся в зоне, пока бьём защитника и сам пункт.','Enter the capture zone with your allies. More troops in the zone help us secure occupation rights faster. Stay inside while we fight the defender and take the site.'),
+  badge:'16:00 UTC',
+  caption:t('19:00 МСК','19:00 MSK')
+ }
+ return {
+  label:t('Сбор альянса','Alliance rally'),wideLabel:t('Ближайший сбор','Next rally'),
+  ask:t('Приходи на захват!','Join the capture!'),
+  when:t('Проверь время в объявлениях альянса. Поможет даже один отряд.','Check alliance notices for the time. Even one squad helps.'),
+  reward:t('350 монет','350 coins'),
+  extra:t(' за первый захват лаборатории ур. 12',' for your first level 12 lab capture'),
+  title:t('Твой первый отряд уже нужен на захвате','Your first squad can help take a site'),
+  text:t('Узнай время сбора в объявлениях альянса. Встань вместе со своими в зоне цели. Чем больше там наших войск, тем быстрее мы получим право на захват.','Check alliance notices for the rally time. Move into the objective zone with your allies. More troops inside help us secure occupation rights sooner.'),
+  example:t('Лаборатория ур. 12','Level 12 lab'),
+  detail:t('За первую оккупацию всем по 50 монет. За первое участие тебе ещё 300, капсула и ящик. Пока держим лабораторию, обучение войск ускоряется на 5%.','Everyone earns 50 coins on first occupation. Your first participation adds 300 coins, a capsule and a chest. Holding the lab boosts troop training speed by 5%.'),
+  badge:'350',
+  caption:t('монет за первый захват лаборатории с командой','coins for joining the first lab capture')
+ }
+}
+function rallyTeaser(m){
  return '<button class="rally-teaser" data-rally aria-controls="rally-details" aria-expanded="'+rallyExpanded+'">'+
- '<img alt="" src="'+asset('alliance')+'"><span class="rally-kicker">'+icon('team')+alliance.tag+t(' · Сбор альянса',' · Alliance rally')+'</span>'+
- '<strong>'+t('Приходи на захват!','Join the capture!')+'</strong>'+
- '<span class="rally-when">'+t('Проверь время в объявлениях альянса. Поможет даже один отряд.','Check alliance notices for the time. Even one squad helps.')+'</span>'+
- '<span class="rally-reward"><b>'+t('350 монет','350 coins')+'</b>'+t(' за первый захват лаборатории ур. 12',' for your first level 12 lab capture')+'</span>'+
+ '<img alt="" src="'+asset('alliance')+'"><span class="rally-kicker">'+icon('team')+alliance.tag+' · '+m.label+'</span>'+
+ '<strong>'+m.ask+'</strong><span class="rally-when">'+m.when+'</span>'+
+ '<span class="rally-reward"><b>'+m.reward+'</b>'+m.extra+'</span>'+
  '<span class="rally-toggle">'+rallyToggleText()+'</span></button>'
 }
-function rallyPoster(){
+function rallyPoster(now=Date.now()){
+ const m=rallyMessage(now)
  const active=seasonExamples[2]
  const action=(i,num,title,body)=>'<button class="rally-step" data-page="'+i+'"><strong><small>'+num+'</small>'+title+icon('right')+'</strong><span>'+body+'</span></button>'
  const labels=t(['Без альянса','Слабый · без участия','Сильный · с участием'],['Solo','Weak · passive','Strong · active'])
- return '<section class="rally" aria-label="'+t('Сбор альянса','Alliance rally')+'">'+rallyTeaser()+
+ return '<section class="rally" aria-label="'+t('Сбор альянса','Alliance rally')+'">'+rallyTeaser(m)+
  '<div id="rally-details"><div class="rally-art"><img alt="" src="'+asset('alliance')+'">'+
- '<div class="rally-copy"><div class="label">'+icon('team')+alliance.tag+t(' · Ближайший сбор',' · Next rally')+'</div>'+
- '<h2 id="rally-title">'+t('Твой первый отряд уже нужен на захвате','Your first squad can help take a site')+'</h2>'+
- '<p>'+t('Узнай время сбора в объявлениях альянса. Встань вместе со своими в зоне цели. Чем больше там наших войск, тем быстрее мы получим право на захват.','Check alliance notices for the rally time. Move into the objective zone with your allies. More troops inside help us secure occupation rights sooner.')+'</p>'+
- '<div class="rally-example"><strong>'+t('Лаборатория ур. 12','Level 12 lab')+'</strong><p>'+t('За первую оккупацию всем по 50 монет. За первое участие тебе ещё 300, капсула и ящик. Пока держим лабораторию, обучение войск ускоряется на 5%.','Everyone earns 50 coins on first occupation. Your first participation adds 300 coins, a capsule and a chest. Holding the lab boosts troop training speed by 5%.')+'</p></div></div>'+
- '<div class="rally-bounty"><b>'+icon('aim')+'350</b>'+t('монет за первый захват лаборатории с командой','coins for joining the first lab capture')+'</div></div>'+
+ '<div class="rally-copy"><div class="label">'+icon('team')+alliance.tag+' · '+(m.wideLabel||m.label)+'</div>'+
+ '<h2 id="rally-title">'+m.title+'</h2><p>'+m.text+'</p>'+
+ '<div class="rally-example"><strong>'+m.example+'</strong><p>'+m.detail+'</p></div></div>'+
+ '<div class="rally-bounty"><b>'+icon('aim')+m.badge+'</b>'+m.caption+'</div></div>'+
  '<div class="rally-path">'+
  action(0,'01',t('Собери пять отрядов','Field five squads'),t('Охоться на исполинов со схемами. На добытые ресурсы подними Командный центр (КЦ) до уровня 15, чтобы открыть пятый отряд.','Use schematics to hunt bosses. Spend the loot on Command Center (CC) upgrades to unlock your fifth squad at level 15.'))+
  action(2,'02',t('Усиль полк','Build up your regiment'),t('После КЦ 15 развивай атаку, защиту и численность войск. Перед сбором попроси союзников помочь с обучением резервистов.','After CC 15, build up attack, defense and troop capacity. Ask allies to help train reserves before a rally.'))+
@@ -158,12 +185,12 @@ function rallyPoster(){
  '<div class="rally-links"><button data-page="8">'+t('Сравнить варианты','Compare paths')+icon('right')+'</button>'+invite()+'</div></div></div>'+
  '<button class="rally-close" data-rally>'+t('Свернуть','Show less')+icon('right')+'</button></div></section>'
 }
-function contents(){
+function contents(now=Date.now()){
  const n=profile.page
  return '<main class="overview"><div class="map-intro"><div><div class="label">Star Expansion</div><h1 tabindex="-1">'+t('План развития','Progression guide')+'</h1></div>'+
  '<div class="map-actions"><button class="primary resume" data-page="'+n+'">'+(profile.started?t('Продолжить','Resume'):'<span class="resume-long">'+t('Начать с первой главы','Start chapter one')+'</span><span class="resume-short">'+t('Начать гайд','Start guide')+'</span>')+ (profile.started?' · '+num(n):'')+icon('right')+'</button>'+
  '<button class="jump" data-chapters>'+icon('grid')+t('Все главы','All chapters')+'</button></div></div>'+
- rallyPoster()+'<div class="stage-grid" tabindex="-1">'+stages.map((s,k)=>'<section class="stage">'+
+ rallyPoster(now)+'<div class="stage-grid" tabindex="-1">'+stages.map((s,k)=>'<section class="stage">'+
  '<div class="scene"><img src="'+asset(art[s.image])+'" alt=""><div><small>'+t('Этап ','Stage ')+num(k)+'</small><h2>'+s.title[lang]+'</h2><p>'+s.hint[lang]+'</p></div></div>'+
  '<div class="stage-links">'+chapterList(s,true)+'</div></section>').join('')+'</div></main>'
 }
@@ -535,5 +562,22 @@ document.addEventListener('keydown',e=>{
   openPage(profile.page+(e.key==='ArrowLeft'?-1:1))
  }
 })
+function refreshRally(){
+ const now=Date.now()
+ const boundary=[passDay.from,passDay.until].find(ms=>ms>now)
+ if(nick&&mapOpen&&$('.rally')){
+  const title=$('#rally-title')
+  if(title.textContent!==rallyMessage(now).title)render()
+ }
+ if(boundary&&boundary-now<2147483647){
+  window.clearTimeout(refreshRally.timer)
+  refreshRally.timer=window.setTimeout(refreshRally,boundary-now+100)
+ }
+}
 resumePlayer()
 render()
+if(typeof window.setTimeout==='function'){
+ refreshRally()
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshRally()})
+ window.addEventListener('pageshow',refreshRally)
+}

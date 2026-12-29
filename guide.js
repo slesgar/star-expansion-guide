@@ -1,4 +1,4 @@
-const version='1.7.1'
+const version='1.7.2'
 const units=[['Герой','Hero'],['ТС','Vehicle'],['ОТС','Vehicle weapon']]
 const alliance={author:'Slesgar',tag:'AVG',name:'AVENGERS',officers:['Slesgar','Commander-','Лейка','Алекс60','Сергей210977','Vetter']}
 const limits=[3,3,3,6,7,8,10,11,12,13,15,18,20,22,25,25,25,25,25,25,25,25,25,25,25]
@@ -212,3 +212,6 @@ const seasonExamples=[
   total:baseCoins+30*80+8*50+1900+35*50+700+2000+2000+3900,
   points:120*1000+15*3000+200*325,plates:30*9000+15*3000+30*2000+5*2000+180*1000,gear:6*20,ciphers:5*5+6*5}
 ]
+
+// AVG announcement, 29 December 2026, Moscow calendar day.
+const passDay={from:Date.parse('2026-12-29T00:00:00+03:00'),until:Date.parse('2026-12-30T00:00:00+03:00')}

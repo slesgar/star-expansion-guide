@@ -278,6 +278,9 @@ th,td{font-size:.87rem;padding:8px}
 @media(min-width:701px){.inputs.refill{grid-template-columns:1fr 1fr}}
 .refill select{padding-left:8px;padding-right:24px}
 @media(max-width:700px){.refill label{grid-template-columns:1fr minmax(134px,44%)}}
+button.brand{min-height:44px;padding:0}
+.return-home{display:flex;align-items:center;justify-content:center;gap:9px;margin:-20px auto 23px;min-height:44px;padding:0 14px;color:var(--amber)}
+.return-home:hover{background:#24374a;color:white}
 </style>
 <template>Copyright 2018 The Manrope Project Authors (https://github.com/googlefonts/manrope)
 
@@ -470,7 +473,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <body><div id="app"></div><dialog id="join"></dialog><dialog id="viewer" aria-labelledby="vehicle-title"><button class="close">×</button><img alt=""><h2 id="vehicle-title"></h2></dialog>
 <noscript>Включи JavaScript, чтобы открыть гайд. Enable JavaScript to open the guide.</noscript>
 <script>
-const version='1.3.1'
+const version='1.3.2'
 const units=[['Герой','Hero'],['ТС','Vehicle'],['ОТС','Vehicle weapon']]
 const alliance={author:'Slesgar',tag:'AVG',name:'AVENGERS',officers:['Slesgar','Commander-','Лейка','Алекс60','Сергей210977','Vetter']}
 const limits=[3,3,3,6,7,8,10,11,12,13,15,18,20,22,25,25,25,25,25,25,25,25,25,25,25]
@@ -619,6 +622,7 @@ document.documentElement.style.setProperty("--sceneCover","url("+embeddedArt.cov
 const app=document.querySelector('#app'), dialog=document.querySelector('#join')
 const $=selector=>document.querySelector(selector)
 const icons={
+ home:'<path d="m3 10 9-7 9 7v10H15v-6H9v6H3z"/>',
  grid:'<path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/>',
  left:'<path d="M21 12H3m8-8-8 8 8 8"/>',
  right:'<path d="M3 12h18m-8-8 8 8-8 8"/>',
@@ -635,8 +639,51 @@ function read(k){if(memory.has(k))return memory.get(k);try{return JSON.parse(loc
 let lang=(read('lang')||'ru')==='en'?1:0,nick='',draft='',profile
 const t=(ru,en)=>lang?en:ru
 function persist(){save('p:'+nick,profile)}
+// The browser sends only a random reference. Player names stay in local storage.
+const playerCookie='avg_guide_reader'
+function cookieValue(){
+ try{return document.cookie.split(';').map(x=>x.trim()).find(x=>x.startsWith(playerCookie+'='))?.slice(playerCookie.length+1)}catch{return null}
+}
+function writeCookie(id){
+ if(location.protocol==='file:')return
+ // Without an explicit Path, cookies are scoped to the current directory.
+ const secure=location.protocol==='https:'?'; Secure':''
+ document.cookie=playerCookie+'='+id+'; Max-Age='+(id?31536000:0)+'; SameSite=Lax'+secure
+}
+function rememberPlayer(){
+ let key=null
+ try{
+  const id=crypto.randomUUID()
+  writeCookie(id)
+  if(cookieValue()===id)key=id
+ }catch{} // Offline files and cookie-blocked browsers can still use local storage.
+ save('active',{key,name:nick})
+}
+function forgetPlayer(){
+ save('active',null)
+ try{writeCookie('')}catch{}
+ nick='';profile=null;draft='';mapOpen=false
+}
+function selectPlayer(name){
+ nick=name
+ const saved=read('p:'+nick)
+ profile=saved||{page:0,done:[],level:1,chips:[1,0,0],started:false}
+ profile.started??=true
+ mapOpen=!profile.started||profile.home===true
+ persist()
+}
+function resumePlayer(){
+ const active=read('active')
+ if(!active||typeof active.name!=='string'||!active.name.trim()||active.name.length>40)return
+ if(active.key!==null&&(!active.key||cookieValue()!==active.key))return
+ const saved=read('p:'+active.name)
+ if(!saved||!Number.isInteger(saved.page)||!chapters[saved.page]||!Array.isArray(saved.done)||!Array.isArray(saved.chips))return
+ selectPlayer(active.name)
+}
 function header(){
- return '<header><div class="brand"><svg viewBox="0 0 52 44" fill="currentColor" aria-hidden="true"><path d="M1 40 22 3l4 7L9 40zm13 0L35 3l4 7-17 30zm14 0 5-9 5 9zm5-21 4-7 15 28h-8z"/></svg><span>'+alliance.name+'</span></div><div class="controls">'+
+ const linked=nick&&!mapOpen
+ const brand=linked?'<button class="brand" data-map aria-label="'+t('AVG — на главную','AVG home')+'">':'<div class="brand">'
+ return '<header>'+brand+'<svg viewBox="0 0 52 44" fill="currentColor" aria-hidden="true"><path d="M1 40 22 3l4 7L9 40zm13 0L35 3l4 7-17 30zm14 0 5-9 5 9zm5-21 4-7 15 28h-8z"/></svg><span>'+alliance.name+'</span>'+(linked?'</button>':'</div>')+'<div class="controls">'+
  (nick?'<button class="who" id="logout" title="'+t('Сменить ник','Switch player')+'" aria-label="'+t('Сменить ник','Switch player')+'"><b></b>'+icon('exit')+'</button>':'')+
  '<div class="langs"><button lang="ru" data-lang="0" aria-pressed="'+!lang+'">RU</button><button lang="en" data-lang="1" aria-pressed="'+!!lang+'">EN</button></div></div></header>'
 }
@@ -653,7 +700,7 @@ function showInvite(){
 function gate(){
  return '<main><div class="label">'+t('Гайд для новичков','Beginner’s guide')+'</div><h1>Star <span>Expansion</span></h1><p class="subtitle">'+
  t('Как развить базу, открыть пять отрядов и усилить героев после 15-го уровня.','Build your base, unlock five squads and strengthen your heroes beyond level 15.')+
- '</p><form><label for="nick">'+t('Твой игровой ник','Your in-game nickname')+'</label><div class="row"><div class="field">'+icon('user')+'<input type="text" id="nick" required maxlength="40" autocomplete="off" spellcheck="false" placeholder="'+t('Введи ник','Enter nickname')+'"></div><button class="primary">'+t('Открыть гайд','Open guide')+'</button></div><p class="hint">'+t('Ник и прогресс сохраняются только в этом браузере.','Your nickname and progress stay in this browser only.')+'</p></form></main>'
+ '</p><form><label for="nick">'+t('Твой игровой ник','Your in-game nickname')+'</label><div class="row"><div class="field">'+icon('user')+'<input type="text" id="nick" required maxlength="40" autocomplete="off" spellcheck="false" placeholder="'+t('Введи ник','Enter nickname')+'"></div><button class="primary">'+t('Открыть гайд','Open guide')+'</button></div><p class="hint">'+t('Этот браузер запомнит ник и прогресс. Чтобы сменить игрока, нажми на ник вверху.','This browser remembers your nickname and progress. Tap your nickname at the top to switch players.')+'</p></form></main>'
 }
 function routePanel(){
  return '<section class="panel"><div class="row"><label for="level">'+t('Уровень Командного центра','Command Center level')+'</label><select id="level">'+limits.map((_,i)=>'<option>'+(i+1)+'</option>').join('')+'</select></div><div class="steps">'+milestones.map(n=>'<div><button data-level="'+n+'" aria-label="'+t('Уровень ','Level ')+n+'">'+n+'</button><span>'+t('Отряд №','Squad ')+route(n).slots+'</span></div>').join('')+'</div><p id="stats"></p><output id="goal"></output></section>'
@@ -771,18 +818,21 @@ function viewVehicles(i){
  viewer.onclick=e=>{if(e.target===viewer)viewer.close()}
  viewer.showModal()
 }
+function homeButton(top){
+ return '<button '+(top?'id="map"':'class="return-home"')+' data-map>'+icon('home')+t('На главную','Home')+'</button>'
+}
 function reader(){
  const i=profile.page,c=chapters[i].map(pair=>pair[lang]),total=chapters.length,done=profile.done
  const nav=stages.map((s,k)=>'<div class="group-title">'+num(k)+' &nbsp; '+s.title[lang]+'</div>'+chapterList(s,false)).join('')
  const [more,example]=c.at(-2).split('|')
- return '<main><aside><button id="map" data-map>'+icon('grid')+t('Карта гайда','Guide map')+'</button><div class="progress"><span>'+t('Мой прогресс','My progress')+' &nbsp;'+done.length+' / '+total+'</span></div><progress max="'+total+'" value="'+done.length+'"></progress><nav id="toc">'+nav+'</nav>'+invite()+'</aside><article>'+
+ return '<main><aside>'+homeButton(true)+'<div class="progress"><span>'+t('Мой прогресс','My progress')+' &nbsp;'+done.length+' / '+total+'</span></div><progress max="'+total+'" value="'+done.length+'"></progress><nav id="toc">'+nav+'</nav>'+invite()+'</aside><article>'+
  (transient?'<p>'+t('Браузер запретил сохранение. Прогресс доступен до перезагрузки.','Storage is disabled. Progress lasts until you reload.')+'</p>':'')+
  '<div class="row chapter-head"><div class="label">'+t('Глава ','Chapter ')+num(i)+' / '+total+'</div>'+arrows(i,true)+'</div>'+
  '<div class="chapter-art"><img alt="" src="'+asset(art[i])+'"><div><small>'+stageOf(i).title[lang]+'</small><h1 tabindex="-1">'+c[1]+'</h1></div>'+galleryButton(i)+'</div><p class="lead">'+c[2]+'</p>'+
  picture(i)+
  '<div class="walkthrough">'+c.slice(3,-2).map((s,j)=>{const [h,p]=s.split('|');return '<section><h2><span>'+num(j)+'</span>'+h+'</h2><p>'+p+'</p></section>'}).join('')+'</div>'+
  '<details class="more"><summary>'+more+'</summary><p>'+example+'</p></details><label class="task"><input type="checkbox" id="done" '+(done.includes(i)?'checked':'')+'>'+c.at(-1)+'</label>'+
- arrows(i,false)+sources()+'</article></main>'
+ arrows(i,false)+homeButton(false)+sources()+'</article></main>'
 }
 function render(){
  document.documentElement.lang=t('ru','en')
@@ -794,18 +844,16 @@ function render(){
   $('#nick').oninput=e=>{draft=e.target.value;e.target.setCustomValidity('')}
   $('form').onsubmit=e=>{
    e.preventDefault()
-   nick=$('#nick').value.trim().normalize('NFC')
-   if(!nick){$('#nick').setCustomValidity(t('Введи ник','Enter your nickname'));$('#nick').reportValidity();return}
-   const saved=read('p:'+nick)
-   mapOpen=!saved||saved.started===false
-   profile=saved||{page:0,done:[],level:1,chips:[1,0,0]}
-   profile.started=saved?(saved.started??true):false
-   persist();draft='';render();window.scrollTo(0,0)
+   const name=$('#nick').value.trim().normalize('NFC')
+   if(!name){$('#nick').setCustomValidity(t('Введи ник','Enter your nickname'));$('#nick').reportValidity();return}
+   selectPlayer(name)
+   rememberPlayer()
+   draft='';render();window.scrollTo(0,0)
   }
   return
  }
  $('.who b').textContent=nick
- $('#logout').onclick=()=>{nick='';profile=null;render();window.scrollTo(0,0)}
+ $('#logout').onclick=()=>{forgetPlayer();render();window.scrollTo(0,0)}
  if(mapOpen)return
  if($('#scheme-cap')){
   $('#scheme-cap').value=schemeCap
@@ -838,7 +886,7 @@ app.onclick=e=>{
  const b=e.target.closest('button')
  if(!b)return
  if(b.hasAttribute('data-view'))return viewVehicles(profile.page)
- if(b.hasAttribute('data-map')){mapOpen=true;render();window.scrollTo(0,0);$('h1').focus({preventScroll:true});return}
+ if(b.hasAttribute('data-map'))return openHome()
  if(b.hasAttribute('data-join'))return showInvite()
  if(b.dataset.level)return updateLevel(b.dataset.level)
  if(b.dataset.lang){
@@ -850,9 +898,13 @@ app.onclick=e=>{
   openPage(Number(b.dataset.page))
  }
 }
+function openHome(){
+ mapOpen=true;profile.home=true;persist();render()
+ window.scrollTo(0,0);$('h1').focus({preventScroll:true})
+}
 function openPage(i){
  if(i<0||i>=chapters.length)return
- mapOpen=false;profile.started=true;profile.page=i;persist();render()
+ mapOpen=false;profile.home=false;profile.started=true;profile.page=i;persist();render()
  window.scrollTo(0,0);$('h1').focus({preventScroll:true})
 }
 document.addEventListener('keydown',e=>{
@@ -862,6 +914,7 @@ document.addEventListener('keydown',e=>{
   openPage(profile.page+(e.key==='ArrowLeft'?-1:1))
  }
 })
+resumePlayer()
 render()
 
 </script></body></html>

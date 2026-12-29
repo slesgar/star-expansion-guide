@@ -377,18 +377,64 @@ button.brand{min-height:44px;padding:0}
 @media(max-width:890px){
  .rally-copy{width:61%}.rally-stats{grid-template-columns:1fr;gap:12px}.rally-step{padding:16px}.map-actions{gap:12px}
 }
+.rally-teaser,.rally-close,.resume-short{display:none}
 @media(max-width:720px){
- .rally-art{padding-top:clamp(160px,50vw,260px)}
- .rally-art img,.rally-art:after{width:100%;height:clamp(190px,60vw,320px)}
- .rally-art:after{background:linear-gradient(0deg,#0b1622 1%,transparent 46%)}
- .rally-bounty{position:relative;inset:auto;width:auto;margin:0 16px 18px}
- .rally-copy{padding:16px;width:100%}.rally-copy .label{text-shadow:0 1px 4px #000}
+ .rally{margin-bottom:16px}
+ .rally-teaser{display:flex;position:relative;isolation:isolate;flex-direction:column;align-items:flex-start;width:100%;padding:15px 16px 13px;gap:6px;text-align:left;line-height:1.35;background:#0c1a2a;scroll-margin-top:10px;color:#f7f9ff}
+ .rally-teaser:focus-visible,.rally-close:focus-visible{outline-offset:-4px}
+ .rally-teaser img,.rally-teaser:after{position:absolute;inset:0 0 0 auto;width:52%;height:100%;object-fit:cover;object-position:52% 30%;z-index:-2}
+ .rally-teaser:after{content:"";z-index:-1;background:linear-gradient(90deg,#0c1a2a 0%,#0c1a2acc 23%,transparent 74%),linear-gradient(0deg,#0c1a2ad9,transparent 75%)}
+ .rally-kicker,.rally-toggle,.rally-close{display:flex;align-items:center;gap:7px;font-size:.9rem;color:var(--amber);font-weight:800}
+ .rally-kicker{text-transform:uppercase;letter-spacing:.08em;font-size:.71rem;color:#86e5db}
+ .rally-kicker svg,.rally-toggle svg,.rally-close svg{width:17px;height:17px}
+ .rally-teaser strong{font:700 clamp(1.06rem,4.6vw,1.26rem)/1.24 Display;letter-spacing:-.03em;text-shadow:0 1px 4px #05101e}
+ .rally-when,.rally-reward{max-width:68%;font-size:.89rem;line-height:1.38;font-weight:500;color:#e1eaf4;text-shadow:0 1px 4px #06101c}
+ .rally-reward b{color:#ffd198;font-weight:800;white-space:nowrap}
+ .rally-toggle{margin-top:3px}
+ .rally-toggle svg{transform:rotate(90deg)}
+ .rally-teaser[aria-expanded=true] .rally-toggle svg,.rally-close svg{transform:rotate(-90deg)}
+ .rally-teaser[aria-expanded=false]+#rally-details{display:none}
+ .rally-close{min-height:46px;justify-content:center;border-top:1px solid var(--line);width:100%}
+ .rally-art{padding:0;border-top:1px solid var(--line)}
+ .rally-art img,.rally-art:after,.rally-bounty,.rally-copy .label,.rally-copy h2{display:none}
+ .rally-copy{padding:16px;width:100%}
  .rally-path{grid-template-columns:1fr}.rally-step+.rally-step{border:0;border-top:1px solid var(--line)}
  .rally-stats{padding:16px}.rally-bar{grid-template-columns:1fr auto;gap:5px}
- .rally-bar div{grid-row:2;grid-column:1/-1}.map-actions{flex-direction:row-reverse;justify-content:flex-end}
+ .rally-bar div{grid-row:2;grid-column:1/-1}
  .rally-copy>p{font-size:.94rem}
+ .reader .overview{margin-top:15px}
+ .map-intro{gap:12px;margin-bottom:15px}
+ .overview h1{font-size:clamp(1.4rem,6.7vw,1.8rem);margin:5px 0 0}
+ .map-actions{gap:12px;flex-wrap:nowrap}
+ .resume{height:44px;width:auto;padding-inline:14px;font-size:.94rem;gap:8px}
+ .resume-long{display:none}.resume-short{display:inline}
+ .jump{min-height:44px;font-size:.9rem}
+ .scene{min-height:122px}
 }
-@media(max-width:520px){.map-actions{width:100%;justify-content:center;gap:4px}.rally{margin-bottom:22px}.map-intro{margin-bottom:10px}}
+@media(max-width:520px){
+ .map-actions{width:100%}
+ .resume{flex:1}
+ .map-intro>div>.label{display:none}
+}
+@media(max-width:360px){
+ .rally-teaser{padding:12px}
+ .rally-when,.rally-reward{max-width:73%;font-size:.84rem}
+ .rally-teaser strong{font-size:1rem}
+ .resume,.jump{font-size:.84rem;gap:5px}
+}
+@media(max-width:720px) and (max-height:690px){
+ .reader:has(.overview) header{min-height:56px}
+ .reader .overview{margin-top:7px}
+ .map-intro{gap:8px;margin-bottom:10px}
+ .overview h1{font-size:1.36rem;margin:0}
+ .rally{margin-bottom:10px}
+ .rally-teaser{gap:4px;padding:11px 12px}
+ .scene{min-height:78px;padding:10px 14px}
+ .scene h2{margin:5px 0 0}
+ .scene p{display:none}
+ .stage-links{padding:1px 12px}
+ .stage-links .chapter{min-height:46px;padding:6px 0;gap:7px;font-size:.9rem}
+}
 </style>
 </head>
 <body><div id="app"></div><dialog id="join"></dialog><dialog id="viewer" aria-labelledby="vehicle-title"><button class="close">×</button><img alt=""><h2 id="vehicle-title"></h2></dialog>

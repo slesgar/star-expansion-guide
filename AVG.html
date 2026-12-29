@@ -377,18 +377,64 @@ button.brand{min-height:44px;padding:0}
 @media(max-width:890px){
  .rally-copy{width:61%}.rally-stats{grid-template-columns:1fr;gap:12px}.rally-step{padding:16px}.map-actions{gap:12px}
 }
+.rally-teaser,.rally-close,.resume-short{display:none}
 @media(max-width:720px){
- .rally-art{padding-top:clamp(160px,50vw,260px)}
- .rally-art img,.rally-art:after{width:100%;height:clamp(190px,60vw,320px)}
- .rally-art:after{background:linear-gradient(0deg,#0b1622 1%,transparent 46%)}
- .rally-bounty{position:relative;inset:auto;width:auto;margin:0 16px 18px}
- .rally-copy{padding:16px;width:100%}.rally-copy .label{text-shadow:0 1px 4px #000}
+ .rally{margin-bottom:16px}
+ .rally-teaser{display:flex;position:relative;isolation:isolate;flex-direction:column;align-items:flex-start;width:100%;padding:15px 16px 13px;gap:6px;text-align:left;line-height:1.35;background:#0c1a2a;scroll-margin-top:10px;color:#f7f9ff}
+ .rally-teaser:focus-visible,.rally-close:focus-visible{outline-offset:-4px}
+ .rally-teaser img,.rally-teaser:after{position:absolute;inset:0 0 0 auto;width:52%;height:100%;object-fit:cover;object-position:52% 30%;z-index:-2}
+ .rally-teaser:after{content:"";z-index:-1;background:linear-gradient(90deg,#0c1a2a 0%,#0c1a2acc 23%,transparent 74%),linear-gradient(0deg,#0c1a2ad9,transparent 75%)}
+ .rally-kicker,.rally-toggle,.rally-close{display:flex;align-items:center;gap:7px;font-size:.9rem;color:var(--amber);font-weight:800}
+ .rally-kicker{text-transform:uppercase;letter-spacing:.08em;font-size:.71rem;color:#86e5db}
+ .rally-kicker svg,.rally-toggle svg,.rally-close svg{width:17px;height:17px}
+ .rally-teaser strong{font:700 clamp(1.06rem,4.6vw,1.26rem)/1.24 Display;letter-spacing:-.03em;text-shadow:0 1px 4px #05101e}
+ .rally-when,.rally-reward{max-width:68%;font-size:.89rem;line-height:1.38;font-weight:500;color:#e1eaf4;text-shadow:0 1px 4px #06101c}
+ .rally-reward b{color:#ffd198;font-weight:800;white-space:nowrap}
+ .rally-toggle{margin-top:3px}
+ .rally-toggle svg{transform:rotate(90deg)}
+ .rally-teaser[aria-expanded=true] .rally-toggle svg,.rally-close svg{transform:rotate(-90deg)}
+ .rally-teaser[aria-expanded=false]+#rally-details{display:none}
+ .rally-close{min-height:46px;justify-content:center;border-top:1px solid var(--line);width:100%}
+ .rally-art{padding:0;border-top:1px solid var(--line)}
+ .rally-art img,.rally-art:after,.rally-bounty,.rally-copy .label,.rally-copy h2{display:none}
+ .rally-copy{padding:16px;width:100%}
  .rally-path{grid-template-columns:1fr}.rally-step+.rally-step{border:0;border-top:1px solid var(--line)}
  .rally-stats{padding:16px}.rally-bar{grid-template-columns:1fr auto;gap:5px}
- .rally-bar div{grid-row:2;grid-column:1/-1}.map-actions{flex-direction:row-reverse;justify-content:flex-end}
+ .rally-bar div{grid-row:2;grid-column:1/-1}
  .rally-copy>p{font-size:.94rem}
+ .reader .overview{margin-top:15px}
+ .map-intro{gap:12px;margin-bottom:15px}
+ .overview h1{font-size:clamp(1.4rem,6.7vw,1.8rem);margin:5px 0 0}
+ .map-actions{gap:12px;flex-wrap:nowrap}
+ .resume{height:44px;width:auto;padding-inline:14px;font-size:.94rem;gap:8px}
+ .resume-long{display:none}.resume-short{display:inline}
+ .jump{min-height:44px;font-size:.9rem}
+ .scene{min-height:122px}
 }
-@media(max-width:520px){.map-actions{width:100%;justify-content:center;gap:4px}.rally{margin-bottom:22px}.map-intro{margin-bottom:10px}}
+@media(max-width:520px){
+ .map-actions{width:100%}
+ .resume{flex:1}
+ .map-intro>div>.label{display:none}
+}
+@media(max-width:360px){
+ .rally-teaser{padding:12px}
+ .rally-when,.rally-reward{max-width:73%;font-size:.84rem}
+ .rally-teaser strong{font-size:1rem}
+ .resume,.jump{font-size:.84rem;gap:5px}
+}
+@media(max-width:720px) and (max-height:690px){
+ .reader:has(.overview) header{min-height:56px}
+ .reader .overview{margin-top:7px}
+ .map-intro{gap:8px;margin-bottom:10px}
+ .overview h1{font-size:1.36rem;margin:0}
+ .rally{margin-bottom:10px}
+ .rally-teaser{gap:4px;padding:11px 12px}
+ .scene{min-height:78px;padding:10px 14px}
+ .scene h2{margin:5px 0 0}
+ .scene p{display:none}
+ .stage-links{padding:1px 12px}
+ .stage-links .chapter{min-height:46px;padding:6px 0;gap:7px;font-size:.9rem}
+}
 </style>
 <template>Copyright 2018 The Manrope Project Authors (https://github.com/googlefonts/manrope)
 
@@ -581,7 +627,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <body><div id="app"></div><dialog id="join"></dialog><dialog id="viewer" aria-labelledby="vehicle-title"><button class="close">×</button><img alt=""><h2 id="vehicle-title"></h2></dialog>
 <noscript>Включи JavaScript, чтобы открыть гайд. Enable JavaScript to open the guide.</noscript>
 <script>
-const version='1.7.0'
+const version='1.7.1'
 const units=[['Герой','Hero'],['ТС','Vehicle'],['ОТС','Vehicle weapon']]
 const alliance={author:'Slesgar',tag:'AVG',name:'AVENGERS',officers:['Slesgar','Commander-','Лейка','Алекс60','Сергей210977','Vetter']}
 const limits=[3,3,3,6,7,8,10,11,12,13,15,18,20,22,25,25,25,25,25,25,25,25,25,25,25]
@@ -844,7 +890,7 @@ function rememberPlayer(){
 function forgetPlayer(){
  save('active',null)
  try{writeCookie('')}catch{}
- nick='';profile=null;draft='';mapOpen=false
+ nick='';profile=null;draft='';mapOpen=false;rallyExpanded=false
 }
 function selectPlayer(name){
  nick=name
@@ -918,7 +964,7 @@ function arrows(i,compact){
  '<button aria-label="'+left+'" title="'+left+'" '+(i?'data-page="'+(i-1)+'"':'disabled')+'>'+icon('left')+(compact?'':t('Назад','Back'))+'</button>'+
  '<button aria-label="'+right+'" title="'+right+'" class="primary" data-page="'+(last?0:i+1)+'">'+(compact?'':last?right:t('Дальше','Next'))+icon('right')+'</button></div>'
 }
-let mapOpen=false
+let mapOpen=false,rallyExpanded=false
 const num=i=>String(i+1).padStart(2,'0')
 function chapterList(s,full){
  return s.pages.map(i=>{
@@ -926,11 +972,23 @@ function chapterList(s,full){
   return '<button class="chapter" data-page="'+i+'" '+(!mapOpen&&i===profile.page?'aria-current="page"':'')+'><span class="'+(done?'done':'')+'">'+(done?'✓':num(i))+'</span><b>'+(full?briefs[i][lang]:chapters[i][0][lang])+'</b>'+(full?icon('right'):'')+'</button>'
  }).join('')
 }
+function rallyToggleText(){
+ return (rallyExpanded?t('Свернуть','Show less'):t('Как участвовать','How to join'))+icon('right')
+}
+function rallyTeaser(){
+ return '<button class="rally-teaser" data-rally aria-controls="rally-details" aria-expanded="'+rallyExpanded+'">'+
+ '<img alt="" src="'+asset('alliance')+'"><span class="rally-kicker">'+icon('team')+alliance.tag+t(' · Сбор альянса',' · Alliance rally')+'</span>'+
+ '<strong>'+t('Приходи на захват!','Join the capture!')+'</strong>'+
+ '<span class="rally-when">'+t('Проверь время в объявлениях альянса. Поможет даже один отряд.','Check alliance notices for the time. Even one squad helps.')+'</span>'+
+ '<span class="rally-reward"><b>'+t('350 монет','350 coins')+'</b>'+t(' за первый захват лаборатории ур. 12',' for your first level 12 lab capture')+'</span>'+
+ '<span class="rally-toggle">'+rallyToggleText()+'</span></button>'
+}
 function rallyPoster(){
  const active=seasonExamples[2]
  const action=(i,num,title,body)=>'<button class="rally-step" data-page="'+i+'"><strong><small>'+num+'</small>'+title+icon('right')+'</strong><span>'+body+'</span></button>'
  const labels=t(['Без альянса','Слабый · без участия','Сильный · с участием'],['Solo','Weak · passive','Strong · active'])
- return '<section class="rally" aria-labelledby="rally-title"><div class="rally-art"><img alt="" src="'+asset('alliance')+'">'+
+ return '<section class="rally" aria-label="'+t('Сбор альянса','Alliance rally')+'">'+rallyTeaser()+
+ '<div id="rally-details"><div class="rally-art"><img alt="" src="'+asset('alliance')+'">'+
  '<div class="rally-copy"><div class="label">'+icon('team')+alliance.tag+t(' · Ближайший сбор',' · Next rally')+'</div>'+
  '<h2 id="rally-title">'+t('Твой первый отряд уже нужен на захвате','Your first squad can help take a site')+'</h2>'+
  '<p>'+t('Узнай время сбора в объявлениях альянса. Встань вместе со своими в зоне цели. Чем больше там наших войск, тем быстрее мы получим право на захват.','Check alliance notices for the rally time. Move into the objective zone with your allies. More troops inside help us secure occupation rights sooner.')+'</p>'+
@@ -944,12 +1002,13 @@ function rallyPoster(){
  '</div><div class="rally-stats"><div><h3>'+t('Монеты за 40 дней','Coins over 40 days')+'</h3>'+
  seasonExamples.map((e,i)=>'<div class="rally-bar"><span>'+labels[i]+'</span><div><i style="width:'+100*e.total/active.total+'%"></i></div><b>'+coins(e.total)+'</b></div>').join('')+
  '</div><div><p>'+t('В примере с сильным альянсом ты также получишь ','In the strong alliance example, you also get ')+'<b>'+active.ciphers+t(' легендарных шифров',' legendary ciphers')+'</b>'+t(' и ',' and ')+'<b>'+active.gear+t(' ядер для D5',' D5 cores')+'</b>'+t(' за Шоудаун и покупки на очки альянса.',' from Showdown and Alliance Shop purchases.')+'</p>'+
- '<div class="rally-links"><button data-page="8">'+t('Сравнить варианты','Compare paths')+icon('right')+'</button>'+invite()+'</div></div></div></section>'
+ '<div class="rally-links"><button data-page="8">'+t('Сравнить варианты','Compare paths')+icon('right')+'</button>'+invite()+'</div></div></div>'+
+ '<button class="rally-close" data-rally>'+t('Свернуть','Show less')+icon('right')+'</button></div></section>'
 }
 function contents(){
  const n=profile.page
  return '<main class="overview"><div class="map-intro"><div><div class="label">Star Expansion</div><h1 tabindex="-1">'+t('План развития','Progression guide')+'</h1></div>'+
- '<div class="map-actions"><button class="primary resume" data-page="'+n+'">'+(profile.started?t('Продолжить','Resume'):t('Начать с первой главы','Start chapter one'))+ (profile.started?' · '+num(n):'')+icon('right')+'</button>'+
+ '<div class="map-actions"><button class="primary resume" data-page="'+n+'">'+(profile.started?t('Продолжить','Resume'):'<span class="resume-long">'+t('Начать с первой главы','Start chapter one')+'</span><span class="resume-short">'+t('Начать гайд','Start guide')+'</span>')+ (profile.started?' · '+num(n):'')+icon('right')+'</button>'+
  '<button class="jump" data-chapters>'+icon('grid')+t('Все главы','All chapters')+'</button></div></div>'+
  rallyPoster()+'<div class="stage-grid" tabindex="-1">'+stages.map((s,k)=>'<section class="stage">'+
  '<div class="scene"><img src="'+asset(art[s.image])+'" alt=""><div><small>'+t('Этап ','Stage ')+num(k)+'</small><h2>'+s.title[lang]+'</h2><p>'+s.hint[lang]+'</p></div></div>'+
@@ -1279,6 +1338,17 @@ app.onclick=e=>{
  if(b.dataset.art)return showArt(b.dataset.art,portraits[b.dataset.art])
  if(b.hasAttribute('data-view'))return showArt(art[profile.page],vehicles[profile.page]||portraits[art[profile.page]])
  if(b.hasAttribute('data-map'))return openHome()
+ if(b.hasAttribute('data-rally')){
+  const trigger=$('.rally-teaser')
+  rallyExpanded=!rallyExpanded
+  trigger.setAttribute('aria-expanded',String(rallyExpanded))
+  $('.rally-toggle').innerHTML=rallyToggleText()
+  if(b!==trigger){
+   trigger.focus({preventScroll:true})
+   trigger.scrollIntoView({block:'start'})
+  }
+  return
+ }
  if(b.hasAttribute('data-chapters')){
   const grid=$('.stage-grid')
   grid.focus({preventScroll:true})
@@ -1297,7 +1367,7 @@ app.onclick=e=>{
  }
 }
 function openHome(){
- mapOpen=true;profile.home=true;persist();render()
+ rallyExpanded=false;mapOpen=true;profile.home=true;persist();render()
  window.scrollTo(0,0);$('h1').focus({preventScroll:true})
 }
 function openPage(i){

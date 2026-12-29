@@ -43,7 +43,7 @@ function rememberPlayer(){
 function forgetPlayer(){
  save('active',null)
  try{writeCookie('')}catch{}
- nick='';profile=null;draft='';mapOpen=false
+ nick='';profile=null;draft='';mapOpen=false;rallyExpanded=false
 }
 function selectPlayer(name){
  nick=name
@@ -117,7 +117,7 @@ function arrows(i,compact){
  '<button aria-label="'+left+'" title="'+left+'" '+(i?'data-page="'+(i-1)+'"':'disabled')+'>'+icon('left')+(compact?'':t('Назад','Back'))+'</button>'+
  '<button aria-label="'+right+'" title="'+right+'" class="primary" data-page="'+(last?0:i+1)+'">'+(compact?'':last?right:t('Дальше','Next'))+icon('right')+'</button></div>'
 }
-let mapOpen=false
+let mapOpen=false,rallyExpanded=false
 const num=i=>String(i+1).padStart(2,'0')
 function chapterList(s,full){
  return s.pages.map(i=>{
@@ -125,11 +125,23 @@ function chapterList(s,full){
   return '<button class="chapter" data-page="'+i+'" '+(!mapOpen&&i===profile.page?'aria-current="page"':'')+'><span class="'+(done?'done':'')+'">'+(done?'✓':num(i))+'</span><b>'+(full?briefs[i][lang]:chapters[i][0][lang])+'</b>'+(full?icon('right'):'')+'</button>'
  }).join('')
 }
+function rallyToggleText(){
+ return (rallyExpanded?t('Свернуть','Show less'):t('Как участвовать','How to join'))+icon('right')
+}
+function rallyTeaser(){
+ return '<button class="rally-teaser" data-rally aria-controls="rally-details" aria-expanded="'+rallyExpanded+'">'+
+ '<img alt="" src="'+asset('alliance')+'"><span class="rally-kicker">'+icon('team')+alliance.tag+t(' · Сбор альянса',' · Alliance rally')+'</span>'+
+ '<strong>'+t('Приходи на захват!','Join the capture!')+'</strong>'+
+ '<span class="rally-when">'+t('Проверь время в объявлениях альянса. Поможет даже один отряд.','Check alliance notices for the time. Even one squad helps.')+'</span>'+
+ '<span class="rally-reward"><b>'+t('350 монет','350 coins')+'</b>'+t(' за первый захват лаборатории ур. 12',' for your first level 12 lab capture')+'</span>'+
+ '<span class="rally-toggle">'+rallyToggleText()+'</span></button>'
+}
 function rallyPoster(){
  const active=seasonExamples[2]
  const action=(i,num,title,body)=>'<button class="rally-step" data-page="'+i+'"><strong><small>'+num+'</small>'+title+icon('right')+'</strong><span>'+body+'</span></button>'
  const labels=t(['Без альянса','Слабый · без участия','Сильный · с участием'],['Solo','Weak · passive','Strong · active'])
- return '<section class="rally" aria-labelledby="rally-title"><div class="rally-art"><img alt="" src="'+asset('alliance')+'">'+
+ return '<section class="rally" aria-label="'+t('Сбор альянса','Alliance rally')+'">'+rallyTeaser()+
+ '<div id="rally-details"><div class="rally-art"><img alt="" src="'+asset('alliance')+'">'+
  '<div class="rally-copy"><div class="label">'+icon('team')+alliance.tag+t(' · Ближайший сбор',' · Next rally')+'</div>'+
  '<h2 id="rally-title">'+t('Твой первый отряд уже нужен на захвате','Your first squad can help take a site')+'</h2>'+
  '<p>'+t('Узнай время сбора в объявлениях альянса. Встань вместе со своими в зоне цели. Чем больше там наших войск, тем быстрее мы получим право на захват.','Check alliance notices for the rally time. Move into the objective zone with your allies. More troops inside help us secure occupation rights sooner.')+'</p>'+
@@ -143,12 +155,13 @@ function rallyPoster(){
  '</div><div class="rally-stats"><div><h3>'+t('Монеты за 40 дней','Coins over 40 days')+'</h3>'+
  seasonExamples.map((e,i)=>'<div class="rally-bar"><span>'+labels[i]+'</span><div><i style="width:'+100*e.total/active.total+'%"></i></div><b>'+coins(e.total)+'</b></div>').join('')+
  '</div><div><p>'+t('В примере с сильным альянсом ты также получишь ','In the strong alliance example, you also get ')+'<b>'+active.ciphers+t(' легендарных шифров',' legendary ciphers')+'</b>'+t(' и ',' and ')+'<b>'+active.gear+t(' ядер для D5',' D5 cores')+'</b>'+t(' за Шоудаун и покупки на очки альянса.',' from Showdown and Alliance Shop purchases.')+'</p>'+
- '<div class="rally-links"><button data-page="8">'+t('Сравнить варианты','Compare paths')+icon('right')+'</button>'+invite()+'</div></div></div></section>'
+ '<div class="rally-links"><button data-page="8">'+t('Сравнить варианты','Compare paths')+icon('right')+'</button>'+invite()+'</div></div></div>'+
+ '<button class="rally-close" data-rally>'+t('Свернуть','Show less')+icon('right')+'</button></div></section>'
 }
 function contents(){
  const n=profile.page
  return '<main class="overview"><div class="map-intro"><div><div class="label">Star Expansion</div><h1 tabindex="-1">'+t('План развития','Progression guide')+'</h1></div>'+
- '<div class="map-actions"><button class="primary resume" data-page="'+n+'">'+(profile.started?t('Продолжить','Resume'):t('Начать с первой главы','Start chapter one'))+ (profile.started?' · '+num(n):'')+icon('right')+'</button>'+
+ '<div class="map-actions"><button class="primary resume" data-page="'+n+'">'+(profile.started?t('Продолжить','Resume'):'<span class="resume-long">'+t('Начать с первой главы','Start chapter one')+'</span><span class="resume-short">'+t('Начать гайд','Start guide')+'</span>')+ (profile.started?' · '+num(n):'')+icon('right')+'</button>'+
  '<button class="jump" data-chapters>'+icon('grid')+t('Все главы','All chapters')+'</button></div></div>'+
  rallyPoster()+'<div class="stage-grid" tabindex="-1">'+stages.map((s,k)=>'<section class="stage">'+
  '<div class="scene"><img src="'+asset(art[s.image])+'" alt=""><div><small>'+t('Этап ','Stage ')+num(k)+'</small><h2>'+s.title[lang]+'</h2><p>'+s.hint[lang]+'</p></div></div>'+
@@ -478,6 +491,17 @@ app.onclick=e=>{
  if(b.dataset.art)return showArt(b.dataset.art,portraits[b.dataset.art])
  if(b.hasAttribute('data-view'))return showArt(art[profile.page],vehicles[profile.page]||portraits[art[profile.page]])
  if(b.hasAttribute('data-map'))return openHome()
+ if(b.hasAttribute('data-rally')){
+  const trigger=$('.rally-teaser')
+  rallyExpanded=!rallyExpanded
+  trigger.setAttribute('aria-expanded',String(rallyExpanded))
+  $('.rally-toggle').innerHTML=rallyToggleText()
+  if(b!==trigger){
+   trigger.focus({preventScroll:true})
+   trigger.scrollIntoView({block:'start'})
+  }
+  return
+ }
  if(b.hasAttribute('data-chapters')){
   const grid=$('.stage-grid')
   grid.focus({preventScroll:true})
@@ -496,7 +520,7 @@ app.onclick=e=>{
  }
 }
 function openHome(){
- mapOpen=true;profile.home=true;persist();render()
+ rallyExpanded=false;mapOpen=true;profile.home=true;persist();render()
  window.scrollTo(0,0);$('h1').focus({preventScroll:true})
 }
 function openPage(i){

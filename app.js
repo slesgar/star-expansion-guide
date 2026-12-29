@@ -1,6 +1,8 @@
 const app=document.querySelector('#app'), dialog=document.querySelector('#join')
 const $=selector=>document.querySelector(selector)
 const icons={
+ aim:'<circle cx="12" cy="12" r="8"/><path d="M12 1v7m0 8v7M1 12h7m8 0h7"/>',
+ shield:'<path d="M12 2 3 6v5q0 7 9 11 9-4 9-11V6zM12 7v10"/>',
  home:'<path d="m3 10 9-7 9 7v10H15v-6H9v6H3z"/>',
  grid:'<path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/>',
  left:'<path d="M21 12H3m8-8-8 8 8 8"/>',
@@ -78,7 +80,7 @@ function showInvite(){
 }
 function gate(){
  return '<main><div class="label">'+t('Гайд для новичков','Beginner’s guide')+'</div><h1>Star <span>Expansion</span></h1><p class="subtitle">'+
- t('Как развить базу, открыть пять отрядов и усилить героев после 15-го уровня.','Build your base, unlock five squads and strengthen your heroes beyond level 15.')+
+ t('Как открыть пять отрядов и усилить их с помощью построек, героев и техники.','Unlock five squads and strengthen them with buildings, heroes and vehicles.')+
  '</p><form><label for="nick">'+t('Твой игровой ник','Your in-game nickname')+'</label><div class="row"><div class="field">'+icon('user')+'<input type="text" id="nick" required maxlength="40" autocomplete="off" spellcheck="false" placeholder="'+t('Введи ник','Enter nickname')+'"></div><button class="primary">'+t('Открыть гайд','Open guide')+'</button></div><p class="hint">'+t('Этот браузер запомнит ник и прогресс. Чтобы сменить игрока, нажми на ник вверху.','This browser remembers your nickname and progress. Tap your nickname at the top to switch players.')+'</p></form></main>'
 }
 function routePanel(){
@@ -153,10 +155,54 @@ function updateSchemes(){
  const use=schemePlan(schemeStock,schemeCap)
  output.textContent=use?t('Чтобы получить все 5 схем в 00:00 UTC, потрать минимум '+use+' до пополнения.','Use at least '+use+' before 00:00 UTC to receive all 5 schematics.'):t('Для всех пяти схем места хватит. После пополнения будет '+(schemeStock+5)+' из '+schemeCap+'.','All five will fit. After the refill you’ll have '+(schemeStock+5)+' of '+schemeCap+'.')
 }
+let buildFrom=5
+function compareBuildings(n){
+ const a=buildingStats(n),b=buildingStats(n+1)
+ const row=(symbol,name,stat,key,suffix='')=>'<div class="bonus">'+icon(symbol)+'<div><b>'+name+'</b><small>'+stat+'</small></div><strong>+'+a[key]+suffix+' → +'+b[key]+suffix+'</strong></div>'
+ const extra=b.troops-a.troops
+ return row('aim',t('Центр управления огнем','Fire Control Center'),t('Каждый вид атаки · огневая и энергетическая','Each attack stat · Firepower and Energy'),'attack')+
+ row('shield',t('Завод сплавов','Alloy Plant'),t('Основная защита','Base defense'),'base')+
+ '<div class="bonus sub"><small>'+t('Снижение всего входящего урона','All incoming damage reduction')+'</small><strong>'+a.reduction+'% → '+b.reduction+'%</strong></div>'+
+ row('shield',t('Станция сборки ТС','Vehicle Assembly Station'),t('Каждая защита · от огневой мощи и энергии','Each defense stat · Firepower and Energy'),'defense')+
+ row('team',t('Стратегический институт','Strategic Institute'),t('Лимит войск в одном отряде','Troop capacity per squad'),'troops')+
+ row('aim',t('Станция стихии','Elemental station'),t('Обе атаки и основная защита по отдельности. Только для ТС своей стихии.','Each attack stat and base defense. Matching vehicles only.'),'element')+
+ '<p>'+t('Институт даст ещё '+extra+' мест в каждом отряде. Чтобы занять их во всех пяти, подготовь '+(5*extra)+' резервистов.','The Institute adds '+extra+' slots per squad. Train '+(5*extra)+' reserves to fill them across five squads.')+'</p>'
+}
+function buildingPanel(){
+ return '<section class="reference builds"><h2>'+t('Что даст следующий уровень','What the next level adds')+'</h2><p>'+t('Выбери уровень самой постройки. В каждой строке показан её суммарный бонус до и после улучшения. Значения без знака % даны в очках или местах для бойцов.','Select a building level. Each row shows the total bonus before and after the upgrade. Values without % are stat points or troop slots.')+'</p>'+
+ '<label>'+t('Уровень здания','Building level')+'<select id="build-from">'+Array.from({length:15},(_,n)=>'<option value="'+n+'"'+(buildFrom===n?' selected':'')+'>'+n+' → '+(n+1)+'</option>').join('')+'</select></label>'+
+ '<div aria-live="polite" id="comparison">'+compareBuildings(buildFrom)+'</div></section>'
+}
+function supportBuildings(){
+ return table(t('Когда нужны другие постройки','When to build other facilities'),t(['Ситуация','Что сделать'],['Situation','Next step']),t([
+ ['Не успеваешь восполнять потери','Проверь скорость, лимит и размер группы на обучении в Центре мобилизации и Центре боевой подготовки. На обучение оставь ресурсы.'],
+ ['На ледяной планете велики потери','Если доступен Центр адаптации к климату, проверь его снижение входящего урона. На уровне 10 оно составляет 7,5%, на 20-м — 15%. Не складывай проценты с Заводом сплавов без проверки в игре.'],
+ ['Герой достиг предела','Центр героев на уровнях 10, 15 и 20 поднимает предел до 28, 38 и 50 соответственно. Уровень самого героя тоже увеличивает вместимость его отряда.'],
+ ['На героя не хватает очка','Центр управления полками даёт от 1 до 5 дополнительных очков командования. Они определяют, каких героев можно взять вместе. За число бойцов отвечает лимит войск.'],
+ ['Нужен запасной состав','Центр управления расстановкой даёт от 3 до 15 мест для кадетов. Их уровень равен самому низкому из уровней пяти героев-инструкторов.'],
+ ['Долго создаются вещи','Фабрика снаряжения ускоряет изготовление и даёт Пустокамень. Улучши её, когда готовишь вещи для основного полка.'],
+ ['Нужный уровень закрыт','Открой требования стройки. Например, для КЦ 17 нужен Центр мобилизации 16, а для Центра управления полками 4 нужен КЦ 18.']
+ ],[
+ ['Slow replacements','Compare training speed, capacity and batch size at the Mobilization Center and Combat Training Center. Reserve resources for training.'],
+ ['Heavy losses on the ice planet','If available, check the Climate Adaptation Center. It reduces incoming damage by 7.5% at level 10 and 15% at level 20. Check in game how this interacts with the Alloy Plant before adding the percentages.'],
+ ['Hero at level cap','Hero Center levels 10, 15 and 20 raise the cap to 28, 38 and 50 respectively. Leveling the hero also increases squad capacity.'],
+ ['One point short for a hero','The Regiment Management Center adds 1 to 5 command points. They determine which heroes you can field together. Troop capacity determines how many soldiers they bring.'],
+ ['Need backup heroes','The Formation Management Center has 3 to 15 cadet slots. Cadets match the lowest level among your five instructors.'],
+ ['Slow crafting','The Equipment Factory speeds up crafting and provides Voidstone. Upgrade it when making gear for your main regiment.'],
+ ['Upgrade locked','Check prerequisites. CC 17 requires Mobilization 16, and Regiment Management 4 requires CC 18.']
+ ]))
+}
+function artCard(key,label){
+ return '<button data-art="'+key+'" aria-haspopup="dialog"><img src="'+asset(key)+'" alt=""><b>'+label+'</b><small>'+portraits[key][lang]+'</small></button>'
+}
 function unitDiagram(faction){
  const title=faction?t('Три юнита одной стихии','Three units of one element'):t('Один отряд — три юнита','One squad, three units')
- const note=faction?t('Для примера подбери героя, транспортное средство (ТС) и оружие транспортного средства (ОТС) термальной стихии. Проверь в характеристиках отряда, появился ли бонус термальных фишек.','Try a thermal hero, vehicle and vehicle weapon. Look for the thermal chip bonus in the squad stats.'):t('ТС — транспортное средство. ОТС — оружие транспортного средства. Каждый из трёх юнитов занимает своё место в отряде.','Each unit occupies its own slot. The vehicle weapon is a separate unit from the vehicle that carries it.')
- return '<section class="reference trio"><h2>'+title+'</h2><div class="trio-grid">'+[art[4],art[5],'weapon'].map((assetName,j)=>'<div><img src="'+asset(assetName)+'" alt=""><b>'+units[j][lang]+'</b></div>').join('')+'</div><p>'+note+'</p></section>'
+ const note=faction?t('У Татьяны для слияния «Атомное сердце» нужны термальные ТС и ОТС. Пока её отряд в бою, огневая атака всех отрядов растёт на 12%, а шанс срабатывания навыков всех твоих ТС увеличивается на 15%. Отдельно проверь бонус термальных фишек в характеристиках отряда.','Tatiana’s Atomic Heart fusion needs a thermal vehicle and a thermal vehicle weapon. While her squad is fighting, all squads gain 12% Firepower and all your vehicles gain 15% skill activation chance. Check the thermal chip bonus separately in squad stats.'):t('Татьяна ведёт отряд. «Грифон» занимает место транспортного средства (ТС). «Реликварий» занимает место оружия транспортного средства (ОТС) и может дать союзникам щиты. Снаряжение героя надевается отдельно.','Tatiana leads the squad. Gryphon fills the vehicle slot. Reliquary fills the vehicle weapon slot and can shield allies. Equip the hero’s personal gear separately.')
+ return '<section class="reference trio"><h2>'+title+'</h2><div class="trio-grid">'+[art[4],art[5],'weapon'].map((key,j)=>artCard(key,units[j][lang])).join('')+'</div><p>'+note+'</p></section>'
+}
+function weaponChoice(){
+ return '<section class="reference trio"><h2>'+t('Два ОТС для Татьяны и «Грифона»','Two weapon choices for Tatiana and Gryphon')+'</h2><div class="trio-grid pair">'+artCard('weapon',t('Щиты','Shielding'))+artCard('p71',t('Урон по площади','Area damage'))+'</div><p>'+
+ t('«Святость» даёт каждому отряду отдельный шанс получить «Могучий щит». Если передний ряд и так держится, попробуй Р71. Бомба бьёт по цели и врагам в радиусе одной клетки от неё. Урон зависит от огневой атаки ТС. Оба ОТС термальные, поэтому при замене условие слияния Татьяны сохранится.','Holiness gives each squad a separate chance to gain Mighty Shield. If your front line holds, try the P71. It hits the target and enemies within one tile of it. Damage scales with vehicle Firepower. Both weapons are thermal, so switching keeps Tatiana’s fusion requirement satisfied.')+'</p></section>'
 }
 function picture(i){
  switch(i){
@@ -164,14 +210,12 @@ function picture(i){
   case 1:return table(t('Сколько схем можно получить за день','Daily boss schematics'),t(['Источник','Схемы'],['Source','Schematics']),t([
    ['Пополнение в 00:00 UTC','5'],['Миссии дня · 125 очков','+1'],['Фонды «Альфа» и «Бета»','+1 за каждый']
   ],[['Refill at 00:00 UTC','5'],['Daily Missions · 125 points','+1'],['Alpha and Beta funds','+1 each']]))+schemePanel()
-  case 2:return table(t('Выбери следующую стройку','Choose your next building'),t(['Что мешает','Что улучшить'],['Bottleneck','Building']),t([
-   ['Мало войск в отряде','Стратегический институт'],['Не хватает резервистов','Центр мобилизации'],['Герой достиг предела уровня','Центр героев'],['Дорогой герой не помещается в полк','Центр управления полками'],['В запасе мало обученных героев','Центр управления расстановкой']
-  ],[['Low troop capacity','Strategic Institute'],['Too few reserves','Mobilization Center'],['Hero at level cap','Hero Center'],['Not enough command points','Regiment Management'],['Too few trained backups','Formation Management']]))
+  case 2:return buildingPanel()
   case 3:return table(t('Пример полка на 25 очков','Sample 25-point regiment'),t(['Герой','Роль','Очки'],['Hero','Role','Cost']),t([
    ['Лоррейн','Защита',5],['Татьяна','Усиление полка',7],['Билли','Ожог',4],['Юкико','Урон по площади',4],['Нингаль','Щиты',5]
   ],[['Lorraine','Defense',5],['Tatiana','Team buffs',7],['Billy','Burn',4],['Yukiko','Area damage',4],['Ningal','Shields',5]]))
   case 4:return '<section class="reference stars"><h2>'+t('Цена каждой новой звезды','Cost per new star')+'</h2><div class="star-grid">'+costs.map((cost,j)=>'<div><span>'+(j+1)+' ★</span><strong>'+(cost*5)+'</strong><small>'+t('чипов','chips')+'</small></div>').join('')+'</div></section>'+chipPanel()
-  case 5:return table(t('Что усиливать у героя','Match the stat to the skill'),t(['Способность','Характеристика'],['Skill','Stat']),t([
+  case 5:return weaponChoice()+table(t('Что усиливать у героя','Match the stat to the skill'),t(['Способность','Характеристика'],['Skill','Stat']),t([
    ['Урон Юкико','Огневая атака'],['Прочность щита Нингаль','Атака энергии'],['Частота щитов Нингаль','Скорость атаки'],['Лечение Вульф','Основная защита']
   ],[['Yukiko’s damage','Firepower'],['Ningal’s shield strength','Energy attack'],['Ningal’s shield frequency','Attack speed'],['Wulf’s healing','Base defense']]))
   case 6:return unitDiagram(true)
@@ -185,13 +229,13 @@ function picture(i){
  }
 }
 function galleryButton(i){
- if(!vehicles[i])return ''
- return '<button class="enlarge" data-view aria-haspopup="dialog"><span aria-hidden="true">⤢</span>'+(i===1?t('Рассмотреть бой','View battle'):t('Рассмотреть ТС','View vehicles'))+'</button>'
+ if(!vehicles[i]&&!portraits[art[i]])return ''
+ return '<button class="enlarge" data-view aria-haspopup="dialog"><span aria-hidden="true">⤢</span>'+(i===4?t('Рассмотреть героя','View hero'):i===2?t('Рассмотреть базу','View base'):i===1?t('Рассмотреть бой','View battle'):t('Рассмотреть ТС','View vehicles'))+'</button>'
 }
-function viewVehicles(i){
+function showArt(key,caption){
  const viewer=$('#viewer')
- viewer.querySelector('img').src=asset(art[i])
- viewer.querySelector('h2').textContent=vehicles[i][lang]
+ viewer.querySelector('img').src=asset(key)
+ viewer.querySelector('h2').textContent=caption[lang]
  viewer.querySelector('button').ariaLabel=t('Закрыть','Close')
  viewer.querySelector('button').onclick=()=>viewer.close()
  viewer.onclick=e=>{if(e.target===viewer)viewer.close()}
@@ -210,6 +254,7 @@ function reader(){
  '<div class="chapter-art"><img alt="" src="'+asset(art[i])+'"><div><small>'+stageOf(i).title[lang]+'</small><h1 tabindex="-1">'+c[1]+'</h1></div>'+galleryButton(i)+'</div><p class="lead">'+c[2]+'</p>'+
  picture(i)+
  '<div class="walkthrough">'+c.slice(3,-2).map((s,j)=>{const [h,p]=s.split('|');return '<section><h2><span>'+num(j)+'</span>'+h+'</h2><p>'+p+'</p></section>'}).join('')+'</div>'+
+ (i===2?supportBuildings():'')+
  '<details class="more"><summary>'+more+'</summary><p>'+example+'</p></details><label class="task"><input type="checkbox" id="done" '+(done.includes(i)?'checked':'')+'>'+c.at(-1)+'</label>'+
  arrows(i,false)+homeButton(false)+sources()+'</article></main>'
 }
@@ -234,6 +279,12 @@ function render(){
  $('.who b').textContent=nick
  $('#logout').onclick=()=>{forgetPlayer();render();window.scrollTo(0,0)}
  if(mapOpen)return
+ if(profile.page===2){
+  $('#build-from').onchange=e=>{
+   buildFrom=Number(e.target.value)
+   $('#comparison').innerHTML=compareBuildings(buildFrom)
+  }
+ }
  if($('#scheme-cap')){
   $('#scheme-cap').value=schemeCap
   $('#scheme-stock').value=schemeStock
@@ -264,7 +315,8 @@ function render(){
 app.onclick=e=>{
  const b=e.target.closest('button')
  if(!b)return
- if(b.hasAttribute('data-view'))return viewVehicles(profile.page)
+ if(b.dataset.art)return showArt(b.dataset.art,portraits[b.dataset.art])
+ if(b.hasAttribute('data-view'))return showArt(art[profile.page],vehicles[profile.page]||portraits[art[profile.page]])
  if(b.hasAttribute('data-map'))return openHome()
  if(b.hasAttribute('data-join'))return showInvite()
  if(b.dataset.level)return updateLevel(b.dataset.level)

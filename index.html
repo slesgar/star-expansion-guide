@@ -281,6 +281,26 @@ th,td{font-size:.87rem;padding:8px}
 button.brand{min-height:44px;padding:0}
 .return-home{display:flex;align-items:center;justify-content:center;gap:9px;margin:-20px auto 23px;min-height:44px;padding:0 14px;color:var(--amber)}
 .return-home:hover{background:#24374a;color:white}
+.trio-grid button{align-self:start;padding:0;line-height:1.4}
+.trio-grid small,.bonus small{display:block;color:#bdcede;font-weight:500;margin-top:4px;font-size:.92rem;line-height:1.45}
+.trio-grid button:hover small,.trio-grid b,.bonus svg,.bonus strong{color:var(--amber)}
+.trio-grid button:hover img{outline:2px solid var(--amber)}
+.trio-grid.pair{grid-template-columns:repeat(2,minmax(0,1fr))}
+.builds label,.bonus{display:grid;align-items:center;gap:12px;padding:14px 20px;grid-template-columns:auto minmax(0,1fr) auto;border-top:1px solid #304153;line-height:1.42}
+.builds label{grid-template-columns:1fr 130px;background:#192e43;font-weight:800}
+.builds select{height:44px}
+.bonus strong{font-variant-numeric:tabular-nums;white-space:nowrap}
+.bonus.sub{border:none;padding-top:0}
+.sub small{grid-column:2;margin:0}
+#comparison p{padding:14px 20px;background:#18293c;color:#ffcf99}
+@media(max-width:540px){
+.trio-grid small{font-size:.78rem;overflow-wrap:anywhere}
+.builds label,.bonus{padding:12px;gap:8px}
+.bonus{grid-template-columns:20px minmax(0,1fr)}
+.bonus strong{grid-column:2}
+.bonus small{font-size:.88rem}
+.builds label{grid-template-columns:1fr 116px;font-size:.94rem}
+}
 </style>
 </head>
 <body><div id="app"></div><dialog id="join"></dialog><dialog id="viewer" aria-labelledby="vehicle-title"><button class="close">×</button><img alt=""><h2 id="vehicle-title"></h2></dialog>

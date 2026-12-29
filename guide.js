@@ -1,4 +1,4 @@
-const version='1.3.2'
+const version='1.4.0'
 const units=[['Герой','Hero'],['ТС','Vehicle'],['ОТС','Vehicle weapon']]
 const alliance={author:'Slesgar',tag:'AVG',name:'AVENGERS',officers:['Slesgar','Commander-','Лейка','Алекс60','Сергей210977','Vetter']}
 const limits=[3,3,3,6,7,8,10,11,12,13,15,18,20,22,25,25,25,25,25,25,25,25,25,25,25]
@@ -16,7 +16,7 @@ const chapters=[
 ['Сначала доведи Командный центр (КЦ) до 15-го уровня, чтобы вывести в бой пять полных отрядов. Затем займись зданиями, которые усиливают всю пятерку.','Your first goal in Star Expansion is to field five complete squads. Get your Command Center (CC) to level 15, then invest in buildings that strengthen all five.'],
 ["От юнита к полку|Герой, ТС и ОТС — три юнита одного отряда. В пяти полностью укомплектованных отрядах полка будет 15 юнитов. Сильный полк побеждает исполинов на карте. Если у тебя есть схемы исполинов, за победы ты получаешь ресурсы для следующего уровня базы. А с новым уровнем КЦ ты приближаешься к открытию ещё одного отряда.", "From unit to regiment|A hero, a vehicle and a vehicle weapon make three units in one squad. A regiment with five full squads contains 15 units. Use your regiment to defeat Grod bosses on the world map. With boss schematics, those victories earn resources for base upgrades. Each CC upgrade brings you closer to unlocking another squad."],
 ['Почему сначала отряды|Новый отряд добавляет бойцов, собственные атаки и навык героя. Иногда он усиливает и соседей. На старте это обычно самый большой прирост урона. Подготовь технику и резервистов заранее, иначе новое место останется пустым.','Why squads come first|Another squad brings troops, its own attacks and a hero skill. Some heroes also boost their allies. That usually makes a full extra squad your biggest early damage gain. Prepare vehicles and reserves so the new slot can fight right away.'],
-['Что делать дальше|До пятого отряда улучшай здания, нужные для следующего уровня КЦ. За недостающими ресурсами отправляй отряды в бой. Потом подними численность войск и уровни героев. Когда основной полк окрепнет, собирай варианты под исполинов, турнир и бои на карте.','What comes next|Until squad five, prioritize CC requirements and the fights that pay for them. Next, raise troop capacity and hero levels. Once your main regiment is reliable, adapt it for Grod bosses, the tournament and field battles.'],
+['Что делать дальше|До пятого отряда улучшай здания, нужные для следующего уровня КЦ. За недостающими ресурсами отправляй отряды в бой. После КЦ 15 развивай здания, которые повышают атаку, защиту и лимит войск в отряде. Когда основной полк окрепнет, собирай варианты под исполинов, турнир и бои на карте.','What comes next|Until squad five, prioritize CC requirements and the fights that pay for them. After CC 15, upgrade buildings that raise attack, defense and squad capacity. Once your main regiment is reliable, adapt it for Grod bosses, the tournament and field battles.'],
 ['Как читать таблицу КЦ|В окне улучшения КЦ нажми значок информации. Уровни 1, 4, 7, 12 и 15 дают соответственно от одного до пяти мест. Базовый лимит командования на этих рубежах составляет 3, 6, 10, 18 и 25 очков. Стоимость героя указана в кружке рядом с именем. Например, на КЦ 4 в лимит помещаются два героя по три очка.','Reading the CC table|Open the information icon on the CC upgrade screen. Levels 1, 4, 7, 12 and 15 give you one through five slots respectively. Base command budgets at these milestones are 3, 6, 10, 18 and 25 points. The circle next to each hero’s name shows their cost. For example, at CC 4 you can field two heroes costing three points each.'],
 ['Выбери свой уровень КЦ и найди ближайшую цель.','Select your CC level and identify your next goal.']
 ],
@@ -31,14 +31,16 @@ const chapters=[
 ["Проверь запас схем и выбери исполина с нужным грузом.", "Check your schematics and choose a boss carrying the resource you need."]
 ],
 [
-['После 15-го уровня','After level 15'],
-['Какие здания усилят полк','Buildings that improve your regiment'],
-['На 15-м уровне КЦ дает пятое место и 25 базовых очков командования. Дальше эти два показателя у самого КЦ остаются прежними. Теперь выбирай стройку по тому, что мешает выиграть следующий бой.','At level 15, the CC gives five slots and 25 base command points. Further CC levels keep those values. Pick your next building based on what is costing you fights.'],
-['Сначала численность и уровень|Построй Стратегический институт, который открывается на КЦ 15. Он увеличивает лимит войск. Если бойцов для пополнения мало, займись Центром мобилизации. Если герои уперлись в потолок опыта, подними Центр героев.','Troop capacity and levels first|Build the Strategic Institute when it unlocks at CC 15. It raises troop capacity. If you lack replacements, improve the Mobilization Center. If your heroes have hit their level cap, upgrade the Hero Center.'],
-['Затем состав|Центр управления полками добавляет очки командования. Это полезно, когда для замены героя не хватает одного очка. Центр управления расстановкой открывает места для обучения запасных героев. Так можно менять состав под задачу и экономить опыт.','Then expand your options|The Regiment Management Center adds command points, useful when a hero swap puts you one point over budget. The Formation Management Center adds training slots for backups. That lets you adapt your lineup while saving EXP.'],
-['Усиль то, что уже работает|Если отряды выживают, но им не хватает урона, развивай Центр управления огнем. При ранних потерях проверь Завод сплавов и Станцию сборки транспорта. Профильные станции усиливают машины своей стихии. Чем больше в полку машин одной стихии, тем больше отрядов усилит ее станция.','Improve what you use|If squads survive but lack damage, upgrade Fire Control. If they fall early, look at the Alloy Plant and Vehicle Assembly Station. Elemental stations boost vehicles of their own type. The more matching vehicles you field, the more squads benefit.'],
-['Ориентиры для следующей стройки|Центр героев на уровнях 10, 15 и 20 дает героям предел 28, 38 и 50. Институт на уровнях 1, 10 и 15 показывает прибавку к лимиту войск 100, 1 500 и 2 500. Для КЦ 17 нужен Центр мобилизации 16, а для Центра управления полками 4 нужен КЦ 18. Проверяй и остальные условия в окне улучшения.','Useful building milestones|Hero Center levels 10, 15 and 20 cap heroes at 28, 38 and 50. Institute levels 1, 10 and 15 show troop limit bonuses of 100, 1,500 and 2,500. CC 17 requires Mobilization 16. Regiment Management 4 requires CC 18. Check the upgrade screen for any other prerequisites.'],
-['Выбери одну стройку под текущую проблему полка.','Choose one building that addresses your regiment’s current problem.']
+["Постройки после КЦ 15","Buildings after CC 15"],
+["Как стройка усиливает пять отрядов","How buildings strengthen all five squads"],
+["На КЦ 15 у тебя пять мест и 25 базовых очков командования. До КЦ 25 эти цифры останутся прежними. Теперь развивай сразу три направления — атаку, защиту и численность войск в каждом отряде. Посмотри отчёт о бое, чтобы решить, что улучшить в первую очередь.","CC 15 gives you five squad slots and 25 base command points. Both stay the same through CC 25. Build up attack, defense and troop capacity per squad together. Let your last fight tell you which upgrade to start next."],
+["Отряды держатся, но не успевают добить цель|Начни с Центра управления огнем. Он повышает и атаку огневой мощи, и атаку энергии. Открой навык основного стрелка и посмотри, от чего зависит урон. Например, кассетная бомба Р71 использует огневую мощь ТС. Для термального «Грифона» эту же характеристику повышает ещё и Термальная станция.","Your squads survive but the target gets away|Start with the Fire Control Center. It raises both Firepower and Energy attack. Check which stat your main damage skill uses. The P71 Cluster Bomb scales with vehicle Firepower. On a thermal Gryphon, the Thermal Station also raises that stat."],
+["Передний ряд быстро теряет бойцов|Проверь Завод сплавов. Он повышает основную защиту и снижает весь входящий урон. Станция сборки транспортных средств добавляет защиту от огневой мощи и энергии. Если танк продержится дольше, стрелки успеют сделать ещё несколько выстрелов. Сравни потери переднего ряда в отчётах.","Your front line falls early|Check the Alloy Plant. It raises base defense and reduces all incoming damage. The Vehicle Assembly Station adds Firepower defense and Energy defense. A tank that lasts longer buys your shooters extra shots. Compare front-line losses in your battle reports."],
+["В резерве есть бойцы, а отряды уже полные|На КЦ 15 откроется Стратегический институт. С 5-го на 6-й уровень его бонус к лимиту вырастет с 500 до 700. Это 200 дополнительных мест на отряд. Если заполнить их во всех пяти, в бой выйдет на 1 000 бойцов больше. При пустом резерве сначала запусти обучение.","Full squads and troops to spare|The Strategic Institute unlocks at CC 15. Upgrading it from level 5 to 6 raises its capacity bonus from 500 to 700. That gives you 200 more slots per squad. Fill them across five squads and you field 1,000 extra troops. If your reserves are empty, start training first."],
+["Какая станция пригодится твоему полку|Посчитай ТС каждой стихии в основном составе. Допустим, у тебя три термальные машины и две электромагнитные. Термальная станция усилит три машины, Электромагнитная — две. Атомная пригодится, когда возьмёшь ядерное ТС. При близкой цене начни со станции, которая охватит больше машин, или с той, что усилит главного стрелка.","Which station fits your lineup?|Count the vehicles of each element in your main regiment. With three thermal and two electromagnetic vehicles, the Thermal Station benefits three and the Electromagnetic Station benefits two. Save the Atomic Station for a nuclear vehicle. At similar cost, favor the station that covers more vehicles or boosts your main shooter."],
+["Как проверить отдачу от стройки|Сохрани отчёт о бое до стройки. В окне «Улучшить» нажми ⓘ и сравни соседние уровни. Сверь стоимость и время с запасами. Если не хватает ресурсов, выбери на карте исполина с нужным грузом и проверь запас схем. После улучшения пополни отряды и проведи несколько боёв с тем же типом исполина того же уровня. Сохрани состав и расстановку. Сравни урон и потери.","How to check the payoff|Save a battle report before building. Tap ⓘ on the upgrade screen and compare adjacent levels. Check the cost and build time. Short on resources? Check your schematics and hunt a map boss with the right cargo. After the upgrade, refill your squads and fight the same type and level of boss several times. Keep your lineup and positions fixed. Compare damage and casualties."],
+["Пример выбора при ограниченном запасе ресурсов|Хватает либо на Институт 6, либо на Завод сплавов 10. Если танк быстро погибает и бойцов едва хватает на пополнение, сначала улучши завод и запусти обучение. Если все пять отрядов доживают до конца боя и тысяча резервистов ждёт на базе, Институт позволит сразу отправить их в бой.","Example on a tight budget|You can afford either Institute 6 or Alloy Plant 10. If your tank falls early and you can barely replace losses, upgrade the plant and start training. If all five squads survive and 1,000 reserves sit idle, the Institute lets them join the fight immediately."],
+["Выбери следующую стройку и проверь её эффект в отчёте о бое.","Choose your next building upgrade and check the result in a battle report."]
 ],
 [
 ['Состав и слияние','Squads and fusion'],
@@ -113,8 +115,8 @@ const chapters=[
 ]
 const stages=[
  {pages:[0,1],image:0,title:['Пять отрядов','Five squads'],hint:['Доведи базу до уровня 15','Reach base level 15']},
- {pages:[2,3],image:3,title:['Сильный полк','A stronger regiment'],hint:['Увеличь лимиты и собери пятерку','Raise limits and build your lineup']},
- {pages:[4,5,6],image:6,title:['Герои и техника','Heroes and vehicles'],hint:['Распредели опыт, чипы и вещи','Allocate EXP, chips and gear']},
+ {pages:[2,3],image:2,title:['Сильный полк','A stronger regiment'],hint:['Атака, защита и численность','Attack, defense and troop capacity']},
+ {pages:[4,5,6],image:4,title:['Герои и техника','Heroes and vehicles'],hint:['Распредели опыт, чипы и вещи','Allocate EXP, chips and gear']},
  {pages:[7,8,9],image:7,title:['Бои и сезон','Battles and seasons'],hint:['Подготовься к боям и событиям','Prepare for battles and events']}
 ]
 const art=['cover','resources','science','tank','commander','equipment','circuit','battle','alliance','season']
@@ -128,7 +130,7 @@ const vehicles={
 const briefs=[
  ['Когда откроется новый отряд','When your next squad unlocks'],
  ['Зачем нужны схемы исполинов','How to use boss schematics'],
- ['Какое здание улучшить первым','Which building to upgrade first'],
+ ['Что даст следующий уровень здания','Compare building upgrades'],
  ['Как распределить 25 очков','How to spend 25 command points'],
  ['Сколько чипов нужно на звезду','How many chips a star costs'],
  ['Какая характеристика важнее','Which stat to prioritize'],
@@ -137,6 +139,17 @@ const briefs=[
  ['Что сделать при входе в игру','What to do when you log in'],
  ['Что дают фонды и что сохранится','Paid funds and season resets']
 ]
+function buildingStats(n){
+ const troops=[0,100,200,300,400,500,700,900,1100,1300,1500,1700,1900,2100,2300,2500]
+ return {attack:n,base:n,reduction:n,defense:2*n,element:n,troops:troops[n]}
+}
+const portraits={
+ commander:['Татьяна Валиева','Tatiana Valieva'],
+ equipment:vehicles[5],
+ weapon:['Реликварий — Святость','Reliquary — Holiness'],
+ p71:['Р71 — Кассетная бомба','P71 — Cluster Bomb'],
+ science:['Боевые постройки базы','Combat buildings']
+}
 const schemePlan=(stock,capacity)=>Math.max(0,stock+5-capacity)
 const stageOf=i=>stages.find(s=>s.pages.includes(i))
-if(typeof module!=='undefined')module.exports={route,gap,chapters,limits,version,stages,art,stageOf,briefs,vehicles,schemePlan,units}
+if(typeof module!=='undefined')module.exports={route,gap,chapters,limits,version,stages,art,stageOf,briefs,vehicles,schemePlan,units,buildingStats}

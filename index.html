@@ -141,6 +141,14 @@ article h1{font-size:clamp(1.48rem,6.7vw,2rem)}
 .steps button{width:39px;height:39px}
 .steps:before{top:19px}
 }
+.chapter-head{justify-content:space-between}
+.pager button{display:flex;align-items:center;justify-content:center;gap:9px;border:1px solid #536579}
+.pager button.primary{border-color:var(--amber)}
+.pager button:disabled{opacity:.35;cursor:default;color:inherit}
+.pager.compact{margin:0;gap:8px}
+.pager.compact button{width:44px;min-height:44px;padding:0}
+.pager svg{width:22px;height:22px;stroke-width:2.2}
+@media(max-width:400px){.bottom button,.bottom .primary{padding-inline:10px}.chapter-head .label{font-size:.71rem;letter-spacing:.06em}}
 </style>
 </head>
 <body><div id="app"></div><dialog id="join"></dialog>

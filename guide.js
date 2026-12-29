@@ -1,4 +1,4 @@
-const version='1.0.0'
+const version='1.0.1'
 const alliance={author:'Slesgar',tag:'AVG',name:'AVENGERS',officers:['Slesgar','Commander-','Лейка','Алекс60','Сергей210977','Vetter']}
 const limits=[3,3,3,6,7,8,10,11,12,13,15,18,20,22,25,25,25,25,25,25,25,25,25,25,25]
 const milestones=[1,4,7,12,15]

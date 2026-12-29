@@ -1,6 +1,8 @@
 const app=document.querySelector('#app'), dialog=document.querySelector('#join')
 const $=selector=>document.querySelector(selector)
 const icons={
+ left:'<path d="M21 12H3m8-8-8 8 8 8"/>',
+ right:'<path d="M3 12h18m-8-8 8 8-8 8"/>',
  user:'<circle cx="12" cy="7" r="4"/><path d="M4 21v-2a6 6 0 016-6h4a6 6 0 016 6v2"/>',
  team:'<path d="M2 20v-2a5 5 0 015-5h4a5 5 0 015 5v2M16 5a4 4 0 010 7m2 2a5 5 0 014 5v1"/><circle cx="9" cy="7" r="4"/>',
  exit:'<path d="M11 3H4v18h7M9 12h12m-5-5 5 5-5 5"/>'
@@ -59,6 +61,14 @@ function sources(){
  return '<details class="sources"><summary>'+t('Источники и версия','Sources and version')+'</summary><p>'+
  t('Неофициальный гайд AVG. Уровни зданий, навыки и награды взяты из игровых таблиц и справки Star Expansion за декабрь 2026 года. Приоритеты и сборки отражают опыт игроков. После обновлений проверяй условия в игре. Подходы к прокачке и ролям также обсуждаются в гайдах Project Entropy. В английской версии названия переведены по смыслу.','Unofficial AVG guide. Building levels, skills and rewards come from December 2026 Star Expansion tables and in-game help. Priorities and lineups reflect player experience. Check requirements after updates. Project Entropy guides also informed the approach to leveling and roles. Translated terms may differ from the English interface.')+' v'+version+'</p>'+links.map(([u,n])=>'<a target="_blank" rel="noopener noreferrer" href="'+u+'">'+n+'</a>').join('')+'</details>'
 }
+function arrows(i,compact){
+ const last=i===chapters.length-1
+ const left=t('Предыдущая глава','Previous chapter')
+ const right=last?t('К началу','Back to start'):t('Следующая глава','Next chapter')
+ return '<div class="row pager '+(compact?'compact':'bottom')+'">'+
+ '<button aria-label="'+left+'" title="'+left+'" '+(i?'data-page="'+(i-1)+'"':'disabled')+'>'+icon('left')+(compact?'':t('Назад','Back'))+'</button>'+
+ '<button aria-label="'+right+'" title="'+right+'" class="primary" data-page="'+(last?0:i+1)+'">'+(compact?'':last?right:t('Дальше','Next'))+icon('right')+'</button></div>'
+}
 function reader(){
  const i=profile.page,c=chapters[i].map(pair=>pair[lang]),total=chapters.length,done=profile.done
  const num=n=>String(n+1).padStart(2,'0')
@@ -66,11 +76,10 @@ function reader(){
  const [more,example]=c.at(-2).split('|')
  return '<main><aside><div class="progress"><span>'+t('Мой прогресс','My progress')+' &nbsp;'+done.length+' / '+total+'</span><button id="menu" aria-expanded="false" aria-controls="toc">'+t('Все главы','Chapters')+'</button></div><progress max="'+total+'" value="'+done.length+'"></progress><nav id="toc">'+nav+'</nav>'+invite()+'</aside><article>'+
  (transient?'<p>'+t('Браузер запретил сохранение. Прогресс доступен до перезагрузки.','Storage is disabled. Progress lasts until you reload.')+'</p>':'')+
- '<div class="label">'+t('Глава ','Chapter ')+num(i)+' / '+total+'</div><h1 tabindex="-1">'+c[1]+'</h1><p class="lead">'+c[2]+'</p>'+
+ '<div class="row chapter-head"><div class="label">'+t('Глава ','Chapter ')+num(i)+' / '+total+'</div>'+arrows(i,true)+'</div><h1 tabindex="-1">'+c[1]+'</h1><p class="lead">'+c[2]+'</p>'+
  (i===0?routePanel():'')+c.slice(3,-2).map(s=>{const [h,p]=s.split('|');return '<h2>'+h+'</h2><p>'+p+'</p>'}).join('')+(i===4?chipPanel():'')+
  '<details class="more"><summary>'+more+'</summary><p>'+example+'</p></details><label class="task"><input type="checkbox" id="done" '+(done.includes(i)?'checked':'')+'>'+c.at(-1)+'</label>'+
- '<div class="row pager">'+(i?'<button data-page="'+(i-1)+'">'+t('Назад','Back')+'</button>':'<span></span>')+
- '<button class="primary" data-page="'+((i+1)%total)+'">'+(i===total-1?t('К началу','Back to start'):t('Следующая глава','Next chapter'))+'</button></div>'+sources()+'</article></main>'
+ arrows(i,false)+sources()+'</article></main>'
 }
 function render(){
  document.documentElement.lang=t('ru','en')
@@ -124,8 +133,19 @@ app.onclick=e=>{
   document.querySelectorAll('details').forEach((el,i)=>el.open=expanded[i])
  }
  if(b.dataset.page){
-  profile.page=Number(b.dataset.page);persist();render()
-  window.scrollTo(0,0);$('h1').focus({preventScroll:true})
+  openPage(Number(b.dataset.page))
  }
 }
+function openPage(i){
+ if(i<0||i>=chapters.length)return
+ profile.page=i;persist();render()
+ window.scrollTo(0,0);$('h1').focus({preventScroll:true})
+}
+document.addEventListener('keydown',e=>{
+ if(!nick||dialog.open||e.defaultPrevented||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||e.repeat||e.target.closest('input,select,textarea,[contenteditable]'))return
+ if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+  e.preventDefault()
+  openPage(profile.page+(e.key==='ArrowLeft'?-1:1))
+ }
+})
 render()

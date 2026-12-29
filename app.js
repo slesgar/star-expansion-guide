@@ -90,12 +90,31 @@ function contents(){
 function table(title,headers,rows){
  return '<div class="reference"><h2>'+title+'</h2><table><thead><tr>'+headers.map(h=>'<th scope="col">'+h+'</th>').join('')+'</tr></thead><tbody>'+rows.map(([name,...rest])=>'<tr><th scope="row">'+name+'</th>'+rest.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'
 }
+let schemeStock=8,schemeCap=10
+function schemePanel(){
+ return '<section class="panel"><b>'+t('Хватит ли места для пяти схем?','Room for all five schematics?')+'</b><p>'+t('До 6 схем в день бесплатно, до 8 с обоими фондами. Выбери свой лимит и укажи запас перед пополнением.','Up to 6 per day for free or 8 with both funds. Set your limit and the stock you expect before the refill.')+'</p>'+
+ '<div class="inputs refill"><label>'+t('Лимит схем','Storage limit')+'<select id="scheme-cap"><option value="10">'+t('10 · базовый','10 · base')+'</option><option value="15">'+t('15 · Бета','15 · Beta')+'</option></select></label>'+
+ '<label>'+t('Схем в запасе','Current stock')+'<input id="scheme-stock" type="number" inputmode="numeric" min="0" step="1" required></label></div><output id="room" aria-live="polite"></output></section>'
+}
+function updateSchemes(){
+ const input=$('#scheme-stock')
+ schemeCap=Number($('#scheme-cap').value)
+ input.max=schemeCap
+ const output=$('#room')
+ if(!input.validity.valid){
+  output.textContent=t('Введи целое число от 0 до '+schemeCap+'.','Enter a whole number from 0 to '+schemeCap+'.')
+  return
+ }
+ schemeStock=Number(input.value)
+ const use=schemePlan(schemeStock,schemeCap)
+ output.textContent=use?t('Чтобы получить все 5 схем в 00:00 UTC, потрать минимум '+use+' до пополнения.','Use at least '+use+' before 00:00 UTC to receive all 5 schematics.'):t('Для всех пяти схем места хватит. После пополнения будет '+(schemeStock+5)+' из '+schemeCap+'.','All five will fit. After the refill you’ll have '+(schemeStock+5)+' of '+schemeCap+'.')
+}
 function picture(i){
  switch(i){
   case 0:return routePanel()
-  case 1:return table(t('Куда отправить отряд','Where to send your squad'),t(['Нужно','Цель на карте'],['You need','Map target']),t([
-   ['Стройматериалы','Рой гродов'],['Провиант','Морозный хлестатель'],['Энергия','Морозный воскреситель'],['Металл','Морозный ревун']
-  ],[['Construction materials','Grod swarm'],['Food','Frost Lasher'],['Energy','Frost Reviver'],['Metal','Frost Howler']]))
+  case 1:return table(t('Сколько схем можно получить за день','Daily boss schematics'),t(['Источник','Схемы'],['Source','Schematics']),t([
+   ['Пополнение в 00:00 UTC','5'],['Миссии дня · 125 очков','+1'],['Фонды «Альфа» и «Бета»','+1 за каждый']
+  ],[['Refill at 00:00 UTC','5'],['Daily Missions · 125 points','+1'],['Alpha and Beta funds','+1 each']]))+schemePanel()
   case 2:return table(t('Выбери следующую стройку','Choose your next building'),t(['Что мешает','Что улучшить'],['Bottleneck','Building']),t([
    ['Мало войск в отряде','Стратегический институт'],['Не хватает резервистов','Центр мобилизации'],['Герой достиг предела уровня','Центр героев'],['Дорогой герой не помещается в полк','Центр управления полками'],['В запасе мало обученных героев','Центр управления расстановкой']
   ],[['Low troop capacity','Strategic Institute'],['Too few reserves','Mobilization Center'],['Hero at level cap','Hero Center'],['Not enough command points','Regiment Management'],['Too few trained backups','Formation Management']]))
@@ -110,8 +129,8 @@ function picture(i){
    [art[4],art[5],'weapon'].map((a,j)=>'<div><img src="'+asset(a)+'" alt=""><b>'+t(['Герой','Транспорт','Оружие ТС'],['Hero','Vehicle','Vehicle weapon'])[j]+'</b></div>').join('')+'</div><p>'+t('Для примера подбери все три компонента термальной стихии. Проверь, появился ли бонус термальных фишек в характеристиках.','Try a thermal hero, vehicle and weapon. Look for the thermal chip bonus in the resulting squad stats.')+'</p></section>'
   case 7:return '<section class="reference field-plan"><h2>'+t('Пример расстановки в автобою','Sample auto-battle formation')+'</h2><div class="formation"><div class="opponent">'+t('Противник','Enemy')+'</div><div class="front">'+t('Танк','Tank')+'</div><div class="middle"><span>'+t('Щиты','Shields')+'</span><span>'+t('Усиление','Buffs')+'</span></div><div class="rear"><span>'+t('Стрелок','Shooter')+'</span><span>'+t('Стрелок','Shooter')+'</span></div></div><p>'+t('Первый удар принимает танк. Проверь, дотягиваются ли щиты до него и достают ли стрелки до цели.','The tank takes the first hit. Check that shields reach it and your shooters are in range.')+'</p></section>'
   case 8:return table(t('Порядок действий на день','Daily routine'),t(['Когда','Что сделать'],['When','What to do']),t([
-   ['При входе','Собрать добычу, начать стройку и обучение'],['Перед расходом запасов','Проверить тему Шоудауна'],['Перед боем','Сверить время и точку сбора с альянсом'],['Перед выходом','Забрать награды и отправить PB2']
-  ],[['On login','Collect income, start building and training'],['Before spending','Check the Showdown theme'],['Before battle','Confirm the alliance rally time and location'],['Before leaving','Claim rewards and send out PB2']]))
+   ['При входе','Проверить схемы и выбрать исполина по значку груза'],['За 125 очков','Забрать схему из ящика миссий дня'],['Перед расходом запасов','Проверить тему Шоудауна'],['Перед боем','Сверить время и точку сбора с альянсом'],['До 00:00 UTC','Освободить место для пяти схем']
+  ],[['On login','Check schematics and pick a boss by its cargo icon'],['At 125 points','Claim the Daily Missions schematic'],['Before spending','Check the Showdown theme'],['Before battle','Confirm the alliance rally time and location'],['Before 00:00 UTC','Make room for five schematics']]))
   case 9:return table(t('Что переносится в новый сезон','What carries over'),t(['Остается','Сбрасывается'],['Keep','Reset']),t([
    ['Герои и специализации','Уровни героев'],['Транспорт и чертежи','Уровни транспорта'],['Чипы и фишки','Основные ресурсы'],['Аксессуары','Уровни зданий и резервисты']
   ],[['Heroes and specializations','Hero levels'],['Vehicles and blueprints','Vehicle levels'],['Hero and faction chips','Basic resources'],['Accessories','Building levels and reserves']]))
@@ -119,7 +138,7 @@ function picture(i){
 }
 function galleryButton(i){
  if(!vehicles[i])return ''
- return '<button class="enlarge" data-view aria-haspopup="dialog"><span aria-hidden="true">⤢</span>'+t('Рассмотреть ТС','View vehicles')+'</button>'
+ return '<button class="enlarge" data-view aria-haspopup="dialog"><span aria-hidden="true">⤢</span>'+(i===1?t('Рассмотреть бой','View battle'):t('Рассмотреть ТС','View vehicles'))+'</button>'
 }
 function viewVehicles(i){
  const viewer=$('#viewer')
@@ -166,6 +185,12 @@ function render(){
  $('.who b').textContent=nick
  $('#logout').onclick=()=>{nick='';profile=null;render();window.scrollTo(0,0)}
  if(mapOpen)return
+ if($('#scheme-cap')){
+  $('#scheme-cap').value=schemeCap
+  $('#scheme-stock').value=schemeStock
+  $('#scheme-cap').onchange=$('#scheme-stock').oninput=updateSchemes
+  updateSchemes()
+ }
  if($('#level')){
   updateLevel(profile.level)
   $('#level').onchange=e=>updateLevel(e.target.value)

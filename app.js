@@ -20,7 +20,7 @@ function read(k){if(memory.has(k))return memory.get(k);try{return JSON.parse(loc
 let lang=(read('lang')||'ru')==='en'?1:0,nick='',draft='',profile
 const t=(ru,en)=>lang?en:ru
 function persist(){save('p:'+nick,profile)}
-// The browser sends only a random reference. Player names stay in local storage.
+// The login cookie carries only a random reference.
 const playerCookie='avg_guide_reader'
 function cookieValue(){
  try{return document.cookie.split(';').map(x=>x.trim()).find(x=>x.startsWith(playerCookie+'='))?.slice(playerCookie.length+1)}catch{return null}
@@ -61,6 +61,50 @@ function resumePlayer(){
  if(!saved||!Number.isInteger(saved.page)||!chapters[saved.page]||!Array.isArray(saved.done)||!Array.isArray(saved.chips))return
  selectPlayer(active.name)
 }
+// The Netlify build supplies a session interval. Static mirrors have no endpoint.
+const visitInterval=location.protocol==='https:'?Number(document.documentElement.dataset?.visitMinutes)*60000:0
+let shareDraft=false
+function allowVisits(){
+ if(!visitInterval||!nick)return false
+ try{return localStorage.getItem('avg-guide:visits:'+nick)==='true'}catch{return false}
+}
+function chooseVisits(allow){
+ if(!visitInterval||!nick)return
+ save('visits:'+nick,allow)
+ render()
+ if(allow)visitActivity()
+}
+function visitControl(){
+ if(!visitInterval)return ''
+ const prompt=t('Разрешаю автору гайда видеть мой ник и число посещений.','Let the guide author see my nickname and visit count.')
+ if(nick&&read('visits:'+nick)===null){
+  return '<aside class="visits">'+t('Разрешить автору гайда видеть твой ник и число посещений?','May the guide author see your nickname and visit count?')+
+   '<button type="button" data-visits-yes>'+t('Разрешить','Allow')+'</button><button type="button" data-visits-no>'+t('Нет','No')+'</button></aside>'
+ }
+ return '<label class="visits"><input id="share-visits" type="checkbox" '+((nick?allowVisits():shareDraft)?'checked':'')+'>'+prompt+'</label>'
+}
+let retryAfter=0
+function visitActivity(now=Date.now()){
+ if(!visitInterval||!nick||document.hidden||!allowVisits())return
+ const key='avg-guide:tab:'+nick
+ try{
+  const last=Number(sessionStorage.getItem(key))
+  if(last&&now-last<visitInterval){
+   if(now-last>=1000)sessionStorage.setItem(key,String(now))
+   return
+  }
+  if(now<retryAfter)return
+  sessionStorage.setItem(key,String(now))
+ }catch{return}
+ fetch('/.netlify/functions/visit',{method:'POST',credentials:'omit',referrerPolicy:'origin',
+  mode:'same-origin',redirect:'error',keepalive:true,headers:{'Content-Type':'application/json'},body:JSON.stringify({nickname:nick})})
+  .then(response=>{if(!response.ok)throw Error()})
+  .catch(()=>{
+   // Let a later interaction retry without blocking access or flooding the site.
+   retryAfter=Date.now()+60000
+   try{sessionStorage.removeItem(key)}catch{}
+  })
+}
 function header(){
  const linked=nick&&!mapOpen
  const brand=linked?'<button class="brand" data-map aria-label="'+t('AVG — на главную','AVG home')+'">':'<div class="brand">'
@@ -81,7 +125,7 @@ function showInvite(){
 function gate(){
  return '<main><div class="label">'+t('Гайд для новичков','Beginner’s guide')+'</div><h1>Star <span>Expansion</span></h1><p class="subtitle">'+
  t('Как открыть пять отрядов и усилить их с помощью построек, героев и техники.','Unlock five squads and strengthen them with buildings, heroes and vehicles.')+
- '</p><form><label for="nick">'+t('Твой игровой ник','Your in-game nickname')+'</label><div class="row"><div class="field">'+icon('user')+'<input type="text" id="nick" required maxlength="40" autocomplete="off" spellcheck="false" placeholder="'+t('Введи ник','Enter nickname')+'"></div><button class="primary">'+t('Открыть гайд','Open guide')+'</button></div><p class="hint">'+t('Этот браузер запомнит ник и прогресс. Чтобы сменить игрока, нажми на ник вверху.','This browser remembers your nickname and progress. Tap your nickname at the top to switch players.')+'</p></form></main>'
+ '</p><form><label for="nick">'+t('Твой игровой ник','Your in-game nickname')+'</label><div class="row"><div class="field">'+icon('user')+'<input type="text" id="nick" required maxlength="40" autocomplete="off" spellcheck="false" placeholder="'+t('Введи ник','Enter nickname')+'"></div><button class="primary">'+t('Открыть гайд','Open guide')+'</button></div><p class="hint">'+t('Этот браузер запомнит ник и прогресс. Чтобы сменить игрока, нажми на ник вверху.','This browser remembers your nickname and progress. Tap your nickname at the top to switch players.')+'</p>'+visitControl()+'</form></main>'
 }
 function routePanel(){
  return '<section class="panel"><div class="row"><label for="level">'+t('Уровень Командного центра','Command Center level')+'</label><select id="level">'+limits.map((_,i)=>'<option>'+(i+1)+'</option>').join('')+'</select></div><div class="steps">'+milestones.map(n=>'<div><button data-level="'+n+'" aria-label="'+t('Уровень ','Level ')+n+'">'+n+'</button><span>'+t('Отряд №','Squad ')+route(n).slots+'</span></div>').join('')+'</div><p id="stats"></p><output id="goal"></output></section>'
@@ -457,7 +501,17 @@ function render(){
  document.documentElement.lang=t('ru','en')
  document.title='Star Expansion | '+(nick&&!mapOpen?chapters[profile.page][0][lang]:t('Гайд для новичков','Beginner’s guide'))+' | AVG'
  app.className=nick?'reader':'gate'
- app.innerHTML=header()+(nick?(mapOpen?contents():reader()):gate())+footer()
+ const prompt=nick&&visitInterval&&read('visits:'+nick)===null
+ app.innerHTML=header()+(prompt?visitControl():'')+(nick?(mapOpen?contents():reader()):gate())+(nick&&!prompt?visitControl():'')+footer()
+ if(prompt){
+  $('[data-visits-yes]').onclick=()=>chooseVisits(true)
+  $('[data-visits-no]').onclick=()=>chooseVisits(false)
+ }else if(visitInterval){
+  $('#share-visits').onchange=e=>{
+   if(nick)chooseVisits(e.target.checked)
+   else shareDraft=e.target.checked
+  }
+ }
  if(!nick){
   $('#nick').value=draft
   $('#nick').oninput=e=>{draft=e.target.value;e.target.setCustomValidity('')}
@@ -467,6 +521,9 @@ function render(){
    if(!name){$('#nick').setCustomValidity(t('Введи ник','Enter your nickname'));$('#nick').reportValidity();return}
    selectPlayer(name)
    rememberPlayer()
+   if(visitInterval)save('visits:'+nick,$('#share-visits').checked)
+   shareDraft=false
+   visitActivity()
    draft='';render();window.scrollTo(0,0)
   }
   return
@@ -581,4 +638,11 @@ if(typeof window.setTimeout==='function'){
  refreshRally()
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshRally()})
  window.addEventListener('pageshow',refreshRally)
+}
+
+if(visitInterval){
+ visitActivity()
+ const active=e=>{if(!e.target?.closest?.('.visits'))visitActivity()}
+ for(const event of ['visibilitychange','pointerdown','keydown','scroll'])document.addEventListener(event,active,{passive:true})
+ window.addEventListener('pageshow',active)
 }

@@ -149,6 +149,124 @@ article h1{font-size:clamp(1.48rem,6.7vw,2rem)}
 .pager.compact button{width:44px;min-height:44px;padding:0}
 .pager svg{width:22px;height:22px;stroke-width:2.2}
 @media(max-width:400px){.bottom button,.bottom .primary{padding-inline:10px}.chapter-head .label{font-size:.71rem;letter-spacing:.06em}}
+.reader header{min-height:74px}
+.reader .overview{display:block;max-width:1150px;margin-top:38px}
+.map-intro,.scene,.chapter-art,.resume,.group-title,#map,.walkthrough h2,.stage-links .chapter{display:flex;align-items:center}
+.map-intro{justify-content:space-between;gap:22px;margin-bottom:28px}
+.overview h1{font:700 clamp(1.85rem,3.5vw,3rem)/1.25 Display;letter-spacing:-.045em;margin:10px 0}
+.overview p{line-height:1.5;color:#c4d1df}
+.resume{gap:16px;padding-inline:20px;height:50px;justify-content:center}
+.stage-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.stage{border-radius:12px;overflow:hidden;background:#101e2c;border:1px solid #354355}
+.scene,.chapter-art{position:relative;isolation:isolate;background:#0b1523;overflow:hidden}
+.scene{min-height:163px;padding:24px 22px}
+.scene img,.chapter-art img{position:absolute;z-index:-2;inset:0 0 0 auto;width:76%;height:100%;object-fit:cover;object-position:center 43%}
+.scene:before,.chapter-art:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#0b1523 24%,#0b1523ce 38%,#0b152326 80%),linear-gradient(0deg,#0b152373,transparent 65%)}
+.scene small,.chapter-art small,.group-title{font-weight:800;color:var(--amber);font-size:.8rem;letter-spacing:.1em;text-transform:uppercase}
+.scene h2{font:700 clamp(1.18rem,1.85vw,1.56rem)/1.22 Display;letter-spacing:-.035em;margin:10px 0 7px;text-wrap:balance}
+.scene>div{width:69%;text-shadow:0 2px 10px #020913}
+.scene p{color:#e4edf7;font-size:.96rem;text-wrap:balance}
+.stage-links{padding:4px 16px}
+.stage-links .chapter{border-radius:0;min-height:52px;padding:11px 5px;color:#ecf2f8}
+.stage-links .chapter+.chapter{border-top:1px solid var(--line)}
+.stage-links svg{margin-left:auto;color:var(--gray);width:17px}
+.stage-links .chapter:hover,.stage-links .chapter:hover svg{color:var(--amber)}
+.stage-links .chapter:focus-visible{outline-offset:-2px}
+.reader main:not(.overview){margin-top:30px;gap:clamp(32px,4vw,64px)}
+#map{gap:10px;color:var(--amber);padding:8px 0;font-size:1.08rem;margin-bottom:14px}
+#map:hover{color:white}
+aside{max-height:calc(100svh - 38px);overflow:auto;scrollbar-width:thin;scrollbar-color:#364a5c transparent;padding-right:8px}
+aside .progress{font-size:.92rem}
+aside progress{margin:8px 0 0}
+.group-title{color:#91a9c1;margin:18px 0 6px;font-size:.76rem}
+aside .chapter{padding:8px 10px;min-height:38px}
+aside .chapter:hover{background:#ffffff0a}
+aside .invite{margin-top:12px}
+.chapter-art{min-height:208px;margin:15px 0 22px;padding:26px 28px;border-radius:10px}
+.chapter-art>div{width:64%}
+.chapter-art img{width:57%;object-position:center}
+.chapter-art:before{background:linear-gradient(90deg,#101f31 43%,#101f31c7 54%,#101f3100 82%)}
+.chapter-art h1{font-size:clamp(1.55rem,2.45vw,2.3rem);line-height:1.2;margin:12px 0 0;text-shadow:0 2px 12px #020913}
+article .lead{font-size:1.14rem}
+h1:focus{outline:none}
+.reference{margin:24px 0 32px;border:1px solid #34485b;border-radius:10px;background:#0f1d2c;overflow:hidden}
+.reference h2{padding:18px 20px 13px;font-size:1.14rem;margin:0}
+table{width:100%;border-collapse:collapse;text-align:left;line-height:1.45}
+thead{background:#18293c;color:#bccfe0;font-size:.9rem}
+th,td{padding:11px 20px;border-top:1px solid #304153}
+tbody tr th{font-weight:700;color:#fff}
+tbody td{color:#c7d6e6}
+.walkthrough h2{align-items:baseline;gap:12px;line-height:1.32}
+.walkthrough h2 span{font-size:.86rem;color:var(--amber);font-variant-numeric:tabular-nums;border-bottom:2px solid var(--amber);padding-bottom:3px}
+.walkthrough p{padding-left:30px}
+.steps>div{text-align:center;min-width:0}
+.steps:before{left:5%;width:90%}
+.steps span{display:block;font-size:.88rem;margin-top:8px;color:#ccdae9}
+.star-grid,.trio-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;text-align:center;padding:5px 16px 18px}
+.star-grid div{display:grid;gap:2px;padding:12px 0;background:#1c3046;border-radius:7px}
+.star-grid span{font-weight:800;color:var(--amber)}
+.star-grid strong{font-size:1.6rem}
+.star-grid small{color:#bfccda}
+.trio-grid{grid-template-columns:repeat(3,1fr);gap:18px}
+.trio-grid img{width:100%;border-radius:6px;display:block;margin-bottom:8px}
+.reference p{padding:0 20px 18px;font-size:1rem}
+.formation{margin:0 18px 14px;text-align:center;padding:14px 0;background:linear-gradient(#aac7e009 1px,transparent 1px),linear-gradient(90deg,#aac7e009 1px,transparent 1px),#0a1523;background-size:24px 24px;border-radius:6px}
+.formation>div{margin:auto;display:flex;justify-content:space-between}
+.formation .opponent{color:#ff9588;border-bottom:1px dashed #a3615b;padding-bottom:12px;width:86%;justify-content:center}
+.formation .front,.formation span{background:#233e5d;color:#bbe1ff;border:1px solid #47709a;padding:7px 14px;font-weight:800;border-radius:5px;margin-top:12px;justify-content:center}
+.formation .front{background:#553c27;color:#ffce99;border-color:#a87845;width:30%}
+.formation .middle{width:58%}
+.formation .rear{width:85%}
+.formation .rear span{background:#144c46;border-color:#418a83;color:#beffef}
+@media(max-width:960px){
+#toc,aside .invite{display:none}
+aside{display:grid;grid-template-columns:auto 1fr;gap:6px 22px;padding:4px;margin:0 0 12px;overflow:visible;align-items:center}
+#map{grid-row:1/3;margin:0}
+aside progress{margin:0}
+.progress{justify-content:end}
+.reader main:not(.overview){margin-top:12px}
+.reader .overview{margin-top:24px}
+.stage-grid{gap:14px}
+.scene{min-height:155px;padding:16px}
+.map-intro{flex-wrap:wrap}
+}
+@media(max-width:760px){
+.stage-grid{grid-template-columns:1fr}
+.scene{min-height:142px}
+.map-intro{gap:15px;margin-bottom:20px}
+.stage-links .chapter{min-height:48px}
+}
+@media(max-width:600px){
+.chapter-art{margin-top:10px;padding:18px 16px;min-height:170px}
+.chapter-art h1{font-size:clamp(1.11rem,4.8vw,1.6rem);overflow-wrap:anywhere}
+.chapter-art small{font-size:.71rem;letter-spacing:.04em}
+.chapter-art>div{width:62%}
+.chapter-art img{width:59%}
+.chapter-art:before{background:linear-gradient(90deg,#101f31 41%,#101f319c 58%,transparent 90%)}
+article .lead{font-size:1.04rem}
+.walkthrough h2{font-size:1.17rem}
+.walkthrough p{padding-left:0}
+.reference h2{padding:14px;font-size:1.07rem}
+th,td{font-size:.94rem;padding:10px 12px;overflow-wrap:anywhere}
+.formation .middle{width:80%}
+.formation .rear{width:96%}
+.formation span{font-size:.9rem;padding:7px 9px}
+.trio-grid{gap:6px;font-size:.84rem;padding-inline:8px}
+.trio-grid b{overflow-wrap:anywhere}
+.star-grid{gap:5px;padding-inline:8px}
+.star-grid strong{font-size:1.27rem}
+.steps span{font-size:.77rem}
+.steps{margin-inline:-8px}
+#map{font-size:.98rem}
+aside .progress{font-size:.84rem}
+.resume{width:100%}
+}
+@media(max-width:369px){
+.steps span{font-size:.69rem}
+aside{column-gap:8px}
+#map{font-size:.84rem}
+th,td{font-size:.87rem;padding:8px}
+}
 </style>
 </head>
 <body><div id="app"></div><dialog id="join"></dialog>

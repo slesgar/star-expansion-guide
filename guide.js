@@ -1,4 +1,4 @@
-const version='1.0.1'
+const version='1.1.0'
 const alliance={author:'Slesgar',tag:'AVG',name:'AVENGERS',officers:['Slesgar','Commander-','Лейка','Алекс60','Сергей210977','Vetter']}
 const limits=[3,3,3,6,7,8,10,11,12,13,15,18,20,22,25,25,25,25,25,25,25,25,25,25,25]
 const milestones=[1,4,7,12,15]
@@ -110,4 +110,24 @@ const chapters=[
 ['Выбери следующую цель на сезон и проверь, какие ресурсы сохранятся.','Pick your next seasonal goal and check what carries over.']
 ]
 ]
-if(typeof module!=='undefined')module.exports={route,gap,chapters,limits,version}
+const stages=[
+ {pages:[0,1],image:0,title:['Пять отрядов','Five squads'],hint:['Доведи базу до уровня 15','Reach base level 15']},
+ {pages:[2,3],image:3,title:['Сильный полк','A stronger regiment'],hint:['Увеличь лимиты и собери пятерку','Raise limits and build your lineup']},
+ {pages:[4,5,6],image:4,title:['Герои и техника','Heroes and vehicles'],hint:['Распредели опыт, чипы и вещи','Allocate EXP, chips and gear']},
+ {pages:[7,8,9],image:8,title:['Бои и сезон','Battles and seasons'],hint:['Подготовься к боям и событиям','Prepare for battles and events']}
+]
+const art=['cover','resources','science','tank','commander','equipment','circuit','battle','alliance','season']
+const briefs=[
+ ['Когда откроется новый отряд','When your next squad unlocks'],
+ ['Где искать ресурсы для стройки','Where to find building materials'],
+ ['Какое здание улучшить первым','Which building to upgrade first'],
+ ['Как распределить 25 очков','How to spend 25 command points'],
+ ['Сколько чипов нужно на звезду','How many chips a star costs'],
+ ['Какая характеристика важнее','Which stat to prioritize'],
+ ['Как активировать бонус фракции','How to activate a faction bonus'],
+ ['Как расставить отряды','How to position your squads'],
+ ['Что сделать при входе в игру','What to do when you log in'],
+ ['Что сохранится после сброса','What survives a season reset']
+]
+const stageOf=i=>stages.find(s=>s.pages.includes(i))
+if(typeof module!=='undefined')module.exports={route,gap,chapters,limits,version,stages,art,stageOf,briefs}

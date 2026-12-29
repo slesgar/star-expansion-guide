@@ -1,6 +1,7 @@
 const app=document.querySelector('#app'), dialog=document.querySelector('#join')
 const $=selector=>document.querySelector(selector)
 const icons={
+ grid:'<path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/>',
  left:'<path d="M21 12H3m8-8-8 8 8 8"/>',
  right:'<path d="M3 12h18m-8-8 8 8-8 8"/>',
  user:'<circle cx="12" cy="7" r="4"/><path d="M4 21v-2a6 6 0 016-6h4a6 6 0 016 6v2"/>',
@@ -36,7 +37,7 @@ function gate(){
  '</p><form><label for="nick">'+t('Твой игровой ник','Your in-game nickname')+'</label><div class="row"><div class="field">'+icon('user')+'<input type="text" id="nick" required maxlength="40" autocomplete="off" spellcheck="false" placeholder="'+t('Введи ник','Enter nickname')+'"></div><button class="primary">'+t('Открыть гайд','Open guide')+'</button></div><p class="hint">'+t('Ник и прогресс сохраняются только в этом браузере.','Your nickname and progress stay in this browser only.')+'</p></form></main>'
 }
 function routePanel(){
- return '<section class="panel"><div class="row"><label for="level">'+t('Уровень Командного центра','Command Center level')+'</label><select id="level">'+limits.map((_,i)=>'<option>'+(i+1)+'</option>').join('')+'</select></div><div class="steps">'+milestones.map(n=>'<button data-level="'+n+'" aria-label="'+t('Уровень ','Level ')+n+'">'+n+'</button>').join('')+'</div><p id="stats"></p><output id="goal"></output></section>'
+ return '<section class="panel"><div class="row"><label for="level">'+t('Уровень Командного центра','Command Center level')+'</label><select id="level">'+limits.map((_,i)=>'<option>'+(i+1)+'</option>').join('')+'</select></div><div class="steps">'+milestones.map(n=>'<div><button data-level="'+n+'" aria-label="'+t('Уровень ','Level ')+n+'">'+n+'</button><span>'+t('Отряд №','Squad ')+route(n).slots+'</span></div>').join('')+'</div><p id="stats"></p><output id="goal"></output></section>'
 }
 function updateLevel(value){
  const level=Number(value),{slots,cap,next}=route(level)
@@ -59,7 +60,7 @@ function updateChips(){
 function sources(){
  const links=[['https://play.google.com/store/apps/details?id=com.meyee.star','Star Expansion'],[t('https://www.bluestacks.com/ru/blog/game-guides/entropy-2099/pjet-beginners-guide-ru.html','https://www.bluestacks.com/blog/game-guides/entropy-2099/pe-beginner-guide-en.html'),'BlueStacks'],['https://www.talkandroid.com/34273-project-entropy-gameplay-guide/','Talk Android'],['https://t.me/s/RTGguide?before=28','RTG guide (Telegram)']]
  return '<details class="sources"><summary>'+t('Источники и версия','Sources and version')+'</summary><p>'+
- t('Неофициальный гайд AVG. Уровни зданий, навыки и награды взяты из игровых таблиц и справки Star Expansion за декабрь 2026 года. Приоритеты и сборки отражают опыт игроков. После обновлений проверяй условия в игре. Подходы к прокачке и ролям также обсуждаются в гайдах Project Entropy. В английской версии названия переведены по смыслу.','Unofficial AVG guide. Building levels, skills and rewards come from December 2026 Star Expansion tables and in-game help. Priorities and lineups reflect player experience. Check requirements after updates. Project Entropy guides also informed the approach to leveling and roles. Translated terms may differ from the English interface.')+' v'+version+'</p>'+links.map(([u,n])=>'<a target="_blank" rel="noopener noreferrer" href="'+u+'">'+n+'</a>').join('')+'</details>'
+ t('Неофициальный гайд AVG. Уровни зданий, навыки и награды взяты из игровых таблиц и справки Star Expansion за декабрь 2026 года. Приоритеты и сборки отражают опыт игроков. Иллюстрации созданы для гайда и могут отличаться от игры. После обновлений проверяй условия в игре. Подходы к прокачке и ролям также обсуждаются в гайдах Project Entropy. В английской версии названия переведены по смыслу.','Unofficial AVG guide. Building levels, skills and rewards come from December 2026 Star Expansion tables and in-game help. Priorities and lineups reflect player experience. The artwork is illustrative. Check requirements after updates. Project Entropy guides also informed the approach to leveling and roles. Translated terms may differ from the English interface.')+' v'+version+'</p>'+links.map(([u,n])=>'<a target="_blank" rel="noopener noreferrer" href="'+u+'">'+n+'</a>').join('')+'</details>'
 }
 function arrows(i,compact){
  const last=i===chapters.length-1
@@ -69,23 +70,70 @@ function arrows(i,compact){
  '<button aria-label="'+left+'" title="'+left+'" '+(i?'data-page="'+(i-1)+'"':'disabled')+'>'+icon('left')+(compact?'':t('Назад','Back'))+'</button>'+
  '<button aria-label="'+right+'" title="'+right+'" class="primary" data-page="'+(last?0:i+1)+'">'+(compact?'':last?right:t('Дальше','Next'))+icon('right')+'</button></div>'
 }
+let mapOpen=false
+const num=i=>String(i+1).padStart(2,'0')
+function chapterList(s,full){
+ return s.pages.map(i=>{
+  const done=profile.done.includes(i)
+  return '<button class="chapter" data-page="'+i+'" '+(!mapOpen&&i===profile.page?'aria-current="page"':'')+'><span class="'+(done?'done':'')+'">'+(done?'✓':num(i))+'</span><b>'+(full?briefs[i][lang]:chapters[i][0][lang])+'</b>'+(full?icon('right'):'')+'</button>'
+ }).join('')
+}
+function contents(){
+ const n=profile.page
+ return '<main class="overview"><div class="map-intro"><div><div class="label">Star Expansion</div><h1 tabindex="-1">'+t('План развития','Progression guide')+'</h1><p>'+t('Начни с базы или выбери задачу, которая сейчас мешает расти.','Start with your base or pick the question that’s holding you back.')+'</p></div>'+
+ '<button class="primary resume" data-page="'+n+'">'+(profile.started?t('Продолжить','Resume'):t('Начать с первой главы','Start chapter one'))+ (profile.started?' · '+num(n):'')+icon('right')+'</button></div>'+
+ '<div class="stage-grid">'+stages.map((s,k)=>'<section class="stage">'+
+ '<div class="scene"><img src="'+art[s.image]+'.webp" alt=""><div><small>'+t('Этап ','Stage ')+num(k)+'</small><h2>'+s.title[lang]+'</h2><p>'+s.hint[lang]+'</p></div></div>'+
+ '<div class="stage-links">'+chapterList(s,true)+'</div></section>').join('')+'</div></main>'
+}
+function table(title,headers,rows){
+ return '<div class="reference"><h2>'+title+'</h2><table><thead><tr>'+headers.map(h=>'<th scope="col">'+h+'</th>').join('')+'</tr></thead><tbody>'+rows.map(([name,...rest])=>'<tr><th scope="row">'+name+'</th>'+rest.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'
+}
+function picture(i){
+ switch(i){
+  case 0:return routePanel()
+  case 1:return table(t('Куда отправить отряд','Where to send your squad'),t(['Нужно','Цель на карте'],['You need','Map target']),t([
+   ['Стройматериалы','Рой гродов'],['Провиант','Морозный хлестатель'],['Энергия','Морозный воскреситель'],['Металл','Морозный ревун']
+  ],[['Construction materials','Grod swarm'],['Food','Frost Lasher'],['Energy','Frost Reviver'],['Metal','Frost Howler']]))
+  case 2:return table(t('Выбери следующую стройку','Choose your next building'),t(['Что мешает','Что улучшить'],['Bottleneck','Building']),t([
+   ['Мало войск в отряде','Стратегический институт'],['Не хватает резервистов','Центр мобилизации'],['Герой достиг предела уровня','Центр героев'],['Дорогой герой не помещается в полк','Центр управления полками'],['В запасе мало обученных героев','Центр управления расстановкой']
+  ],[['Low troop capacity','Strategic Institute'],['Too few reserves','Mobilization Center'],['Hero at level cap','Hero Center'],['Not enough command points','Regiment Management'],['Too few trained backups','Formation Management']]))
+  case 3:return table(t('Пример полка на 25 очков','Sample 25-point regiment'),t(['Герой','Роль','Очки'],['Hero','Role','Cost']),t([
+   ['Лоррейн','Защита',5],['Татьяна','Усиление полка',7],['Билли','Ожог',4],['Юкико','Урон по площади',4],['Нингаль','Щиты',5]
+  ],[['Lorraine','Defense',5],['Tatiana','Team buffs',7],['Billy','Burn',4],['Yukiko','Area damage',4],['Ningal','Shields',5]]))
+  case 4:return '<section class="reference stars"><h2>'+t('Цена каждой новой звезды','Cost per new star')+'</h2><div class="star-grid">'+costs.map((cost,j)=>'<div><span>'+(j+1)+' ★</span><strong>'+(cost*5)+'</strong><small>'+t('чипов','chips')+'</small></div>').join('')+'</div></section>'+chipPanel()
+  case 5:return table(t('Что усиливать у героя','Match the stat to the skill'),t(['Способность','Характеристика'],['Skill','Stat']),t([
+   ['Урон Юкико','Огневая атака'],['Прочность щита Нингаль','Атака энергии'],['Частота щитов Нингаль','Скорость атаки'],['Лечение Вульф','Основная защита']
+  ],[['Yukiko’s damage','Firepower'],['Ningal’s shield strength','Energy attack'],['Ningal’s shield frequency','Attack speed'],['Wulf’s healing','Base defense']]))
+  case 6:return '<section class="reference trio"><h2>'+t('Один отряд, одна стихия','One squad, one element')+'</h2><div class="trio-grid">'+
+   [4,3,5].map((a,j)=>'<div><img src="'+art[a]+'.webp" alt=""><b>'+t(['Герой','Транспорт','Оружие ТС'],['Hero','Vehicle','Vehicle weapon'])[j]+'</b></div>').join('')+'</div><p>'+t('Для примера подбери все три компонента термальной стихии. Проверь, появился ли бонус термальных фишек в характеристиках.','Try a thermal hero, vehicle and weapon. Look for the thermal chip bonus in the resulting squad stats.')+'</p></section>'
+  case 7:return '<section class="reference field-plan"><h2>'+t('Пример расстановки в автобою','Sample auto-battle formation')+'</h2><div class="formation"><div class="opponent">'+t('Противник','Enemy')+'</div><div class="front">'+t('Танк','Tank')+'</div><div class="middle"><span>'+t('Щиты','Shields')+'</span><span>'+t('Усиление','Buffs')+'</span></div><div class="rear"><span>'+t('Стрелок','Shooter')+'</span><span>'+t('Стрелок','Shooter')+'</span></div></div><p>'+t('Первый удар принимает танк. Проверь, дотягиваются ли щиты до него и достают ли стрелки до цели.','The tank takes the first hit. Check that shields reach it and your shooters are in range.')+'</p></section>'
+  case 8:return table(t('Порядок действий на день','Daily routine'),t(['Когда','Что сделать'],['When','What to do']),t([
+   ['При входе','Собрать добычу, начать стройку и обучение'],['Перед расходом запасов','Проверить тему Шоудауна'],['Перед боем','Сверить время и точку сбора с альянсом'],['Перед выходом','Забрать награды и отправить PB2']
+  ],[['On login','Collect income, start building and training'],['Before spending','Check the Showdown theme'],['Before battle','Confirm the alliance rally time and location'],['Before leaving','Claim rewards and send out PB2']]))
+  case 9:return table(t('Что переносится в новый сезон','What carries over'),t(['Остается','Сбрасывается'],['Keep','Reset']),t([
+   ['Герои и специализации','Уровни героев'],['Транспорт и чертежи','Уровни транспорта'],['Чипы и фишки','Основные ресурсы'],['Аксессуары','Уровни зданий и резервисты']
+  ],[['Heroes and specializations','Hero levels'],['Vehicles and blueprints','Vehicle levels'],['Hero and faction chips','Basic resources'],['Accessories','Building levels and reserves']]))
+ }
+}
 function reader(){
  const i=profile.page,c=chapters[i].map(pair=>pair[lang]),total=chapters.length,done=profile.done
- const num=n=>String(n+1).padStart(2,'0')
- const nav=chapters.map((chapter,n)=>'<button class="chapter" data-page="'+n+'" '+(i===n?'aria-current="page"':'')+'><span class="'+(done.includes(n)?'done':'')+'">'+(done.includes(n)?'✓':num(n))+'</span>'+chapter[0][lang]+'</button>').join('')
+ const nav=stages.map((s,k)=>'<div class="group-title">'+num(k)+' &nbsp; '+s.title[lang]+'</div>'+chapterList(s,false)).join('')
  const [more,example]=c.at(-2).split('|')
- return '<main><aside><div class="progress"><span>'+t('Мой прогресс','My progress')+' &nbsp;'+done.length+' / '+total+'</span><button id="menu" aria-expanded="false" aria-controls="toc">'+t('Все главы','Chapters')+'</button></div><progress max="'+total+'" value="'+done.length+'"></progress><nav id="toc">'+nav+'</nav>'+invite()+'</aside><article>'+
+ return '<main><aside><button id="map" data-map>'+icon('grid')+t('Карта гайда','Guide map')+'</button><div class="progress"><span>'+t('Мой прогресс','My progress')+' &nbsp;'+done.length+' / '+total+'</span></div><progress max="'+total+'" value="'+done.length+'"></progress><nav id="toc">'+nav+'</nav>'+invite()+'</aside><article>'+
  (transient?'<p>'+t('Браузер запретил сохранение. Прогресс доступен до перезагрузки.','Storage is disabled. Progress lasts until you reload.')+'</p>':'')+
- '<div class="row chapter-head"><div class="label">'+t('Глава ','Chapter ')+num(i)+' / '+total+'</div>'+arrows(i,true)+'</div><h1 tabindex="-1">'+c[1]+'</h1><p class="lead">'+c[2]+'</p>'+
- (i===0?routePanel():'')+c.slice(3,-2).map(s=>{const [h,p]=s.split('|');return '<h2>'+h+'</h2><p>'+p+'</p>'}).join('')+(i===4?chipPanel():'')+
+ '<div class="row chapter-head"><div class="label">'+t('Глава ','Chapter ')+num(i)+' / '+total+'</div>'+arrows(i,true)+'</div>'+
+ '<div class="chapter-art"><img alt="" src="'+art[i]+'.webp"><div><small>'+stageOf(i).title[lang]+'</small><h1 tabindex="-1">'+c[1]+'</h1></div></div><p class="lead">'+c[2]+'</p>'+
+ picture(i)+
+ '<div class="walkthrough">'+c.slice(3,-2).map((s,j)=>{const [h,p]=s.split('|');return '<section><h2><span>'+num(j)+'</span>'+h+'</h2><p>'+p+'</p></section>'}).join('')+'</div>'+
  '<details class="more"><summary>'+more+'</summary><p>'+example+'</p></details><label class="task"><input type="checkbox" id="done" '+(done.includes(i)?'checked':'')+'>'+c.at(-1)+'</label>'+
  arrows(i,false)+sources()+'</article></main>'
 }
 function render(){
  document.documentElement.lang=t('ru','en')
- document.title='Star Expansion | '+(nick?chapters[profile.page][0][lang]:t('Гайд для новичков','Beginner’s guide'))+' | AVG'
+ document.title='Star Expansion | '+(nick&&!mapOpen?chapters[profile.page][0][lang]:t('Гайд для новичков','Beginner’s guide'))+' | AVG'
  app.className=nick?'reader':'gate'
- app.innerHTML=header()+(nick?reader():gate())+footer()
+ app.innerHTML=header()+(nick?(mapOpen?contents():reader()):gate())+footer()
  if(!nick){
   $('#nick').value=draft
   $('#nick').oninput=e=>{draft=e.target.value;e.target.setCustomValidity('')}
@@ -93,14 +141,17 @@ function render(){
    e.preventDefault()
    nick=$('#nick').value.trim().normalize('NFC')
    if(!nick){$('#nick').setCustomValidity(t('Введи ник','Enter your nickname'));$('#nick').reportValidity();return}
-   profile=read('p:'+nick)||{page:0,done:[],level:1,chips:[1,0,0]}
+   const saved=read('p:'+nick)
+   mapOpen=!saved||saved.started===false
+   profile=saved||{page:0,done:[],level:1,chips:[1,0,0]}
+   profile.started=saved?(saved.started??true):false
    persist();draft='';render();window.scrollTo(0,0)
   }
   return
  }
  $('.who b').textContent=nick
  $('#logout').onclick=()=>{nick='';profile=null;render();window.scrollTo(0,0)}
- $('#menu').onclick=e=>e.target.setAttribute('aria-expanded',$('#toc').classList.toggle('show'))
+ if(mapOpen)return
  if($('#level')){
   updateLevel(profile.level)
   $('#level').onchange=e=>updateLevel(e.target.value)
@@ -125,6 +176,7 @@ function render(){
 app.onclick=e=>{
  const b=e.target.closest('button')
  if(!b)return
+ if(b.hasAttribute('data-map')){mapOpen=true;render();window.scrollTo(0,0);$('h1').focus({preventScroll:true});return}
  if(b.hasAttribute('data-join'))return showInvite()
  if(b.dataset.level)return updateLevel(b.dataset.level)
  if(b.dataset.lang){
@@ -138,11 +190,11 @@ app.onclick=e=>{
 }
 function openPage(i){
  if(i<0||i>=chapters.length)return
- profile.page=i;persist();render()
+ mapOpen=false;profile.started=true;profile.page=i;persist();render()
  window.scrollTo(0,0);$('h1').focus({preventScroll:true})
 }
 document.addEventListener('keydown',e=>{
- if(!nick||dialog.open||e.defaultPrevented||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||e.repeat||e.target.closest('input,select,textarea,[contenteditable]'))return
+ if(!nick||mapOpen||dialog.open||e.defaultPrevented||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||e.repeat||e.target.closest('input,select,textarea,[contenteditable]'))return
  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
   e.preventDefault()
   openPage(profile.page+(e.key==='ArrowLeft'?-1:1))

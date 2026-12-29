@@ -109,9 +109,14 @@ function updateSchemes(){
  const use=schemePlan(schemeStock,schemeCap)
  output.textContent=use?t('Чтобы получить все 5 схем в 00:00 UTC, потрать минимум '+use+' до пополнения.','Use at least '+use+' before 00:00 UTC to receive all 5 schematics.'):t('Для всех пяти схем места хватит. После пополнения будет '+(schemeStock+5)+' из '+schemeCap+'.','All five will fit. After the refill you’ll have '+(schemeStock+5)+' of '+schemeCap+'.')
 }
+function unitDiagram(faction){
+ const title=faction?t('Три юнита одной стихии','Three units of one element'):t('Один отряд — три юнита','One squad, three units')
+ const note=faction?t('Для примера подбери героя, транспортное средство (ТС) и оружие транспортного средства (ОТС) термальной стихии. Проверь в характеристиках отряда, появился ли бонус термальных фишек.','Try a thermal hero, vehicle and vehicle weapon. Look for the thermal chip bonus in the squad stats.'):t('ТС — транспортное средство. ОТС — оружие транспортного средства. Каждый из трёх юнитов занимает своё место в отряде.','Each unit occupies its own slot. The vehicle weapon is a separate unit from the vehicle that carries it.')
+ return '<section class="reference trio"><h2>'+title+'</h2><div class="trio-grid">'+[art[4],art[5],'weapon'].map((assetName,j)=>'<div><img src="'+asset(assetName)+'" alt=""><b>'+units[j][lang]+'</b></div>').join('')+'</div><p>'+note+'</p></section>'
+}
 function picture(i){
  switch(i){
-  case 0:return routePanel()
+  case 0:return routePanel()+unitDiagram(false)
   case 1:return table(t('Сколько схем можно получить за день','Daily boss schematics'),t(['Источник','Схемы'],['Source','Schematics']),t([
    ['Пополнение в 00:00 UTC','5'],['Миссии дня · 125 очков','+1'],['Фонды «Альфа» и «Бета»','+1 за каждый']
   ],[['Refill at 00:00 UTC','5'],['Daily Missions · 125 points','+1'],['Alpha and Beta funds','+1 each']]))+schemePanel()
@@ -125,8 +130,7 @@ function picture(i){
   case 5:return table(t('Что усиливать у героя','Match the stat to the skill'),t(['Способность','Характеристика'],['Skill','Stat']),t([
    ['Урон Юкико','Огневая атака'],['Прочность щита Нингаль','Атака энергии'],['Частота щитов Нингаль','Скорость атаки'],['Лечение Вульф','Основная защита']
   ],[['Yukiko’s damage','Firepower'],['Ningal’s shield strength','Energy attack'],['Ningal’s shield frequency','Attack speed'],['Wulf’s healing','Base defense']]))
-  case 6:return '<section class="reference trio"><h2>'+t('Один отряд, одна стихия','One squad, one element')+'</h2><div class="trio-grid">'+
-   [art[4],art[5],'weapon'].map((a,j)=>'<div><img src="'+asset(a)+'" alt=""><b>'+t(['Герой','Транспорт','Оружие ТС'],['Hero','Vehicle','Vehicle weapon'])[j]+'</b></div>').join('')+'</div><p>'+t('Для примера подбери все три компонента термальной стихии. Проверь, появился ли бонус термальных фишек в характеристиках.','Try a thermal hero, vehicle and weapon. Look for the thermal chip bonus in the resulting squad stats.')+'</p></section>'
+  case 6:return unitDiagram(true)
   case 7:return '<section class="reference field-plan"><h2>'+t('Пример расстановки в автобою','Sample auto-battle formation')+'</h2><div class="formation"><div class="opponent">'+t('Противник','Enemy')+'</div><div class="front">'+t('Танк','Tank')+'</div><div class="middle"><span>'+t('Щиты','Shields')+'</span><span>'+t('Усиление','Buffs')+'</span></div><div class="rear"><span>'+t('Стрелок','Shooter')+'</span><span>'+t('Стрелок','Shooter')+'</span></div></div><p>'+t('Первый удар принимает танк. Проверь, дотягиваются ли щиты до него и достают ли стрелки до цели.','The tank takes the first hit. Check that shields reach it and your shooters are in range.')+'</p></section>'
   case 8:return table(t('Порядок действий на день','Daily routine'),t(['Когда','Что сделать'],['When','What to do']),t([
    ['При входе','Проверить схемы и выбрать исполина по значку груза'],['За 125 очков','Забрать схему из ящика миссий дня'],['Перед расходом запасов','Проверить тему Шоудауна'],['Перед боем','Сверить время и точку сбора с альянсом'],['До 00:00 UTC','Освободить место для пяти схем']
